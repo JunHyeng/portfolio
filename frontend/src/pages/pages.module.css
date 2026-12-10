@@ -1,0 +1,22 @@
+/* 빈 페이지 공통 스타일 (각 페이지 구현 시 개별 스타일로 교체) */
+.page {
+  padding: 120px var(--gutter);
+  display: grid;
+  gap: 16px;
+}
+
+.meta {
+  font-size: var(--fs-meta);
+  letter-spacing: var(--ls-meta);
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.sub {
+  color: var(--text-sub);
+}
+
+.link {
+  color: var(--accent);
+  text-decoration: underline;
+}

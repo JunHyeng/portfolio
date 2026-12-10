@@ -1,0 +1,38 @@
+/* 사용자용 공통 틀 (임시 헤더·푸터 포함) */
+.root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24px var(--gutter);
+}
+
+.logo {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+}
+
+.nav {
+  display: flex;
+  gap: 32px;
+  color: var(--text-sub);
+}
+
+.active {
+  color: var(--text);
+}
+
+.main {
+  flex: 1;
+}
+
+.footer {
+  padding: 24px var(--gutter);
+  font-size: var(--fs-meta);
+  color: var(--text-sub);
+}

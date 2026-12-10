@@ -1,25 +1,40 @@
-import BlobBackground, { type Blob } from './components/ui/BlobBackground';
-import GlassCard from './components/ui/GlassCard';
-import styles from './App.module.css';
+import { lazy, Suspense } from 'react';
+import { BrowserRouter, Route, Routes } from 'react-router';
+import RootLayout from './components/RootLayout';
+import AboutPage from './pages/AboutPage';
+import ContactPage from './pages/ContactPage';
+import HomePage from './pages/HomePage';
+import NotFoundPage from './pages/NotFoundPage';
+import ProjectDetailPage from './pages/ProjectDetailPage';
+import ProjectsPage from './pages/ProjectsPage';
 
-// 임시 확인 화면 (T1-2): 블롭 배경 + 글래스 카드. 라우터는 T1-3에서 추가 (admin은 lazy 로딩)
-const previewBlobs: Blob[] = [
-  { x: '30%', y: '35%', size: '45vw', tone: 1 },
-  { x: '65%', y: '60%', size: '35vw', tone: 2 },
-  { x: '55%', y: '30%', size: '22vw', tone: 3 },
-];
+// 관리자 화면은 지연 로딩 → 채용 담당자가 받는 번들에는 포함되지 않음
+const AdminApp = lazy(() => import('./admin/AdminApp'));
 
 export default function App() {
   return (
-    <main className={styles.preview}>
-      <BlobBackground blobs={previewBlobs} />
-      <GlassCard className={styles.card}>
-        <p className={styles.meta}>(01) Design tokens</p>
-        <h2>
-          Akin <em>Portfolio</em>
-        </h2>
-        <p className={styles.sub}>보라 배경 위 유리 카드 — 디자인 토큰과 글래스 컴포넌트 확인용</p>
-      </GlassCard>
-    </main>
+    <BrowserRouter>
+      <Routes>
+        {/* 사용자용: 헤더·푸터를 감싸는 RootLayout 안에 각 페이지 */}
+        <Route element={<RootLayout />}>
+          <Route index element={<HomePage />} />
+          <Route path="about" element={<AboutPage />} />
+          <Route path="projects" element={<ProjectsPage />} />
+          <Route path="projects/:slug" element={<ProjectDetailPage />} />
+          <Route path="contact" element={<ContactPage />} />
+          <Route path="*" element={<NotFoundPage />} />
+        </Route>
+
+        {/* 관리자용: /admin 아래 전체를 AdminApp이 담당 */}
+        <Route
+          path="admin/*"
+          element={
+            <Suspense fallback={null}>
+              <AdminApp />
+            </Suspense>
+          }
+        />
+      </Routes>
+    </BrowserRouter>
   );
 }
