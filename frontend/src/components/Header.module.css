@@ -1,0 +1,154 @@
+/* 전역 헤더: 상단 고정 글래스 바 (시안 01-hero.svg 상단, 1920 기준 높이 68) */
+.header {
+  position: fixed;
+  top: 28px;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  padding: 0 var(--gutter);
+  transition: transform 0.4s ease;
+}
+
+/* 스크롤 내릴 때: 위로 밀어 숨김 */
+.header.hidden {
+  transform: translateY(calc(-100% - 40px));
+}
+
+.bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: var(--content-max);
+  height: 68px;
+  margin: 0 auto;
+  padding: 0 44px;
+}
+
+.logo {
+  font-family: var(--font-display);
+  font-size: 26px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.nav {
+  display: flex;
+  gap: 40px;
+}
+
+.link {
+  position: relative;
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--text-sub);
+  transition: color 0.2s ease;
+}
+
+.link:hover,
+.link:focus-visible,
+.link.active {
+  color: var(--text);
+}
+
+/* 현재 페이지: 아래 보라 밑줄 */
+.link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -6px;
+  height: 2px;
+  border-radius: var(--radius-pill);
+  background: var(--accent);
+  transform: scaleX(0);
+  transition: transform 0.3s ease;
+}
+
+.link.active::after {
+  transform: scaleX(1);
+}
+
+.menuButton {
+  display: none;
+  padding: 8px 18px;
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--text);
+  font: 500 14px var(--font-display);
+  letter-spacing: var(--ls-meta);
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+/* 전체 화면 글래스 메뉴 (모바일 전용) */
+.overlay {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  .header {
+    top: 16px;
+  }
+
+  .bar {
+    height: 56px;
+    padding: 0 12px 0 24px;
+  }
+
+  .logo {
+    font-size: 22px;
+  }
+
+  .nav {
+    display: none;
+  }
+
+  .menuButton {
+    display: block;
+  }
+
+  .overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 90; /* 헤더(100) 아래: 닫기 버튼이 위에 보이도록 */
+    display: flex;
+    align-items: center;
+    padding: 0 var(--gutter);
+    background: var(--glass-bg), color-mix(in srgb, var(--bg) 70%, transparent);
+    -webkit-backdrop-filter: blur(var(--glass-blur));
+    backdrop-filter: blur(var(--glass-blur));
+    opacity: 0;
+    visibility: hidden;
+    transition:
+      opacity 0.3s ease,
+      visibility 0s linear 0.3s;
+  }
+
+  .overlay.open {
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 0.3s ease;
+  }
+
+  .overlayNav {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .overlayNav .link {
+    font-size: var(--fs-h2);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .header,
+  .link,
+  .link::after,
+  .overlay,
+  .overlay.open {
+    transition: none;
+  }
+}

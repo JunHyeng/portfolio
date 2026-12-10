@@ -1,0 +1,62 @@
+/* 전역 푸터: 이메일 · 링크 · © */
+.footer {
+  padding: 48px var(--gutter);
+}
+
+.inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 24px 40px;
+  max-width: var(--content-max);
+  margin: 0 auto;
+  padding-top: 32px;
+  border-top: 1px solid var(--line);
+  font-size: var(--fs-meta);
+  letter-spacing: var(--ls-meta);
+  color: var(--text-sub);
+}
+
+.email {
+  color: var(--text);
+  transition: color 0.2s ease;
+}
+
+.links {
+  display: flex;
+  gap: 24px;
+  list-style: none;
+}
+
+.email:hover,
+.email:focus-visible,
+.link:hover,
+.link:focus-visible {
+  color: var(--accent);
+}
+
+.link {
+  transition: color 0.2s ease;
+}
+
+.copy {
+  margin-left: auto;
+}
+
+@media (max-width: 767px) {
+  .inner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .copy {
+    margin-left: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .email,
+  .link {
+    transition: none;
+  }
+}
