@@ -1,10 +1,30 @@
-import GlassCard from '../components/ui/GlassCard';
 import content from '../content/content';
-import type { SkillLevel } from '../types/content';
+import Timeline, { type TimelineItem } from '../sections/about/Timeline';
+import type { CertificateType, SkillLevel } from '../types/content';
 import styles from './pages.module.css';
 
-// T2-3b 샘플 데이터 섹션 자리 (애니메이션 없음) — T6-1에서 사진·타임라인·이력서 버튼으로 교체
+// T2-3b 샘플 데이터 섹션 자리 — 경력·학력·자격증은 스크롤 게이지 타임라인 적용,
+// 나머지(사진·이력서 버튼)는 T6-1에서 교체
 const { profile, careers, certificates, skills } = content;
+
+const certTypeLabel: Record<CertificateType, string> = {
+  EDUCATION: '학력',
+  CERTIFICATE: '자격증',
+};
+
+const careerItems: TimelineItem[] = careers.map((career) => ({
+  key: `${career.company}-${career.period}`,
+  meta: career.period,
+  title: career.company,
+  sub: career.role,
+  body: career.description,
+}));
+
+const certificateItems: TimelineItem[] = certificates.map((cert) => ({
+  key: cert.name,
+  meta: [certTypeLabel[cert.type], cert.acquiredAt].filter(Boolean).join(' · '),
+  title: cert.name,
+}));
 
 const levelLabel: Record<SkillLevel, string> = {
   WORK: '실무',
@@ -23,28 +43,12 @@ export default function AboutPage() {
 
       <section className={styles.section}>
         <p className={styles.meta}>Career</p>
-        <div className={styles.list}>
-          {careers.map((career) => (
-            <GlassCard key={`${career.company}-${career.period}`} className={styles.card}>
-              <p className={styles.meta}>{career.period}</p>
-              <h2 className={styles.h2}>{career.company}</h2>
-              <p>{career.role}</p>
-              <p className={styles.body}>{career.description}</p>
-            </GlassCard>
-          ))}
-        </div>
+        <Timeline items={careerItems} label="경력" />
       </section>
 
       <section className={styles.section}>
         <p className={styles.meta}>Certificates · Education</p>
-        <ul className={styles.list}>
-          {certificates.map((cert) => (
-            <li key={cert.name} className={styles.row}>
-              <span className={styles.sub}>{cert.acquiredAt}</span>
-              <span>{cert.name}</span>
-            </li>
-          ))}
-        </ul>
+        <Timeline items={certificateItems} label="학력·자격증" />
       </section>
 
       <section className={styles.section}>

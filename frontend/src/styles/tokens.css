@@ -50,6 +50,7 @@
   --fs-works-desc: 21px;
   --fs-works-meta: 15px;
   --fs-works-count: 36px;
+  --fs-timeline-title: clamp(22px, 1.9vw, 32px); /* About 경력·자격증 항목 제목 */
   --fs-h1: 72px;
   --fs-h2: 40px;
   --fs-body: 18px;
