@@ -74,6 +74,8 @@
     transform: none;
     visibility: visible !important;
     scroll-snap-align: center;
+    /* 마우스 좁은 창에서 스크롤로 밀리는 거리 (setupScrollList가 track에 넣음) */
+    translate: calc(var(--list-x, 0) * -1px) 0;
     transition:
       transform 0.4s ease,
       opacity 0.4s ease;

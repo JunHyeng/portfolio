@@ -1,10 +1,8 @@
 import type { RefObject } from 'react';
 import { gsap, useGSAP } from '../../../lib/gsap';
+import setupScrollList, { SCROLL_PER_CARD } from './setupScrollList';
 import setupSwipe from './setupSwipe';
 import { cardPose, litFor, wheelOffset } from './wheelItems';
-
-/** 카드 1장 넘기는 데 필요한 스크롤 길이(px) */
-export const SCROLL_PER_CARD = 500;
 
 type Options = {
   /** Works 섹션 (pin 대상) */
@@ -39,7 +37,8 @@ function layoutCards(cards: HTMLElement[], f: number) {
  * I-04 카드 휠 스크롤 회전.
  * - 데스크톱(1025px 이상): 섹션 pin → 스크롤만큼 휠 회전, 멈추면 가장 가까운 카드로 스냅
  * - 모션 축소: pin + 스크롤로 카드 교체는 같지만, 회전 대신 페이드
- * - 태블릿·모바일(1024px 이하): 가로 스와이프, 가운데 카드가 현재 카드 (setupSwipe)
+ * - 1024px 이하 + 마우스(좁힌 데스크톱 창): pin + 세로 스크롤로 가로 목록 이동 (setupScrollList)
+ * - 1024px 이하 + 터치: 가로 스와이프, 가운데 카드가 현재 카드 (setupSwipe)
  */
 export default function useWorksWheelMotion({
   scope,
@@ -62,15 +61,17 @@ export default function useWorksWheelMotion({
         {
           desktop: '(min-width: 1025px)',
           list: '(max-width: 1024px)',
+          mouse: '(hover: hover) and (pointer: fine)',
           reduce: '(prefers-reduced-motion: reduce)',
         },
         (ctx) => {
-          const { desktop, reduce } = ctx.conditions ?? {};
-          if (count < 2) return;
+          const { desktop, mouse, reduce = false } = ctx.conditions ?? {};
+          if (count < 2 || !track) return;
           if (!desktop) {
-            return track
-              ? setupSwipe(track, cards, { count, initialIndex, onIndexChange, onLitChange })
-              : undefined;
+            const opts = { count, initialIndex, reduce, onIndexChange, onLitChange };
+            return mouse
+              ? setupScrollList(section, track, cards, opts)
+              : setupSwipe(track, cards, opts);
           }
 
           const last = count - 1;
