@@ -1,0 +1,11 @@
+# IntelliJ IDEA 설정
+.idea/
+*.iml
+
+# OS 임시 파일
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+.DS_Store
+._*

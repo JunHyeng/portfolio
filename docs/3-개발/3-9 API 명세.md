@@ -1,0 +1,99 @@
+---
+title: API 명세
+tags: [개발, API, 백엔드]
+---
+
+# 3-9 API 명세
+
+- Base URL: 운영 `https://<render-앱>.onrender.com` / 개발 `http://localhost:8080`
+- 형식: JSON, 날짜는 ISO-8601
+- 관리자 API는 헤더 `Authorization: Bearer <JWT>` 필요
+- 실제 동작하는 문서는 Swagger UI: `/swagger-ui.html` (운영에서는 관리자만 접근)
+
+## 공통 응답
+**성공**: 데이터 그대로 반환 (목록은 배열)
+
+**실패**
+```json
+{ "code": "PROJECT_NOT_FOUND", "message": "프로젝트를 찾을 수 없습니다.", "status": 404 }
+```
+| 상태 | 의미 |
+|---|---|
+| 400 | 입력값 오류 (`errors` 배열에 필드별 메시지) |
+| 401 | 로그인 필요 / 토큰 만료 |
+| 404 | 대상 없음 |
+| 409 | 중복 (slug 등) |
+| 429 | 로그인 시도 초과 |
+
+## 공개 API (인증 없음)
+| 메서드 | 경로 | 설명 |
+|---|---|---|
+| GET | `/api/public/content` | 사이트 전체 공개 데이터 1번에 반환 (Vercel 빌드용) |
+| GET | `/api/health` | 서버 상태 (관리자 화면이 서버 깨우기용으로 호출) |
+
+## 인증
+| 메서드 | 경로 | 요청 | 응답 |
+|---|---|---|---|
+| POST | `/api/auth/login` | `{ username, password }` | `{ accessToken, expiresIn }` |
+| GET | `/api/auth/me` | – | `{ username }` (토큰 확인용) |
+
+토큰 만료 2시간. 만료되면 다시 로그인 (리프레시 토큰은 MVP 제외).
+
+## 관리자 API — 프로젝트
+| 메서드 | 경로 | 설명 |
+|---|---|---|
+| GET | `/api/admin/projects` | 목록 (비공개 포함) |
+| GET | `/api/admin/projects/{id}` | 상세 |
+| POST | `/api/admin/projects` | 생성 |
+| PUT | `/api/admin/projects/{id}` | 전체 수정 |
+| PATCH | `/api/admin/projects/{id}/visibility` | 공개/비공개 `{ published }` |
+| PUT | `/api/admin/projects/order` | 순서 변경 `{ ids: [3,1,2] }` |
+| DELETE | `/api/admin/projects/{id}` | 삭제 (이미지 포함) |
+
+### 생성/수정 요청 예시
+```json
+{
+  "slug": "my-portfolio",
+  "title": "Akin Portfolio",
+  "summary": "Spring Boot 관리자와 GSAP 사용자 화면으로 만든 포트폴리오",
+  "period": "2026.12 – 2027.01",
+  "team": "개인",
+  "role": "기획 · 설계 · 프론트 · 백엔드 · 배포",
+  "stack": ["React", "TypeScript", "GSAP", "Spring Boot", "JPA", "PostgreSQL"],
+  "coverUrl": "https://res.cloudinary.com/...",
+  "images": [{ "url": "https://...", "alt": "메인 화면" }],
+  "problem": "...(마크다운)",
+  "contributions": "...",
+  "troubleshooting": "...",
+  "results": "...",
+  "githubUrl": "https://github.com/JunHyeng/portfolio",
+  "demoUrl": "https://...",
+  "published": false
+}
+```
+검증: `slug` 영문 소문자·숫자·하이픈, 중복 불가 / `title` 필수 1~100자 / URL 형식 검사
+
+## 관리자 API — 나머지 (같은 패턴)
+| 리소스 | 경로 | 지원 |
+|---|---|---|
+| 프로필 | `/api/admin/profile` | GET, PUT (1개뿐) |
+| 경력 | `/api/admin/careers` | GET, POST, PUT `/{id}`, DELETE `/{id}`, PUT `/order` |
+| 자격증·학력 | `/api/admin/certificates` | 위와 동일 |
+| 기술 | `/api/admin/skills` | 위와 동일 |
+| 링크 | `/api/admin/links` | 위와 동일 |
+
+## 업로드
+| 메서드 | 경로 | 설명 |
+|---|---|---|
+| POST | `/api/admin/uploads/image` | `multipart/form-data` `file` → `{ url }`. jpg/png/webp, 최대 5MB, 서버에서 가로 1600px·webp로 변환 저장 |
+| POST | `/api/admin/uploads/resume` | PDF, 최대 5MB → `{ url }` |
+
+## 사이트 반영
+| 메서드 | 경로 | 설명 |
+|---|---|---|
+| POST | `/api/admin/publish` | Vercel Deploy Hook 호출 → `{ requestedAt }`. 1분 안에 다시 누르면 429 |
+| GET | `/api/admin/publish/latest` | 마지막 반영 기록 |
+
+## CORS
+- 허용 출처: Vercel 운영 주소, `http://localhost:5173` (개발)
+- 허용 경로: `/api/**`
