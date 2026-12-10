@@ -1,0 +1,93 @@
+/* 메인 Contact CTA — 가운데 큰 글자 + 이메일 글래스 버튼 */
+.cta {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: var(--section-gap) var(--gutter);
+  overflow: hidden;
+}
+
+.inner {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.label {
+  font-size: var(--fs-hero-meta);
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: var(--text-sub);
+}
+
+.title {
+  margin-top: 24px;
+  font-size: var(--fs-contact-title);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.033em;
+}
+
+.title em {
+  letter-spacing: 0;
+}
+
+.sub {
+  margin-top: 28px;
+  font-size: var(--fs-contact-sub);
+  color: var(--text-sub);
+}
+
+.email {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 48px;
+  padding: 20px 36px;
+  font-size: var(--fs-contact-email);
+  font-weight: 500;
+  overflow-wrap: anywhere;
+  transition: transform 0.3s ease;
+}
+
+.arrow {
+  display: inline-block;
+  color: var(--accent);
+  transition: transform 0.3s ease;
+}
+
+.email:hover,
+.email:focus-visible {
+  transform: translateY(-2px);
+}
+
+.email:hover .arrow,
+.email:focus-visible .arrow {
+  transform: translate(3px, -3px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .email,
+  .arrow {
+    transition: none;
+  }
+
+  .email:hover,
+  .email:focus-visible,
+  .email:hover .arrow,
+  .email:focus-visible .arrow {
+    transform: none;
+  }
+}
+
+@media (max-width: 767px) {
+  .email {
+    padding: 16px 24px;
+  }
+}

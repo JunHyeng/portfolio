@@ -1,0 +1,78 @@
+/* Contact 페이지 — 시안 docs/2-화면설계/svg-v2/07-contact.svg (1920×1080)
+   왼쪽: (CONTACT) / Let's work / together. / 안내 문장, 오른쪽 아래: 이메일 글래스 카드 */
+.contact {
+  position: relative;
+  display: flex;
+  min-height: 100vh;
+  min-height: 100svh;
+  /* RootLayout main의 헤더 여백만큼 끌어올려 블롭이 헤더 뒤까지 깔리게 */
+  margin-top: -120px;
+  padding: 200px var(--gutter) 64px;
+  overflow: hidden;
+}
+
+.inner {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 48px;
+  width: 100%;
+  max-width: var(--content-max);
+  margin: auto;
+}
+
+.label {
+  font-size: var(--fs-hero-meta);
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: var(--text-sub);
+}
+
+.title {
+  display: flex;
+  flex-direction: column;
+  margin: 40px 0 0 -0.05em; /* 큰 글자 왼쪽 여백 보정 (시안 x=108) */
+  font-size: var(--fs-contact-title);
+  font-weight: 500;
+  line-height: 1;
+}
+
+.italic {
+  letter-spacing: 0;
+}
+
+.together {
+  letter-spacing: -0.033em;
+}
+
+.sub {
+  margin-top: 40px;
+  font-size: var(--fs-contact-sub);
+  color: var(--text-sub);
+}
+
+/* 시안에서 카드 아래 끝이 안내 문장보다 조금 아래 → 아래쪽 정렬 */
+.card {
+  display: flex;
+  justify-content: flex-end;
+}
+
+@media (max-width: 1024px) {
+  .inner {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 64px;
+  }
+
+  .card {
+    justify-content: flex-start;
+  }
+}
+
+@media (max-width: 767px) {
+  .contact {
+    margin-top: -88px;
+    padding-top: 140px;
+  }
+}

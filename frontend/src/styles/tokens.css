@@ -51,6 +51,12 @@
   --fs-works-meta: 15px;
   --fs-works-count: 36px;
   --fs-timeline-title: clamp(22px, 1.9vw, 32px); /* About 경력·자격증 항목 제목 */
+  --fs-about-lead: clamp(26px, 3.13vw, 60px); /* 메인 About 요약 문장 */
+  --fs-skills: clamp(40px, 5.73vw, 110px); /* 메인 Skills 띠 */
+  --fs-contact-title: clamp(64px, 9.38vw, 180px); /* 시안 07-contact 1920 기준 180px */
+  --fs-contact-email: clamp(22px, 1.67vw, 32px); /* Contact 이메일 카드 주소 */
+  --fs-contact-sub: 21px; /* Contact 안내 문장 */
+  --fs-contact-row: 17px; /* Contact 카드 링크 줄 */
   --fs-h1: 72px;
   --fs-h2: 40px;
   --fs-body: 18px;
@@ -82,6 +88,8 @@
     --fs-works-desc: 17px;
     --fs-works-meta: 13px;
     --fs-works-count: 28px;
+    --fs-contact-sub: 17px;
+    --fs-contact-row: 15px;
     --gutter: 20px;
     --section-gap: 120px;
     --glass-blur: 10px;

@@ -1,11 +1,12 @@
-import { Link } from 'react-router';
 import content from '../content/content';
+import AboutTeaser from '../sections/home/AboutTeaser';
+import ContactCta from '../sections/home/ContactCta';
 import Hero from '../sections/home/Hero';
+import SkillsMarquee from '../sections/home/SkillsMarquee';
 import WorksWheel from '../sections/home/works/WorksWheel';
-import styles from './pages.module.css';
 
-// Hero는 T2-D1, WorksWheel은 T2-D2 정적 구현 (애니메이션은 T3-2 · T4-2)
-// 아래는 T2-3b 샘플 자리: About·Skills·Contact → T5 에서 교체
+// Hero(T2-D1)·Works(T2-D2, 회전 T4-2)·About 요약·Skills·Contact CTA(T2-D3 정적)
+// 남은 애니메이션: Hero 리빌 T3-2, About 텍스트 채움 T5-1, Skills 마퀴 T5-2, 마그네틱 T5-3
 const { profile, projects, skills } = content;
 const year = new Date(content.generatedAt).getFullYear();
 
@@ -14,35 +15,9 @@ export default function HomePage() {
     <>
       <Hero profile={profile} skills={skills} year={year} />
       <WorksWheel projects={projects} />
-
-      <div className={styles.stack}>
-        <section className={styles.section}>
-          <p className={styles.meta}>About</p>
-          <p className={styles.lead}>{profile.summary}</p>
-          <Link to="/about" className={styles.button}>
-            더 알아보기 →
-          </Link>
-        </section>
-
-        <section className={styles.section}>
-          <p className={styles.meta}>Skills</p>
-          <ul className={styles.tags}>
-            {skills.map((skill) => (
-              <li key={skill.name} className={styles.tag}>
-                {skill.name}
-              </li>
-            ))}
-          </ul>
-        </section>
-
-        <section className={styles.section}>
-          <p className={styles.meta}>Contact</p>
-          <h2 className={styles.display}>Let&apos;s talk</h2>
-          <a href={`mailto:${profile.email}`} className={styles.link}>
-            {profile.email}
-          </a>
-        </section>
-      </div>
+      <AboutTeaser profile={profile} />
+      <SkillsMarquee skills={skills} />
+      <ContactCta email={profile.email} />
     </>
   );
 }

@@ -1,0 +1,131 @@
+/* Contact 이메일 카드 — 시안 07-contact: 620×380, 안쪽 여백 44, 모서리 32 */
+.card {
+  width: min(620px, 100%);
+  padding: 44px 44px 36px;
+}
+
+.label {
+  font-size: var(--fs-hero-label);
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  color: var(--text-sub);
+}
+
+.email {
+  margin-top: 16px;
+  font-family: var(--font-display);
+  font-size: var(--fs-contact-email);
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 48px;
+  font-family: var(--font-display);
+  font-size: var(--fs-meta);
+  font-weight: 500;
+  transition: transform 0.3s ease;
+}
+
+.copy {
+  min-width: 140px;
+  padding: 0 24px;
+  color: var(--text);
+  cursor: pointer;
+}
+
+.open {
+  min-width: 180px;
+  padding: 0 28px;
+  border-radius: var(--radius-pill);
+  background: var(--accent);
+  color: var(--bg);
+}
+
+.pill:hover,
+.pill:focus-visible {
+  transform: translateY(-2px);
+}
+
+/* 복사 결과 (role=status). 성공은 버튼 글자로 충분해서 화면에서는 숨김, 실패만 보임 */
+.notice {
+  min-height: 0;
+  margin-top: 8px;
+  font-size: var(--fs-meta);
+  color: var(--text-sub);
+}
+
+.notice:empty {
+  margin-top: 0;
+}
+
+.rows {
+  margin-top: 30px;
+  border-top: 1px solid var(--line);
+}
+
+.row {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding-top: 20px;
+  font-size: var(--fs-contact-row);
+}
+
+.row + .row {
+  padding-top: 18px;
+}
+
+.row dt {
+  font-family: var(--font-display);
+  font-weight: 500;
+  color: var(--text-sub);
+}
+
+.row dd a {
+  transition: color 0.3s ease;
+}
+
+.row dd a:hover,
+.row dd a:focus-visible {
+  color: var(--accent);
+}
+
+.pending {
+  color: var(--text-sub);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pill,
+  .row dd a {
+    transition: none;
+  }
+
+  .pill:hover,
+  .pill:focus-visible {
+    transform: none;
+  }
+}
+
+@media (max-width: 767px) {
+  .card {
+    padding: 28px 24px 24px;
+  }
+
+  .copy,
+  .open {
+    flex: 1;
+    min-width: 0;
+  }
+}

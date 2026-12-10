@@ -1,0 +1,66 @@
+/* 메인 Skills 띠 2줄 — 화면 끝까지 꽉 차게 (좌우 여백 없음) */
+.skills {
+  padding-top: var(--section-gap);
+  overflow: hidden;
+}
+
+.label {
+  max-width: var(--content-max);
+  margin: 0 auto 32px;
+  padding: 0 var(--gutter);
+  box-sizing: content-box;
+  font-family: var(--font-sans);
+  font-size: var(--fs-hero-meta);
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: var(--text-sub);
+}
+
+.row {
+  padding: clamp(12px, 1.25vw, 24px) 0;
+  border-top: 1px solid var(--line);
+  white-space: nowrap;
+}
+
+.row:last-child {
+  border-bottom: 1px solid var(--line);
+}
+
+/* T5-2에서 이 track을 xPercent로 움직인다 (목록 2벌 → -50%면 한 바퀴) */
+.track {
+  display: flex;
+  width: max-content;
+}
+
+.list {
+  display: flex;
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  font-family: var(--font-display);
+  font-size: var(--fs-skills);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+
+.sep {
+  margin: 0 0.45em;
+  font-size: 0.35em;
+  color: var(--accent);
+}
+
+/* 두 번째 줄: 이탤릭 세리프, 흐린 색. 정지 상태에서도 첫 줄과 엇갈려 보이게 살짝 왼쪽으로 */
+.alt .track {
+  transform: translateX(-12%);
+}
+
+.alt .item {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: 0;
+  color: var(--text-sub);
+}
