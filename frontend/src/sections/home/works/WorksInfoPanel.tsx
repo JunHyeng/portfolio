@@ -31,52 +31,77 @@ export default function WorksInfoPanel({ items, index }: WorksInfoPanelProps) {
   const [shown, setShown] = useState(index);
   const panelRef = useRef<HTMLDivElement>(null);
   const lastShown = useRef(shown);
+  // 지금 돌고 있는 교체 애니메이션 (새 교체가 시작되면 멈추고 현재 위치에서 이어 간다)
+  const running = useRef<gsap.core.Animation | null>(null);
 
-  // 1) 나가기: index가 바뀌면 줄을 위로 올린 뒤 내용 교체
+  const play = (animation: gsap.core.Animation) => {
+    running.current?.kill();
+    running.current = animation;
+  };
+  const getLines = () => gsap.utils.toArray<HTMLElement>('[data-line]', panelRef.current);
+
+  // 1) 나가기: index가 바뀌면 줄을 위로 올린 뒤 내용 교체.
+  //    스와이프를 빠르게 오가면 index가 연달아 바뀌므로, 이전 애니메이션은 되돌리지 않고 멈춘 뒤 이어 간다.
   useGSAP(
     () => {
-      if (index === shown) return;
-      const done = () => setShown(index);
-      if (reduced) {
-        gsap.to(panelRef.current, {
-          opacity: 0,
-          duration: 0.2,
-          ease: 'power1.out',
-          onComplete: done,
-        });
-      } else {
-        gsap.to('[data-line]', {
-          yPercent: -120,
-          duration: 0.3,
-          stagger: 0.03,
-          ease: 'power2.in',
-          onComplete: done,
-        });
+      const el = panelRef.current;
+      if (!el) return;
+
+      // 교체 전에 원래 카드로 돌아옴 → 내용은 그대로, 줄만 제자리로
+      if (index === shown) {
+        play(
+          reduced
+            ? gsap.to(el, { opacity: 1, duration: 0.2, overwrite: true })
+            : gsap.to(getLines(), { yPercent: 0, duration: 0.3, overwrite: true }),
+        );
+        return;
       }
+
+      const done = () => setShown(index);
+      play(
+        reduced
+          ? gsap.to(el, {
+              opacity: 0,
+              duration: 0.2,
+              ease: 'power1.out',
+              overwrite: true,
+              onComplete: done,
+            })
+          : gsap.to(getLines(), {
+              yPercent: -120,
+              duration: 0.3,
+              stagger: 0.03,
+              ease: 'power2.in',
+              overwrite: true,
+              onComplete: done,
+            }),
+      );
     },
-    { scope: panelRef, dependencies: [index], revertOnUpdate: true },
+    { scope: panelRef, dependencies: [index] },
   );
 
-  // 2) 들어오기: 새 내용이 그려지면 아래서 올라옴
+  // 2) 들어오기: 새 내용이 그려지면 아래서 올라옴.
+  //    그사이 index가 또 바뀌었으면 1)의 나가기가 진행 중이므로 건드리지 않는다.
   useGSAP(
     () => {
       if (lastShown.current === shown) return;
       lastShown.current = shown;
-      if (reduced) {
-        gsap.fromTo(
-          panelRef.current,
-          { opacity: 0 },
-          { opacity: 1, duration: 0.3, ease: 'power1.out' },
-        );
-      } else {
-        gsap.fromTo(
-          '[data-line]',
-          { yPercent: 120 },
-          { yPercent: 0, duration: 0.55, stagger: 0.05, ease: 'power3.out' },
-        );
-      }
+      if (index !== shown) return;
+      play(
+        reduced
+          ? gsap.fromTo(
+              panelRef.current,
+              { opacity: 0 },
+              { opacity: 1, duration: 0.3, ease: 'power1.out', overwrite: true },
+            )
+          : gsap.fromTo(
+              getLines(),
+              { yPercent: 120 },
+              { yPercent: 0, duration: 0.55, stagger: 0.05, ease: 'power3.out', overwrite: true },
+            ),
+      );
     },
-    { scope: panelRef, dependencies: [shown], revertOnUpdate: true },
+    { scope: panelRef, dependencies: [shown] },
   );
 
   const item = items[shown];

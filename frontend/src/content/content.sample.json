@@ -45,6 +45,96 @@
       "results": "샘플 문단입니다.",
       "githubUrl": null,
       "demoUrl": null
+    },
+    {
+      "slug": "third-project",
+      "order": 3,
+      "title": "Third Project",
+      "summary": "세 번째 샘플 프로젝트 요약입니다. (샘플 데이터)",
+      "period": "2027.04 – 2027.05",
+      "team": "개인",
+      "role": "백엔드",
+      "stack": ["Spring Boot", "Redis", "Docker"],
+      "coverUrl": null,
+      "images": [],
+      "problem": "샘플 문단입니다.",
+      "contributions": "- 샘플 항목 1\n- 샘플 항목 2",
+      "troubleshooting": "### 문제\n샘플\n\n### 원인\n샘플\n\n### 해결\n샘플\n\n### 배운 점\n샘플",
+      "results": "샘플 문단입니다.",
+      "githubUrl": null,
+      "demoUrl": null
+    },
+    {
+      "slug": "fourth-project",
+      "order": 4,
+      "title": "Fourth Project",
+      "summary": "네 번째 샘플 프로젝트 요약입니다. 설명이 두 줄을 넘을 때 줄임표가 잘 나오는지 확인하려고 일부러 조금 길게 씁니다. (샘플 데이터)",
+      "period": "2027.05 – 2027.06",
+      "team": "개인",
+      "role": "백엔드",
+      "stack": ["React", "TypeScript", "Vite"],
+      "coverUrl": null,
+      "images": [],
+      "problem": "샘플 문단입니다.",
+      "contributions": "- 샘플 항목 1\n- 샘플 항목 2",
+      "troubleshooting": "### 문제\n샘플\n\n### 원인\n샘플\n\n### 해결\n샘플\n\n### 배운 점\n샘플",
+      "results": "샘플 문단입니다.",
+      "githubUrl": null,
+      "demoUrl": null
+    },
+    {
+      "slug": "fifth-project",
+      "order": 5,
+      "title": "Fifth Project",
+      "summary": "다섯 번째 샘플 프로젝트 요약입니다. (샘플 데이터)",
+      "period": "2027.06 – 2027.07",
+      "team": "개인",
+      "role": "백엔드",
+      "stack": ["Java", "JPA", "PostgreSQL"],
+      "coverUrl": null,
+      "images": [],
+      "problem": "샘플 문단입니다.",
+      "contributions": "- 샘플 항목 1\n- 샘플 항목 2",
+      "troubleshooting": "### 문제\n샘플\n\n### 원인\n샘플\n\n### 해결\n샘플\n\n### 배운 점\n샘플",
+      "results": "샘플 문단입니다.",
+      "githubUrl": null,
+      "demoUrl": null
+    },
+    {
+      "slug": "sixth-project",
+      "order": 6,
+      "title": "Sixth Project With Long Title",
+      "summary": "제목이 길 때 패널·카드가 어떻게 보이는지 확인하는 샘플입니다. (샘플 데이터)",
+      "period": "2027.07 – 2027.08",
+      "team": "개인",
+      "role": "백엔드",
+      "stack": ["Spring Security", "JWT", "Render"],
+      "coverUrl": null,
+      "images": [],
+      "problem": "샘플 문단입니다.",
+      "contributions": "- 샘플 항목 1\n- 샘플 항목 2",
+      "troubleshooting": "### 문제\n샘플\n\n### 원인\n샘플\n\n### 해결\n샘플\n\n### 배운 점\n샘플",
+      "results": "샘플 문단입니다.",
+      "githubUrl": null,
+      "demoUrl": null
+    },
+    {
+      "slug": "seventh-project",
+      "order": 7,
+      "title": "Seventh Project",
+      "summary": "일곱 번째 샘플 프로젝트 요약입니다. (샘플 데이터)",
+      "period": "2027.08 – 2027.09",
+      "team": "개인",
+      "role": "백엔드",
+      "stack": ["GSAP", "Lenis", "CSS"],
+      "coverUrl": null,
+      "images": [],
+      "problem": "샘플 문단입니다.",
+      "contributions": "- 샘플 항목 1\n- 샘플 항목 2",
+      "troubleshooting": "### 문제\n샘플\n\n### 원인\n샘플\n\n### 해결\n샘플\n\n### 배운 점\n샘플",
+      "results": "샘플 문단입니다.",
+      "githubUrl": null,
+      "demoUrl": null
     }
   ],
   "careers": [
@@ -80,27 +170,91 @@
     }
   ],
   "certificates": [
-    { "name": "대진대학교 컴퓨터공학과 학사 졸업", "type": "EDUCATION", "acquiredAt": "2022" },
-    { "name": "정보처리기사 (필기 합격)", "type": "CERTIFICATE", "acquiredAt": "" },
-    { "name": "네트워크관리사 2급", "type": "CERTIFICATE", "acquiredAt": "" },
-    { "name": "인터넷보안전문가 2급", "type": "CERTIFICATE", "acquiredAt": "" },
-    { "name": "전자기기기능사", "type": "CERTIFICATE", "acquiredAt": "" }
+    {
+      "name": "대진대학교 컴퓨터공학과 학사 졸업",
+      "type": "EDUCATION",
+      "acquiredAt": "2022"
+    },
+    {
+      "name": "정보처리기사 (필기 합격)",
+      "type": "CERTIFICATE",
+      "acquiredAt": ""
+    },
+    {
+      "name": "네트워크관리사 2급",
+      "type": "CERTIFICATE",
+      "acquiredAt": ""
+    },
+    {
+      "name": "인터넷보안전문가 2급",
+      "type": "CERTIFICATE",
+      "acquiredAt": ""
+    },
+    {
+      "name": "전자기기기능사",
+      "type": "CERTIFICATE",
+      "acquiredAt": ""
+    }
   ],
   "skills": [
-    { "name": "HTML", "level": "WORK" },
-    { "name": "CSS", "level": "WORK" },
-    { "name": "JavaScript", "level": "WORK" },
-    { "name": "Excel", "level": "WORK" },
-    { "name": "Java", "level": "PROJECT" },
-    { "name": "Spring Boot", "level": "PROJECT" },
-    { "name": "JPA", "level": "PROJECT" },
-    { "name": "MySQL", "level": "PROJECT" },
-    { "name": "Git", "level": "PROJECT" },
-    { "name": "React", "level": "LEARNING" },
-    { "name": "TypeScript", "level": "LEARNING" },
-    { "name": "PostgreSQL", "level": "LEARNING" },
-    { "name": "Docker", "level": "LEARNING" }
+    {
+      "name": "HTML",
+      "level": "WORK"
+    },
+    {
+      "name": "CSS",
+      "level": "WORK"
+    },
+    {
+      "name": "JavaScript",
+      "level": "WORK"
+    },
+    {
+      "name": "Excel",
+      "level": "WORK"
+    },
+    {
+      "name": "Java",
+      "level": "PROJECT"
+    },
+    {
+      "name": "Spring Boot",
+      "level": "PROJECT"
+    },
+    {
+      "name": "JPA",
+      "level": "PROJECT"
+    },
+    {
+      "name": "MySQL",
+      "level": "PROJECT"
+    },
+    {
+      "name": "Git",
+      "level": "PROJECT"
+    },
+    {
+      "name": "React",
+      "level": "LEARNING"
+    },
+    {
+      "name": "TypeScript",
+      "level": "LEARNING"
+    },
+    {
+      "name": "PostgreSQL",
+      "level": "LEARNING"
+    },
+    {
+      "name": "Docker",
+      "level": "LEARNING"
+    }
   ],
-  "links": [{ "label": "GitHub", "url": "https://github.com/JunHyeng" }],
+  "links": [
+    {
+      "label": "GitHub",
+      "url": "https://github.com/JunHyeng"
+    }
+  ],
   "generatedAt": "2026-12-10T00:00:00Z"
 }
