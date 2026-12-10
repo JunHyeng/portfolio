@@ -1,3 +1,4 @@
+import { Link } from 'react-router';
 import BlobBackground, { type Blob } from '../../components/ui/BlobBackground';
 import GlassCard from '../../components/ui/GlassCard';
 import type { Profile, Skill } from '../../types/content';
@@ -55,8 +56,20 @@ export default function Hero({ profile, skills, year }: HeroProps) {
             </GlassCard>
           </a>
 
-          <GlassCard className={styles.card} radius={28}>
-            <p className={styles.cardLabel}>ABOUT</p>
+          {/* 소개 카드 전체가 About 페이지 링크 */}
+          <GlassCard
+            as={Link}
+            to="/about"
+            className={styles.card}
+            radius={28}
+            aria-label={`About — ${profile.tagline}`}
+          >
+            <p className={styles.cardLabel}>
+              ABOUT
+              <span className={styles.cardArrow} aria-hidden="true">
+                →
+              </span>
+            </p>
             <p className={styles.cardText}>{profile.tagline}</p>
             <p className={styles.status}>
               <span className={styles.dot} aria-hidden="true" />

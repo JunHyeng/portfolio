@@ -22,6 +22,39 @@
   text-decoration: underline;
 }
 
+/* 보라 알약 버튼 (Works 패널의 VIEW PROJECT와 같은 모양) */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  justify-self: start;
+  height: 56px;
+  padding: 0 32px;
+  border-radius: var(--radius-pill);
+  background: var(--accent);
+  font-size: var(--fs-meta);
+  font-weight: 600;
+  letter-spacing: var(--ls-meta);
+  color: var(--bg);
+  transition: transform 0.3s ease;
+}
+
+.button:hover,
+.button:focus-visible {
+  transform: translateY(-2px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button {
+    transition: none;
+  }
+
+  .button:hover,
+  .button:focus-visible {
+    transform: none;
+  }
+}
+
 /* ── 섹션 자리 ── */
 .stack {
   max-width: var(--content-max);

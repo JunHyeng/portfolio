@@ -18,11 +18,16 @@ export type WheelItem =
 
 /**
  * 공개 프로젝트마다 대표 카드 1장을 만들고, minCount보다 적으면 Coming soon 카드로 채운다.
- * 프로젝트가 minCount보다 많으면 전부 넣는다.
+ * maxCount보다 많으면 order 순으로 앞에서 maxCount개만 넣는다 (기본: 전부).
  */
-export function buildWheelItems(projects: Project[], minCount = 5): WheelItem[] {
+export function buildWheelItems(
+  projects: Project[],
+  minCount = 5,
+  maxCount = Number.POSITIVE_INFINITY,
+): WheelItem[] {
   const items: WheelItem[] = [...projects]
     .sort((a, b) => a.order - b.order)
+    .slice(0, maxCount)
     .map((project) => {
       const first = project.images[0];
       return {

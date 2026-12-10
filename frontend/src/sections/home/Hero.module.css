@@ -97,11 +97,44 @@
 .card {
   grid-area: card;
   justify-self: end;
+  display: block;
   width: min(420px, 100%);
   padding: 28px 36px 24px;
+  transition: transform 0.4s ease;
+}
+
+/* 링크임을 알 수 있게: 마우스를 올리거나 키보드로 선택하면 살짝 떠오르고 화살표가 움직임 */
+.card:hover,
+.card:focus-visible {
+  transform: translateY(-4px);
+}
+
+.cardArrow {
+  display: inline-block;
+  transition: transform 0.4s ease;
+}
+
+.card:hover .cardArrow,
+.card:focus-visible .cardArrow {
+  transform: translateX(4px);
+  color: var(--accent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card,
+  .cardArrow {
+    transition: none;
+  }
+
+  .card:hover,
+  .card:focus-visible {
+    transform: none;
+  }
 }
 
 .cardLabel {
+  display: flex;
+  justify-content: space-between;
   font-size: var(--fs-hero-label);
   font-weight: 600;
   letter-spacing: 0.16em;

@@ -14,6 +14,9 @@ type WorksWheelProps = {
   projects: Project[];
 };
 
+/** 메인 휠 카드 수: 프로젝트가 적으면 Coming soon으로 채우고, 많으면 앞의 5개만 */
+const WHEEL_SIZE = 5;
+
 // 시안 03-works-b.svg (1920×1080) 블롭 위치
 const WORKS_BLOBS: Blob[] = [
   { x: '76%', y: '52%', size: '64vw', tone: 1 },
@@ -23,7 +26,8 @@ const WORKS_BLOBS: Blob[] = [
 
 /** 메인 Selected Works — B안 카드 휠 (I-04, I-05). 회전·pin은 useWorksWheelMotion */
 export default function WorksWheel({ projects }: WorksWheelProps) {
-  const items = buildWheelItems(projects, 5);
+  // 메인 휠은 최대 5장: 5번째 카드 다음에 고정이 풀리고 아래로 스크롤 (나머지는 /projects에서)
+  const items = buildWheelItems(projects, WHEEL_SIZE, WHEEL_SIZE);
   const [searchParams] = useSearchParams();
 
   // 개발 확인용: ?active=3 → 3번 카드가 정면 (배포 빌드에서는 무시)

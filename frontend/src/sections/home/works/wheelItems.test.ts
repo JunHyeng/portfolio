@@ -50,6 +50,12 @@ describe('buildWheelItems', () => {
     expect(items.every((i) => i.kind === 'project')).toBe(true);
   });
 
+  it('maxCount를 주면 order 순 앞에서 그만큼만 (메인 휠은 최대 5장)', () => {
+    const projects = Array.from({ length: 7 }, (_, i) => makeProject(`p${7 - i}`, 7 - i));
+    const items = buildWheelItems(projects, 5, 5);
+    expect(items.map((i) => i.key)).toEqual(['p1', 'p2', 'p3', 'p4', 'p5']);
+  });
+
   it('order 순으로 정렬', () => {
     const items = buildWheelItems([makeProject('second', 2), makeProject('first', 1)]);
     expect(items.slice(0, 2).map((i) => i.key)).toEqual(['first', 'second']);

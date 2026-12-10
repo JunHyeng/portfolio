@@ -19,8 +19,8 @@ export default function HomePage() {
         <section className={styles.section}>
           <p className={styles.meta}>About</p>
           <p className={styles.lead}>{profile.summary}</p>
-          <Link to="/about" className={styles.link}>
-            더 알아보기
+          <Link to="/about" className={styles.button}>
+            더 알아보기 →
           </Link>
         </section>
 
