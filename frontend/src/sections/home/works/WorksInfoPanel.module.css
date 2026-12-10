@@ -8,6 +8,31 @@
     max(28px, calc(44 * var(--u)));
 }
 
+/* 패널 안 내용 (줄 교체 애니메이션 단위) */
+.content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+
+/* 줄 마스크: 세로로만 잘라서 줄이 위·아래로 드나들게 (가로는 이탤릭 삐침이 잘리지 않게 넓게) */
+.mask {
+  clip-path: inset(-0.05em -100vw);
+}
+
+/* 제목은 글자 아래 꼬리(p, j)까지 보이게 */
+.titleMask {
+  font-size: var(--fs-works-title);
+  padding-bottom: 0.18em;
+  margin-bottom: -0.18em;
+}
+
+/* VIEW PROJECT 줄은 패널 아래쪽에 붙음 */
+.bottom {
+  margin-top: auto;
+  padding-top: 24px;
+}
+
 /* (01) ──── REACT · SPRING BOOT */
 .meta {
   display: flex;
@@ -78,10 +103,9 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  align-self: flex-start;
+
   width: 200px;
   height: 56px;
-  margin-top: auto;
   border-radius: var(--radius-pill);
   background: var(--accent);
   font-size: var(--fs-meta);
@@ -95,8 +119,9 @@
     min-height: 0;
   }
 
-  .button {
-    margin-top: 40px;
+  .bottom {
+    margin-top: 0;
+    padding-top: 40px;
   }
 }
 

@@ -93,3 +93,11 @@ export function parseActiveParam(value: string | null, count: number): number | 
   if (n < 1 || n > count) return null;
   return n - 1;
 }
+
+/** 틱 바 눈금 수 (시안: 눈금 30칸 + 끝 1개, 5칸마다 긴 눈금) */
+export const TICK_COUNT = 30;
+
+/** 소수 인덱스 f일 때 몇 번째 눈금까지 밝힐지. 정면 카드까지의 비율만큼 */
+export function litFor(f: number, count: number): number {
+  return Math.floor(((f + 1) / count) * TICK_COUNT);
+}

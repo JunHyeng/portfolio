@@ -1,67 +1,50 @@
-import type { CSSProperties } from 'react';
 import { Link } from 'react-router';
 import GlassCard from '../../../components/ui/GlassCard';
-import { cardPose, type WheelItem } from './wheelItems';
+import type { WheelItem } from './wheelItems';
 import styles from './WheelCard.module.css';
 
 type WheelCardProps = {
   item: WheelItem;
-  /** 정면에서 몇 칸 떨어졌는지 (0 = 정면, + 오른쪽, - 왼쪽) */
-  offset: number;
+  /** 정면 카드인지 (보라 테두리, 클릭 가능) */
+  isFront: boolean;
 };
 
-/** 휠 위 카드 한 장. 정면 프로젝트 카드만 상세로 이동하는 링크 */
-export default function WheelCard({ item, offset }: WheelCardProps) {
-  const pose = cardPose(offset);
-  const isFront = offset === 0;
-  const poseStyle = {
-    '--x': pose.x,
-    '--y': pose.y,
-    '--r': `${pose.rotate}deg`,
-    '--s': pose.scale,
-    zIndex: 10 - Math.abs(offset),
-    // 바퀴 위쪽 호(정면 ±2칸)에 있는 카드만 보이기
-    visibility: Math.abs(offset) > 2 ? 'hidden' : undefined,
-  } as CSSProperties;
+/**
+ * 휠 위 카드 한 장. 위치(--x, --y, --r, --s)는 useWorksWheelMotion이 직접 넣는다.
+ * 태그가 바뀌면 GSAP가 넣은 위치가 사라지므로 프로젝트 카드는 늘 Link로 두고,
+ * 정면이 아닐 때는 클릭·포커스만 막는다.
+ */
+export default function WheelCard({ item, isFront }: WheelCardProps) {
+  const className = [styles.card, !isFront && styles.inactive].filter(Boolean).join(' ');
 
   if (item.kind === 'placeholder') {
     return (
-      <GlassCard dashed radius={20} className={styles.card} style={poseStyle}>
+      <GlassCard dashed radius={20} className={className} data-wheel-card>
         <span className={styles.soon}>Coming soon</span>
       </GlassCard>
     );
   }
 
   const { project, imageUrl, imageAlt } = item;
-  const inner = (
-    <span className={styles.image}>
-      {imageUrl ? (
-        <img src={imageUrl} alt={imageAlt} className={styles.img} />
-      ) : (
-        <span className={styles.noImage}>{project.title}</span>
-      )}
-    </span>
-  );
-
-  if (isFront) {
-    return (
-      <GlassCard
-        as={Link}
-        to={`/projects/${project.slug}`}
-        strong
-        radius={20}
-        className={styles.card}
-        style={poseStyle}
-        aria-label={`${project.title} 자세히 보기`}
-      >
-        {inner}
-      </GlassCard>
-    );
-  }
-
   return (
-    <GlassCard radius={20} className={styles.card} style={poseStyle} aria-hidden="true">
-      {inner}
+    <GlassCard
+      as={Link}
+      to={`/projects/${project.slug}`}
+      strong={isFront}
+      radius={20}
+      className={className}
+      data-wheel-card
+      aria-label={`${project.title} 자세히 보기`}
+      aria-hidden={isFront ? undefined : true}
+      tabIndex={isFront ? undefined : -1}
+    >
+      <span className={styles.image}>
+        {imageUrl ? (
+          <img src={imageUrl} alt={imageAlt} className={styles.img} loading="lazy" />
+        ) : (
+          <span className={styles.noImage}>{project.title}</span>
+        )}
+      </span>
     </GlassCard>
   );
 }

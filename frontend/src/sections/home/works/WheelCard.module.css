@@ -8,8 +8,21 @@
   width: calc(240 * var(--u));
   height: calc(386 * var(--u));
   margin: calc(-193 * var(--u)) 0 0 calc(-120 * var(--u));
-  transform: translate(calc(var(--x) * var(--u)), calc(var(--y) * var(--u))) rotate(var(--r))
-    scale(var(--s));
+  transform: translate(calc(var(--x, 0) * var(--u)), calc(var(--y, 0) * var(--u)))
+    rotate(var(--r, 0deg)) scale(var(--s, 1));
+}
+
+/* 글래스 성능 규칙: 움직이는 카드는 backdrop-filter 대신 반투명 배경만.
+   GlassCard보다 우선하도록 클래스를 두 번 씀 */
+.card.card {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  background: color-mix(in srgb, var(--bg-elev) 55%, transparent);
+}
+
+/* 정면이 아닌 카드는 클릭 안 됨 */
+.inactive {
+  pointer-events: none;
 }
 
 .image {
@@ -61,6 +74,11 @@
     transform: none;
     visibility: visible !important;
     scroll-snap-align: start;
+  }
+
+  /* 가로 목록에서는 모든 카드 클릭 가능 */
+  .inactive {
+    pointer-events: auto;
   }
 
   .noImage {

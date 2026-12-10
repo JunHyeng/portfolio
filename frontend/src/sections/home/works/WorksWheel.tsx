@@ -1,10 +1,12 @@
+import { useRef, useState } from 'react';
 import { useSearchParams } from 'react-router';
 import BlobBackground, { type Blob } from '../../../components/ui/BlobBackground';
 import type { Project } from '../../../types/content';
 import WheelCard from './WheelCard';
 import WorksInfoPanel from './WorksInfoPanel';
 import WorksProgress from './WorksProgress';
-import { buildWheelItems, parseActiveParam, wheelOffset } from './wheelItems';
+import useWorksWheelMotion from './useWorksWheelMotion';
+import { buildWheelItems, litFor, parseActiveParam } from './wheelItems';
 import styles from './WorksWheel.module.css';
 
 type WorksWheelProps = {
@@ -18,7 +20,7 @@ const WORKS_BLOBS: Blob[] = [
   { x: '22%', y: '65%', size: '39.6vw', tone: 3 },
 ];
 
-/** 메인 Selected Works — B안 카드 휠, 정적 배치 (pin·회전 애니메이션은 T4-2) */
+/** 메인 Selected Works — B안 카드 휠 (I-04, I-05). 회전·pin은 useWorksWheelMotion */
 export default function WorksWheel({ projects }: WorksWheelProps) {
   const items = buildWheelItems(projects, 5);
   const [searchParams] = useSearchParams();
@@ -27,29 +29,37 @@ export default function WorksWheel({ projects }: WorksWheelProps) {
   const devActive = import.meta.env.DEV
     ? parseActiveParam(searchParams.get('active'), items.length)
     : null;
-  const activeIndex = devActive ?? 0;
+  const initialIndex = devActive ?? 0;
+
+  const sectionRef = useRef<HTMLElement>(null);
+  const [activeIndex, setActiveIndex] = useState(initialIndex);
+  const [lit, setLit] = useState(() => litFor(initialIndex, items.length));
+
+  useWorksWheelMotion({
+    scope: sectionRef,
+    count: items.length,
+    initialIndex,
+    onIndexChange: setActiveIndex,
+    onLitChange: setLit,
+  });
 
   return (
-    <section id="works" className={styles.works} aria-label="Selected Works">
+    <section ref={sectionRef} id="works" className={styles.works} aria-label="Selected Works">
       <BlobBackground blobs={WORKS_BLOBS} />
 
       <div className={styles.left}>
-        <WorksInfoPanel item={items[activeIndex]} index={activeIndex} />
+        <WorksInfoPanel items={items} index={activeIndex} />
       </div>
 
       <div className={styles.divider} aria-hidden="true" />
 
-      <div className={styles.track}>
+      <div className={styles.track} data-wheel-track>
         {items.map((item, i) => (
-          <WheelCard
-            key={item.key}
-            item={item}
-            offset={wheelOffset(i, activeIndex, items.length)}
-          />
+          <WheelCard key={item.key} item={item} isFront={i === activeIndex} />
         ))}
       </div>
 
-      <WorksProgress activeIndex={activeIndex} total={items.length} />
+      <WorksProgress activeIndex={activeIndex} total={items.length} lit={lit} />
 
       <span className={styles.scrollHint} aria-hidden="true">
         SCROLL ↓

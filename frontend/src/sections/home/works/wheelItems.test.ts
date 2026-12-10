@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { Project } from '../../../types/content';
-import { buildWheelItems, cardPose, parseActiveParam, wheelOffset } from './wheelItems';
+import { buildWheelItems, cardPose, litFor, parseActiveParam, wheelOffset } from './wheelItems';
 
 function makeProject(slug: string, order: number, extra: Partial<Project> = {}): Project {
   return {
@@ -78,6 +78,12 @@ describe('wheelOffset', () => {
     expect([0, 1, 2, 3, 4].map((i) => wheelOffset(i, 0, 5))).toEqual([0, 1, 2, -2, -1]);
     expect([0, 1, 2, 3, 4].map((i) => wheelOffset(i, 3, 5))).toEqual([2, -2, -1, 0, 1]);
   });
+
+  it('스크롤 중 소수 인덱스도 받음', () => {
+    expect(wheelOffset(1, 0.5, 5)).toBeCloseTo(0.5);
+    expect(wheelOffset(0, 0.5, 5)).toBeCloseTo(-0.5);
+    expect(wheelOffset(3, 0.5, 5)).toBeCloseTo(2.5);
+  });
 });
 
 describe('cardPose', () => {
@@ -104,5 +110,14 @@ describe('parseActiveParam', () => {
     expect(parseActiveParam('6', 5)).toBeNull();
     expect(parseActiveParam('abc', 5)).toBeNull();
     expect(parseActiveParam(null, 5)).toBeNull();
+  });
+});
+
+describe('litFor', () => {
+  it('정면 카드까지의 비율만큼 눈금이 밝아짐 (30칸)', () => {
+    expect(litFor(0, 5)).toBe(6); // 시안: 01 / 05 → 0~6번 눈금
+    expect(litFor(2, 5)).toBe(18);
+    expect(litFor(4, 5)).toBe(30); // 마지막이면 전부
+    expect(litFor(0.5, 5)).toBe(9); // 스크롤 중간
   });
 });
