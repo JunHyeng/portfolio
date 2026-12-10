@@ -1,0 +1,30 @@
+.root {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.blob {
+  position: absolute;
+  left: var(--blob-x);
+  top: var(--blob-y);
+  width: var(--blob-size);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  filter: blur(var(--blob-blur));
+}
+
+.tone1 {
+  background: var(--blob-1);
+}
+
+.tone2 {
+  background: var(--blob-2);
+}
+
+.tone3 {
+  background: var(--blob-3);
+}

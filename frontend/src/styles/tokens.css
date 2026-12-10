@@ -1,0 +1,75 @@
+/* 디자인 토큰 — docs/1-기획/1-6 디자인 가이드.md 기준
+   색·크기는 이 파일의 변수만 사용한다. */
+:root {
+  /* ── 컬러: Midnight Purple Hues ── */
+  --bg-deep: #000000; /* 인트로 로더, 페이지 전환 커튼 */
+  --bg: #0a0012; /* 기본 배경 */
+  --bg-elev: #150025; /* 카드, 섹션 구분 배경 */
+  --surface: #1f0037; /* 호버된 카드, 관리자 입력창 */
+  --line: #2a0049; /* 구분선, 틱 마크, 테두리 */
+  --brand: #35005d; /* 글로우, 그라데이션, 선택 영역 */
+
+  /* 파생 색 (가독성용) */
+  --text: #ffffff;
+  --text-sub: #9a8fab;
+  --accent: #b794ff; /* 아주 조금만 */
+
+  /* ── 글래스모피즘 ── */
+  --glass-bg: linear-gradient(135deg, rgb(255 255 255 / 0.1), rgb(255 255 255 / 0.03));
+  --glass-border: rgb(255 255 255 / 0.14);
+  --glass-border-gradient: linear-gradient(
+    135deg,
+    rgb(255 255 255 / 0.35),
+    rgb(255 255 255 / 0.06)
+  );
+  --glass-blur: 20px; /* Figma 40 ≈ CSS 20px */
+  --glass-strong-border: 1.5px;
+  --radius-card: 24px;
+  --radius-card-lg: 32px;
+  --radius-pill: 999px;
+
+  /* 배경 블롭 색 */
+  --blob-1: #35005d;
+  --blob-2: rgb(106 43 194 / 0.55); /* #6A2BC2 55% */
+  --blob-3: rgb(183 148 255 / 0.35); /* #B794FF 35% */
+  --blob-blur: 120px;
+
+  /* ── 폰트 ── */
+  --font-sans: 'Pretendard Variable', Pretendard, 'Inter Tight', system-ui, sans-serif;
+  --font-display: 'Inter Tight', 'Pretendard Variable', Pretendard, system-ui, sans-serif;
+  --font-serif: 'Instrument Serif', 'Times New Roman', serif;
+
+  /* ── 글자 크기 (데스크톱) ── */
+  --fs-display: clamp(56px, 8.33vw, 160px);
+  --fs-h1: 72px;
+  --fs-h2: 40px;
+  --fs-body: 18px;
+  --fs-meta: 13px;
+  --ls-meta: 0.08em;
+
+  /* ── 레이아웃 ── */
+  --content-max: 1680px;
+  --gutter: 120px;
+  --section-gap: 200px;
+}
+
+/* 1440px 이하: 좌우 여백 40px */
+@media (max-width: 1440px) {
+  :root {
+    --gutter: 40px;
+  }
+}
+
+/* 모바일: 글자 크기 축소, blur 절반 */
+@media (max-width: 768px) {
+  :root {
+    --fs-h1: 40px;
+    --fs-h2: 28px;
+    --fs-body: 16px;
+    --fs-meta: 12px;
+    --gutter: 20px;
+    --section-gap: 120px;
+    --glass-blur: 10px;
+    --blob-blur: 80px;
+  }
+}

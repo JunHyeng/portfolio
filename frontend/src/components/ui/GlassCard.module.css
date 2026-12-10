@@ -1,0 +1,52 @@
+.card {
+  position: relative;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--card-radius, var(--radius-card));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  backdrop-filter: blur(var(--glass-blur));
+  color: var(--text);
+}
+
+/* 테두리 그라데이션: 마스크로 1px 테두리만 남긴다 */
+@supports (mask-composite: exclude) or (-webkit-mask-composite: xor) {
+  .card {
+    border-color: transparent;
+  }
+
+  .card::before {
+    content: '';
+    position: absolute;
+    inset: -1px;
+    padding: 1px;
+    border-radius: inherit;
+    background: var(--glass-border-gradient);
+    -webkit-mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+}
+
+/* 강조 카드: 테두리만 accent 1.5px */
+.card.strong {
+  border: var(--glass-strong-border) solid var(--accent);
+}
+
+.card.strong::before {
+  content: none;
+}
+
+/* 빈 카드(Coming soon): 점선 테두리 */
+.card.dashed {
+  border: 1px dashed var(--glass-border);
+}
+
+.card.dashed::before {
+  content: none;
+}
