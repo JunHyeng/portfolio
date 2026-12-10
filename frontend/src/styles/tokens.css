@@ -66,6 +66,16 @@
   --fs-about-row-sub: 16px; /* 경력 역할 */
   --fs-about-cert: 19px; /* 자격증 목록 */
   --fs-about-pill: 15px; /* 기술 알약·버튼 */
+  /* Projects 목록·상세 — 시안 05-projects / 06-detail 1920 기준 */
+  --fs-projects-title: clamp(64px, 7.81vw, 150px); /* "Projects" 150px */
+  --fs-projects-count: 22px; /* (02) */
+  --fs-project-row-title: clamp(30px, 2.71vw, 52px); /* 목록 프로젝트명 */
+  --fs-project-empty: clamp(24px, 2.08vw, 40px); /* Next project — in progress */
+  --fs-detail-title: clamp(56px, 8.13vw, 156px); /* 상세 제목 */
+  --fs-detail-summary: 24px; /* 상세 한 줄 요약 */
+  --fs-detail-meta: 21px; /* 기간·팀·역할·스택 값 */
+  --fs-detail-body: 20px; /* 문제·역할 본문 */
+  --fs-next-title: clamp(48px, 6.77vw, 130px); /* 다음 프로젝트 */
   --fs-h1: 72px;
   --fs-h2: 40px;
   --fs-body: 18px;
@@ -105,6 +115,10 @@
     --fs-about-row-sub: 14px;
     --fs-about-cert: 16px;
     --fs-about-pill: 14px;
+    --fs-projects-count: 16px;
+    --fs-detail-summary: 18px;
+    --fs-detail-meta: 17px;
+    --fs-detail-body: 16px;
     --gutter: 20px;
     --section-gap: 120px;
     --glass-blur: 10px;

@@ -1,0 +1,58 @@
+/* /projects — 시안 docs/2-화면설계/svg-v2/05-projects.svg (1920×1080) */
+.page {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100svh;
+  /* RootLayout main의 헤더 여백만큼 끌어올려 블롭이 헤더 뒤까지 깔리게 */
+  margin-top: -120px;
+  padding: 180px var(--gutter) clamp(80px, 7vw, 140px);
+  overflow: hidden;
+}
+
+.inner {
+  position: relative;
+  z-index: 1;
+  max-width: var(--content-max);
+  margin: 0 auto;
+}
+
+/* 큰 제목 + (02) / 오른쪽 안내 문장 */
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px 40px;
+  margin-bottom: clamp(40px, 3.1vw, 60px);
+}
+
+.title {
+  margin-left: -0.05em; /* 큰 글자 왼쪽 여백 보정 (시안 x=112) */
+  font-size: var(--fs-projects-title);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+
+/* (02): 제목 오른쪽 위, 보라 */
+.count {
+  margin-left: 0.4em;
+  font-size: var(--fs-projects-count);
+  font-weight: 500;
+  letter-spacing: 0;
+  vertical-align: top;
+  color: var(--accent);
+}
+
+.note {
+  padding-bottom: 0.4em;
+  font-size: var(--fs-about-row-meta);
+  color: var(--text-sub);
+}
+
+@media (max-width: 767px) {
+  .page {
+    margin-top: -88px;
+    padding-top: 140px;
+  }
+}

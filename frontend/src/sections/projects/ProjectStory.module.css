@@ -1,0 +1,202 @@
+/* 상세 본문 — 시안 06-detail: 라벨 x=120, 내용 x=560~1800 (1240), 덩어리 사이 40 */
+.story {
+  display: grid;
+  gap: 40px;
+}
+
+.block {
+  display: grid;
+  grid-template-columns: minmax(0, 440fr) minmax(0, 1240fr);
+  align-items: start;
+}
+
+.label {
+  padding-top: 36px; /* 카드 안 첫 줄과 높이 맞춤 */
+  font-family: var(--font-display);
+  font-size: var(--fs-hero-meta);
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0.14em;
+  color: var(--text-sub);
+}
+
+.content {
+  min-width: 0;
+}
+
+.card {
+  min-height: 200px;
+  padding: 36px 40px;
+}
+
+.text {
+  font-size: var(--fs-detail-body);
+  line-height: 1.7;
+  white-space: pre-line; /* 문단 줄바꿈 유지 */
+}
+
+.bullets {
+  display: grid;
+  gap: 14px;
+  font-size: var(--fs-detail-body);
+  line-height: 1.6;
+}
+
+.bullets li::before {
+  content: '·';
+  margin-right: 0.6em;
+  color: var(--text-sub);
+}
+
+/* ── 트러블슈팅 4단계: 295×280 카드, 사이 20, 사이에 → ── */
+.steps {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.stepItem {
+  position: relative;
+}
+
+.step {
+  height: 100%;
+  min-height: 280px;
+  padding: 36px 28px;
+}
+
+.stepNo {
+  font-family: var(--font-display);
+  font-size: var(--fs-hero-meta);
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.stepTitle {
+  margin-top: 24px;
+  font-family: var(--font-sans);
+  font-size: var(--fs-about-row-title);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.stepBody {
+  margin-top: 12px;
+  font-size: var(--fs-about-row-meta);
+  line-height: 1.6;
+  color: var(--text-sub);
+  white-space: pre-line;
+}
+
+/* 카드 사이 화살표 (간격 20px 한가운데) */
+.arrow {
+  position: absolute;
+  top: 50%;
+  right: -10px;
+  z-index: 1;
+  font-size: var(--fs-about-row-meta);
+  color: var(--text-sub);
+  transform: translate(50%, -50%);
+}
+
+/* ── 링크 알약 200×56 ── */
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.linkPill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 200px;
+  height: 56px;
+  padding: 0 28px;
+  font-family: var(--font-display);
+  font-size: var(--fs-about-pill);
+  font-weight: 500;
+  transition: transform 0.3s ease;
+}
+
+.linkPill:hover,
+.linkPill:focus-visible {
+  transform: translateY(-2px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .linkPill {
+    transition: none;
+  }
+
+  .linkPill:hover,
+  .linkPill:focus-visible {
+    transform: none;
+  }
+}
+
+/* 태블릿 이하: 라벨을 위로, 단계 카드 2열 */
+@media (max-width: 1024px) {
+  .block {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  .label {
+    padding-top: 0;
+  }
+
+  .steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  /* 2열에서는 줄 끝 카드 뒤 화살표 숨김 */
+  .stepItem:nth-child(2n) .arrow {
+    display: none;
+  }
+
+  .card,
+  .step {
+    min-height: 0;
+  }
+}
+
+@media (max-width: 767px) {
+  .story {
+    gap: 32px;
+  }
+
+  .card {
+    padding: 24px;
+  }
+
+  .steps {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+  }
+
+  .step {
+    padding: 24px;
+  }
+
+  .stepTitle {
+    margin-top: 12px;
+  }
+
+  /* 1열: 화살표는 카드 아래 가운데, 아래쪽으로 */
+  .arrow,
+  .stepItem:nth-child(2n) .arrow {
+    display: block;
+    top: auto;
+    right: auto;
+    bottom: -14px;
+    left: 50%;
+    transform: translate(-50%, 50%) rotate(90deg);
+  }
+
+  .linkPill {
+    flex: 1;
+    min-width: 0;
+  }
+}

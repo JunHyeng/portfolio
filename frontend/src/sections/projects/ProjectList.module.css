@@ -1,0 +1,186 @@
+/* /projects 목록 줄 — 시안 05-projects: 1680×120, 모서리 24, 사이 20
+   열 위치(카드 기준): NO 40 / PROJECT 180 / ROLE 860 / STACK 1180 / YEAR 오른쪽 끝 40 */
+.columns,
+.row {
+  display: grid;
+  grid-template-columns:
+    minmax(0, 140fr) minmax(0, 680fr) minmax(0, 320fr) minmax(0, 420fr)
+    minmax(64px, 80fr);
+  align-items: center;
+  column-gap: 0;
+}
+
+/* 열 이름 줄 (NO · PROJECT · ROLE · STACK · YEAR) */
+.columns {
+  padding: 0 40px 18px;
+  font-size: var(--fs-hero-label);
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  color: var(--text-sub);
+}
+
+.columns span:last-child,
+.year {
+  text-align: right;
+}
+
+.list {
+  display: grid;
+  gap: 20px;
+}
+
+.row {
+  min-height: 120px;
+  padding: 20px 40px;
+}
+
+.link {
+  transition:
+    transform 0.3s ease,
+    border-color 0.3s ease;
+}
+
+/* 마우스를 올리거나 키보드로 고르면 테두리가 보라색 (시안 첫 줄) */
+.link:hover,
+.link:focus-visible {
+  border-color: var(--accent);
+  transform: translateY(-2px);
+}
+
+.link:hover::before,
+.link:focus-visible::before {
+  background: var(--accent);
+}
+
+.no {
+  font-family: var(--font-display);
+  font-size: var(--fs-about-row-meta);
+  font-weight: 500;
+  color: var(--text-sub);
+}
+
+.link:hover .no,
+.link:focus-visible .no {
+  color: var(--accent);
+}
+
+.title {
+  padding-right: 24px;
+  font-family: var(--font-serif);
+  font-size: var(--fs-project-row-title);
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1.15;
+  letter-spacing: 0;
+}
+
+.role {
+  padding-right: 16px;
+  font-size: var(--fs-about-row-meta);
+  color: var(--text-sub);
+}
+
+/* 기술 알약 38px — 작은 요소라 blur 없이 글래스 배경·테두리만 */
+.stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 10px;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  height: 38px;
+  padding: 0 18px;
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-pill);
+  background: var(--glass-bg);
+  font-family: var(--font-display);
+  font-size: var(--fs-meta);
+  font-weight: 500;
+}
+
+.more {
+  color: var(--text-sub);
+}
+
+.year {
+  font-family: var(--font-display);
+  font-size: var(--fs-about-row-meta);
+  color: var(--text-sub);
+}
+
+/* 빈 자리 줄 */
+.emptyText {
+  grid-column: 2 / -1;
+  font-family: var(--font-serif);
+  font-size: var(--fs-project-empty);
+  font-style: italic;
+  color: var(--text-sub);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .link {
+    transition: none;
+  }
+
+  .link:hover,
+  .link:focus-visible {
+    transform: none;
+  }
+}
+
+/* 태블릿 이하: 열 이름 숨기고 한 줄 카드를 여러 줄로 */
+@media (max-width: 1024px) {
+  .columns {
+    display: none;
+  }
+
+  .row {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-areas:
+      'no title year'
+      '. role role'
+      '. stack stack';
+    column-gap: 20px;
+    row-gap: 12px;
+    padding: 24px 28px;
+  }
+
+  .no {
+    grid-area: no;
+  }
+
+  .title {
+    grid-area: title;
+    padding-right: 0;
+  }
+
+  .role {
+    grid-area: role;
+  }
+
+  .stack {
+    grid-area: stack;
+  }
+
+  .year {
+    grid-area: year;
+  }
+
+  .emptyText {
+    grid-column: 2 / -1;
+  }
+}
+
+@media (max-width: 767px) {
+  .row {
+    padding: 20px;
+    column-gap: 14px;
+  }
+
+  .pill {
+    height: 32px;
+    padding: 0 14px;
+  }
+}
