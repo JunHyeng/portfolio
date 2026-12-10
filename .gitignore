@@ -2,6 +2,9 @@
 .idea/
 *.iml
 
+# Obsidian 설정 (docs/를 Obsidian으로 열 때 생김)
+.obsidian/
+
 # OS 임시 파일
 Thumbs.db
 ehthumbs.db
