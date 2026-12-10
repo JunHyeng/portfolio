@@ -57,6 +57,15 @@
   --fs-contact-email: clamp(22px, 1.67vw, 32px); /* Contact 이메일 카드 주소 */
   --fs-contact-sub: 21px; /* Contact 안내 문장 */
   --fs-contact-row: 17px; /* Contact 카드 링크 줄 */
+  /* About 페이지 — 시안 04-about 1920 기준 */
+  --fs-about-heading: clamp(40px, 3.96vw, 76px); /* 큰 문장 76px */
+  --fs-about-intro: 22px; /* 큰 문장 아래 소개 */
+  --fs-about-name: 22px; /* 사진 카드 이름 */
+  --fs-about-row-title: clamp(20px, 1.35vw, 26px); /* 경력 회사명·학력 */
+  --fs-about-row-meta: 17px; /* 경력 기간·설명 */
+  --fs-about-row-sub: 16px; /* 경력 역할 */
+  --fs-about-cert: 19px; /* 자격증 목록 */
+  --fs-about-pill: 15px; /* 기술 알약·버튼 */
   --fs-h1: 72px;
   --fs-h2: 40px;
   --fs-body: 18px;
@@ -90,6 +99,12 @@
     --fs-works-count: 28px;
     --fs-contact-sub: 17px;
     --fs-contact-row: 15px;
+    --fs-about-intro: 17px;
+    --fs-about-name: 19px;
+    --fs-about-row-meta: 15px;
+    --fs-about-row-sub: 14px;
+    --fs-about-cert: 16px;
+    --fs-about-pill: 14px;
     --gutter: 20px;
     --section-gap: 120px;
     --glass-blur: 10px;

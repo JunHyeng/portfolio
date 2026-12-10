@@ -1,16 +1,25 @@
+import { Link } from 'react-router';
+import BlobBackground, { type Blob } from '../components/ui/BlobBackground';
+import GlassCard from '../components/ui/GlassCard';
 import content from '../content/content';
+import AboutIntro from '../sections/about/AboutIntro';
+import EducationCards from '../sections/about/EducationCards';
+import SkillGroups from '../sections/about/SkillGroups';
 import Timeline, { type TimelineItem } from '../sections/about/Timeline';
-import type { CertificateType, SkillLevel } from '../types/content';
-import styles from './pages.module.css';
+import styles from './AboutPage.module.css';
 
-// T2-3b 샘플 데이터 섹션 자리 — 경력·학력·자격증은 스크롤 게이지 타임라인 적용,
-// 나머지(사진·이력서 버튼)는 T6-1에서 교체
+// T2-D4 정적 구현 — 시안 docs/2-화면설계/svg-v2/04-about.svg (1920×2600)
+// 경력은 시안의 글래스 줄 카드 + 스크롤 게이지(I-13). 상단 리빌 등 나머지 애니메이션은 T6-1
 const { profile, careers, certificates, skills } = content;
 
-const certTypeLabel: Record<CertificateType, string> = {
-  EDUCATION: '학력',
-  CERTIFICATE: '자격증',
-};
+// 시안 블롭 5개 (세로 위치는 페이지 전체 높이 2600 기준 %)
+const ABOUT_BLOBS: Blob[] = [
+  { x: '80.7%', y: '20%', size: '64.6vw', tone: 1 },
+  { x: '15.6%', y: '46.2%', size: '52vw', tone: 2 },
+  { x: '83.3%', y: '57.7%', size: '39.6vw', tone: 3 },
+  { x: '26%', y: '84.6%', size: '62.5vw', tone: 1 },
+  { x: '78%', y: '88.5%', size: '43.75vw', tone: 2 },
+];
 
 const careerItems: TimelineItem[] = careers.map((career) => ({
   key: `${career.company}-${career.period}`,
@@ -20,47 +29,51 @@ const careerItems: TimelineItem[] = careers.map((career) => ({
   body: career.description,
 }));
 
-const certificateItems: TimelineItem[] = certificates.map((cert) => ({
-  key: cert.name,
-  meta: [certTypeLabel[cert.type], cert.acquiredAt].filter(Boolean).join(' · '),
-  title: cert.name,
-}));
-
-const levelLabel: Record<SkillLevel, string> = {
-  WORK: '실무',
-  PROJECT: '프로젝트',
-  LEARNING: '학습 중',
-};
-
 export default function AboutPage() {
   return (
-    <div className={styles.stack}>
-      <section className={styles.section}>
-        <p className={styles.meta}>About</p>
-        <h1 className={styles.display}>{profile.nameKo}</h1>
-        <p className={styles.lead}>{profile.summary}</p>
-      </section>
+    <div className={styles.page}>
+      <BlobBackground blobs={ABOUT_BLOBS} />
 
-      <section className={styles.section}>
-        <p className={styles.meta}>Career</p>
-        <Timeline items={careerItems} label="경력" />
-      </section>
+      <div className={styles.inner}>
+        <AboutIntro profile={profile} />
 
-      <section className={styles.section}>
-        <p className={styles.meta}>Certificates · Education</p>
-        <Timeline items={certificateItems} label="학력·자격증" />
-      </section>
+        <section className={`${styles.section} ${styles.first}`} aria-labelledby="about-experience">
+          <h2 id="about-experience" className={styles.heading}>
+            EXPERIENCE
+          </h2>
+          <Timeline items={careerItems} label="경력" variant="card" />
+        </section>
 
-      <section className={styles.section}>
-        <p className={styles.meta}>Skills</p>
-        <ul className={styles.tags}>
-          {skills.map((skill) => (
-            <li key={skill.name} className={styles.tag}>
-              {skill.name} · {levelLabel[skill.level]}
-            </li>
-          ))}
-        </ul>
-      </section>
+        <section className={styles.section} aria-labelledby="about-education">
+          <h2 id="about-education" className={styles.heading}>
+            EDUCATION &amp; CERTIFICATES
+          </h2>
+          <EducationCards certificates={certificates} />
+        </section>
+
+        <section className={styles.section} aria-labelledby="about-skills">
+          <h2 id="about-skills" className={styles.heading}>
+            SKILLS
+          </h2>
+          <SkillGroups skills={skills} />
+        </section>
+
+        <div className={styles.actions}>
+          {profile.resumeUrl ? (
+            <a href={profile.resumeUrl} download className={styles.resume}>
+              이력서 PDF 다운로드 <span aria-hidden="true">↓</span>
+            </a>
+          ) : (
+            // 이력서 파일이 아직 없음 → 누를 수 없는 버튼으로 표시 (관리자에서 올리면 링크가 됨)
+            <span className={`${styles.resume} ${styles.disabled}`} aria-disabled="true">
+              이력서 PDF 준비 중
+            </span>
+          )}
+          <GlassCard as={Link} to="/contact" radius="var(--radius-pill)" className={styles.contact}>
+            Contact <span aria-hidden="true">→</span>
+          </GlassCard>
+        </div>
+      </div>
     </div>
   );
 }

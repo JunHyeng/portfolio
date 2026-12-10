@@ -1,0 +1,128 @@
+/* About 학력·자격증 카드 2장 + 기술 카드 3장 — 시안 04-about (1920 기준) */
+
+/* 학력·자격증: 820×260 두 장, 사이 40 */
+.grid2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 40px;
+}
+
+/* 기술: 520×240 세 장, 사이 60 */
+.grid3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(24px, 3.1vw, 60px);
+}
+
+.card {
+  min-height: 240px;
+  padding: 40px;
+}
+
+.grid3 .card {
+  padding: 40px 36px;
+}
+
+.cardLabel {
+  font-family: var(--font-sans);
+  font-size: var(--fs-meta);
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0.15em;
+  color: var(--text-sub);
+}
+
+/* ── 학력 ── */
+.edu {
+  margin-top: 28px;
+}
+
+.eduName {
+  font-size: var(--fs-about-row-title);
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.eduMeta {
+  margin-top: 10px;
+  font-size: var(--fs-about-row-meta);
+  color: var(--text-sub);
+}
+
+/* ── 자격증 ── */
+.certs {
+  display: grid;
+  gap: 10px;
+  margin-top: 24px;
+}
+
+.cert {
+  font-size: var(--fs-about-cert);
+  line-height: 1.4;
+}
+
+.cert::before {
+  content: '·';
+  margin-right: 0.5em;
+  color: var(--text-sub);
+}
+
+.certYear {
+  margin-left: 0.6em;
+  font-size: var(--fs-about-row-sub);
+  color: var(--text-sub);
+}
+
+/* ── 기술 알약 (42px 높이) — 작은 요소가 많아 backdrop-filter 없이 글래스 배경·테두리만 (3-4 글래스 성능 규칙) ── */
+.pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 10px;
+  margin-top: 24px;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  height: 42px;
+  padding: 0 22px;
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-pill);
+  background: var(--glass-bg);
+  font-family: var(--font-display);
+  font-size: var(--fs-about-pill);
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+
+@media (max-width: 1024px) {
+  .grid3 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .card,
+  .grid3 .card {
+    min-height: 0;
+  }
+}
+
+@media (max-width: 767px) {
+  .grid2 {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+
+  .grid3 {
+    gap: 20px;
+  }
+
+  .card,
+  .grid3 .card {
+    padding: 28px 24px;
+  }
+
+  .pill {
+    height: 38px;
+    padding: 0 18px;
+  }
+}

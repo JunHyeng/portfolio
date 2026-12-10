@@ -1,0 +1,111 @@
+/* About 상단 — 시안 04-about: 글자 x=120 / 사진 카드 x=1300, 500×620 (1920 기준) */
+.intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(300px, 26vw, 500px);
+  align-items: start;
+  gap: 48px;
+}
+
+/* 시안에서 (ABOUT)가 사진 카드 위끝보다 70px 아래 */
+.text {
+  padding-top: clamp(24px, 3.6vw, 70px);
+}
+
+.label {
+  font-size: var(--fs-hero-meta);
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: var(--text-sub);
+}
+
+.heading {
+  display: flex;
+  flex-direction: column;
+  margin-top: clamp(32px, 3.4vw, 64px);
+  font-family: var(--font-sans);
+  font-size: var(--fs-about-heading);
+  font-weight: 700;
+  line-height: 1.26;
+  letter-spacing: -0.026em;
+}
+
+.summary {
+  max-width: 26em; /* 시안처럼 두 줄로 */
+  margin-top: clamp(40px, 4.2vw, 80px);
+  font-size: var(--fs-about-intro);
+  line-height: 1.7;
+  color: var(--text-sub);
+}
+
+/* ── 사진 카드 ── */
+.photoCard {
+  margin: 0;
+  padding: 22px 22px 0;
+}
+
+.photo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 456 / 500;
+  overflow: hidden;
+  border-radius: 20px;
+  background: color-mix(in srgb, var(--surface) 75%, transparent);
+}
+
+.img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.placeholder {
+  font-size: var(--fs-meta);
+  font-weight: 500;
+  letter-spacing: var(--ls-meta);
+  color: var(--text-sub);
+}
+
+.caption {
+  padding: 22px 8px 24px;
+}
+
+.names {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 20px;
+}
+
+.nameKo {
+  font-size: var(--fs-about-name);
+  font-weight: 700;
+}
+
+.nameEn {
+  font-family: var(--font-display);
+  font-size: var(--fs-about-row-meta);
+  color: var(--text-sub);
+}
+
+.role {
+  margin-top: 6px;
+  font-family: var(--font-display);
+  font-size: var(--fs-meta);
+  color: var(--text-sub);
+}
+
+/* 태블릿·모바일: 사진 카드를 글자 아래로 */
+@media (max-width: 1024px) {
+  .intro {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .text {
+    padding-top: 0;
+  }
+
+  .photoCard {
+    width: min(420px, 100%);
+  }
+}
