@@ -1,0 +1,83 @@
+/* 메인 Works B안 — 시안 docs/2-화면설계/svg-v2/03-works-b.svg (1920×1080)
+   --u = 시안 1px. 화면 너비·높이 중 작은 쪽 비율로 줄어든다. */
+.works {
+  --u: min(calc(100vw / 1920), calc(100svh / 1080));
+
+  position: relative;
+  height: 100vh;
+  height: 100svh;
+  min-height: 640px;
+  overflow: hidden;
+}
+
+/* 왼쪽 절반: 정보 패널 (시안 x 120~900) */
+.left {
+  position: absolute;
+  inset: 0 50% 0 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  padding: calc(120 * var(--u)) calc(60 * var(--u)) calc(160 * var(--u)) var(--gutter);
+}
+
+/* 가운데 세로선 (시안 y 150~950) */
+.divider {
+  position: absolute;
+  top: calc(150 * var(--u));
+  bottom: calc(130 * var(--u));
+  left: 50%;
+  z-index: 1;
+  width: 1px;
+  background: var(--line);
+}
+
+/* 오른쪽 절반: 카드가 구분선에서 잘려 보이게 */
+.track {
+  position: absolute;
+  inset: 0 0 0 calc(50% + 2px);
+  overflow: hidden;
+}
+
+/* SCROLL ↓ (시안 오른쪽 아래) */
+.scrollHint {
+  position: absolute;
+  right: var(--gutter);
+  bottom: calc(30 * var(--u));
+  z-index: 1;
+  font-size: var(--fs-meta);
+  font-weight: 500;
+  letter-spacing: var(--ls-meta);
+  color: var(--text-sub);
+}
+
+/* 태블릿·모바일: 위 패널, 아래 가로 스크롤 카드 (스와이프 다듬기는 T4-3) */
+@media (max-width: 1024px) {
+  .works {
+    --u: 1px;
+
+    height: auto;
+    min-height: 0;
+    padding: 80px 0;
+  }
+
+  .left {
+    position: static;
+    padding: 0 var(--gutter);
+  }
+
+  .divider,
+  .scrollHint {
+    display: none;
+  }
+
+  .track {
+    position: static;
+    display: flex;
+    gap: 16px;
+    margin-top: 32px;
+    padding: 4px var(--gutter) 16px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--gutter);
+  }
+}

@@ -1,0 +1,69 @@
+/* 휠 카드 — 정면 카드 240×386 기준 크기, 옆 카드는 scale로 줄임.
+   중심: 오른쪽 영역 가로 52%(시안 x 1460), 세로 50%(시안 y 540) */
+.card {
+  position: absolute;
+  top: 50%;
+  left: 52.2%;
+  display: block;
+  width: calc(240 * var(--u));
+  height: calc(386 * var(--u));
+  margin: calc(-193 * var(--u)) 0 0 calc(-120 * var(--u));
+  transform: translate(calc(var(--x) * var(--u)), calc(var(--y) * var(--u))) rotate(var(--r))
+    scale(var(--s));
+}
+
+.image {
+  position: absolute;
+  inset: calc(10 * var(--u));
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--surface) 75%, transparent);
+}
+
+.img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* 이미지가 아직 없을 때: 프로젝트 이름 */
+.noImage {
+  padding: calc(20 * var(--u));
+  font-family: var(--font-serif);
+  font-size: calc(32 * var(--u));
+  font-style: italic;
+  line-height: 1.1;
+  color: var(--text-sub);
+}
+
+.soon {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--fs-meta);
+  font-weight: 500;
+  color: var(--text-sub);
+}
+
+@media (max-width: 1024px) {
+  .card {
+    position: relative;
+    top: auto;
+    left: auto;
+    flex: none;
+    width: 220px;
+    height: 340px;
+    margin: 0;
+    transform: none;
+    visibility: visible !important;
+    scroll-snap-align: start;
+  }
+
+  .noImage {
+    font-size: 28px;
+  }
+}

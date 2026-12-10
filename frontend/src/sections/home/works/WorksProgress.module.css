@@ -1,0 +1,71 @@
+/* 왼쪽 아래 진행 표시 — 시안 x 120, y 925~1046 */
+.progress {
+  position: absolute;
+  left: var(--gutter);
+  bottom: calc(30 * var(--u));
+  z-index: 1;
+}
+
+.count {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  font-weight: 500;
+  line-height: 1;
+}
+
+.current {
+  font-size: var(--fs-works-count);
+}
+
+.total {
+  font-size: 18px;
+  color: var(--text-sub);
+}
+
+/* 눈금 31개, 간격 약 20.7px → 전체 602px */
+.ticks {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  width: clamp(280px, calc(602 * var(--u)), 602px);
+  height: 22px;
+  margin-top: calc(28 * var(--u));
+}
+
+.tick {
+  width: 2px;
+  height: 12px;
+  background: var(--line);
+}
+
+.tick.major {
+  height: 22px;
+}
+
+.tick.lit {
+  background: var(--text);
+}
+
+.label {
+  margin-top: calc(24 * var(--u));
+  font-size: var(--fs-meta);
+  font-weight: 500;
+  letter-spacing: var(--ls-meta);
+  color: var(--text-sub);
+}
+
+@media (max-width: 1024px) {
+  .progress {
+    position: static;
+    margin: 24px var(--gutter) 0;
+  }
+
+  .ticks {
+    margin-top: 16px;
+  }
+
+  .label {
+    margin-top: 16px;
+  }
+}

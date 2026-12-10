@@ -46,6 +46,10 @@
   --fs-hero-meta: 14px;
   --fs-hero-label: 12px; /* 카드 라벨·SCROLL 버튼 */
   --fs-hero-card: 21px;
+  --fs-works-title: clamp(48px, 5.42vw, 104px); /* 시안 03-works-b 1920 기준 104px */
+  --fs-works-desc: 21px;
+  --fs-works-meta: 15px;
+  --fs-works-count: 36px;
   --fs-h1: 72px;
   --fs-h2: 40px;
   --fs-body: 18px;
@@ -74,6 +78,9 @@
     --fs-meta: 12px;
     --fs-hero-meta: 12px;
     --fs-hero-card: 18px;
+    --fs-works-desc: 17px;
+    --fs-works-meta: 13px;
+    --fs-works-count: 28px;
     --gutter: 20px;
     --section-gap: 120px;
     --glass-blur: 10px;

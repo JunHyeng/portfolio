@@ -1,0 +1,109 @@
+/* 정보 패널 — 시안 780×660, 안쪽 여백 50 */
+.panel {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-height: calc(660 * var(--u));
+  padding: max(28px, calc(56 * var(--u))) max(24px, calc(50 * var(--u)))
+    max(28px, calc(44 * var(--u)));
+}
+
+/* (01) ──── REACT · SPRING BOOT */
+.meta {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  font-size: var(--fs-works-meta);
+  font-weight: 500;
+  letter-spacing: var(--ls-meta);
+  text-transform: uppercase;
+  color: var(--text-sub);
+}
+
+.number {
+  font-size: 16px;
+  color: var(--accent);
+}
+
+.line {
+  flex: 1;
+  max-width: 340px;
+  height: 1px;
+  background: var(--text-sub);
+}
+
+.title {
+  margin-top: max(32px, calc(60 * var(--u)));
+  font-family: var(--font-serif);
+  font-size: var(--fs-works-title);
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1;
+}
+
+/* 설명 2줄까지 */
+.desc {
+  display: -webkit-box;
+  max-width: 30em;
+  margin-top: 28px;
+  overflow: hidden;
+  font-size: var(--fs-works-desc);
+  line-height: 1.7;
+  color: var(--text-sub);
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 24px;
+}
+
+.chip {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 136px;
+  height: 40px;
+  padding: 0 20px;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+/* VIEW PROJECT → (패널 아래쪽에 붙음) */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  align-self: flex-start;
+  width: 200px;
+  height: 56px;
+  margin-top: auto;
+  border-radius: var(--radius-pill);
+  background: var(--accent);
+  font-size: var(--fs-meta);
+  font-weight: 500;
+  letter-spacing: var(--ls-meta);
+  color: var(--bg);
+}
+
+@media (max-width: 1024px) {
+  .panel {
+    min-height: 0;
+  }
+
+  .button {
+    margin-top: 40px;
+  }
+}
+
+@media (max-width: 767px) {
+  .chip {
+    min-width: 0;
+    height: 36px;
+    font-size: 13px;
+  }
+}
