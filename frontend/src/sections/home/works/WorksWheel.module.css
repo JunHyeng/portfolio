@@ -50,7 +50,8 @@
   color: var(--text-sub);
 }
 
-/* 태블릿·모바일: 위 패널, 아래 가로 스크롤 카드 (스와이프 다듬기는 T4-3) */
+/* 태블릿·모바일: 위 패널, 아래 가로 스와이프 카드.
+   카드가 가운데에 맞춰 멈추고, 가운데 카드가 현재 카드 (setupSwipe) */
 @media (max-width: 1024px) {
   .works {
     --u: 1px;
@@ -71,13 +72,21 @@
   }
 
   .track {
+    --list-card-w: 220px;
+
     position: static;
     display: flex;
     gap: 16px;
     margin-top: 32px;
-    padding: 4px var(--gutter) 16px;
+    /* 첫·마지막 카드도 가운데까지 올 수 있게 좌우 여백 */
+    padding: 4px calc(50% - var(--list-card-w) / 2) 16px;
     overflow-x: auto;
+    overscroll-behavior-x: contain; /* 끝에서 브라우저 뒤로 가기 제스처 막기 */
     scroll-snap-type: x mandatory;
-    scroll-padding-inline: var(--gutter);
+    scrollbar-width: none;
+  }
+
+  .track::-webkit-scrollbar {
+    display: none;
   }
 }

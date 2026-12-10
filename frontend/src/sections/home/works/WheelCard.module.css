@@ -68,20 +68,35 @@
     top: auto;
     left: auto;
     flex: none;
-    width: 220px;
-    height: 340px;
+    width: var(--list-card-w, 220px);
+    height: calc(var(--list-card-w, 220px) * 1.545);
     margin: 0;
     transform: none;
     visibility: visible !important;
-    scroll-snap-align: start;
+    scroll-snap-align: center;
+    transition:
+      transform 0.4s ease,
+      opacity 0.4s ease;
   }
 
-  /* 가로 목록에서는 모든 카드 클릭 가능 */
+  /* 가로 목록에서는 모든 카드 클릭 가능, 가운데가 아닌 카드는 살짝 작고 흐리게 */
   .inactive {
     pointer-events: auto;
+    opacity: 0.55;
+    transform: scale(0.92);
   }
 
   .noImage {
     font-size: 28px;
+  }
+}
+
+@media (max-width: 1024px) and (prefers-reduced-motion: reduce) {
+  .card {
+    transition: opacity 0.3s ease;
+  }
+
+  .inactive {
+    transform: none;
   }
 }

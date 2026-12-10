@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react';
 import { useSearchParams } from 'react-router';
 import BlobBackground, { type Blob } from '../../../components/ui/BlobBackground';
+import useMediaQuery from '../../../hooks/useMediaQuery';
 import type { Project } from '../../../types/content';
 import WheelCard from './WheelCard';
 import WorksInfoPanel from './WorksInfoPanel';
@@ -31,6 +32,8 @@ export default function WorksWheel({ projects }: WorksWheelProps) {
     : null;
   const initialIndex = devActive ?? 0;
 
+  // 1024px 이하: 휠 대신 가로 스와이프 목록 (CSS·useWorksWheelMotion과 같은 기준)
+  const listMode = useMediaQuery('(max-width: 1024px)');
   const sectionRef = useRef<HTMLElement>(null);
   const [activeIndex, setActiveIndex] = useState(initialIndex);
   const [lit, setLit] = useState(() => litFor(initialIndex, items.length));
@@ -55,7 +58,7 @@ export default function WorksWheel({ projects }: WorksWheelProps) {
 
       <div className={styles.track} data-wheel-track>
         {items.map((item, i) => (
-          <WheelCard key={item.key} item={item} isFront={i === activeIndex} />
+          <WheelCard key={item.key} item={item} isFront={i === activeIndex} listMode={listMode} />
         ))}
       </div>
 
