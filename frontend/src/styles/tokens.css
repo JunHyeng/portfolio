@@ -41,6 +41,11 @@
 
   /* ── 글자 크기 (데스크톱) ── */
   --fs-display: clamp(56px, 8.33vw, 160px);
+  --fs-hero-name: clamp(56px, 10.94vw, 210px); /* 시안 01-hero 1920 기준 210px */
+  --fs-hero-role: clamp(40px, 9.17vw, 176px); /* 시안 01-hero 1920 기준 176px */
+  --fs-hero-meta: 14px;
+  --fs-hero-label: 12px; /* 카드 라벨·SCROLL 버튼 */
+  --fs-hero-card: 21px;
   --fs-h1: 72px;
   --fs-h2: 40px;
   --fs-body: 18px;
@@ -67,6 +72,8 @@
     --fs-h2: 28px;
     --fs-body: 16px;
     --fs-meta: 12px;
+    --fs-hero-meta: 12px;
+    --fs-hero-card: 18px;
     --gutter: 20px;
     --section-gap: 120px;
     --glass-blur: 10px;
