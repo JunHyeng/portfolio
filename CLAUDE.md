@@ -1,5 +1,7 @@
 # Akin Portfolio — 이준형(JunHyung Lee) 포트폴리오
 
+> **모든 답변·설명·커밋 메시지 설명은 한국어로 작성한다.**
+
 - 채용 담당자용 사용자 화면 + 내가 쓰는 관리자(CRUD) 화면 + Spring Boot API
 - frontend/: Vite React TS, GSAP, Vercel / backend/: Java 25 Spring Boot 3, JPA, PostgreSQL, Render
 - 사용자 화면은 빌드 때 /api/public/content 를 받아 정적으로 만든다 (런타임 API 호출 금지)
