@@ -41,6 +41,7 @@
 
   /* ── 글자 크기 (데스크톱) ── */
   --fs-display: clamp(56px, 8.33vw, 160px);
+  --fs-intro: clamp(44px, 6.25vw, 120px); /* 인트로 커튼 Akin's Portfolio */
   --fs-hero-name: clamp(56px, 10.94vw, 210px); /* 시안 01-hero 1920 기준 210px */
   --fs-hero-role: clamp(40px, 9.17vw, 176px); /* 시안 01-hero 1920 기준 176px */
   --fs-hero-meta: 14px;

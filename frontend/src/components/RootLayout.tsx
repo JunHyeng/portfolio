@@ -1,16 +1,29 @@
+import { useCallback, useState } from 'react';
 import { Outlet } from 'react-router';
 import useLenis from '../hooks/useLenis';
 import Footer from './Footer';
 import Header from './Header';
+import IntroLoader from './intro/IntroLoader';
+import { sessionStore, shouldPlayIntro } from './intro/introGate';
 import styles from './RootLayout.module.css';
 
-// 사용자용 공통 틀: 헤더 + 페이지 + 푸터 + 부드러운 스크롤(Lenis)
+// 첫 화면을 그리기 전에 정해야 사이트가 먼저 번쩍 보이지 않는다
+function initialIntro() {
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  return shouldPlayIntro(sessionStore(), reduced);
+}
+
+// 사용자용 공통 틀: 인트로 커튼 + 헤더 + 페이지 + 푸터 + 부드러운 스크롤(Lenis)
 // (커서·페이지 전환도 이후 작업에서 여기에 추가)
 export default function RootLayout() {
   useLenis();
+  const [showIntro, setShowIntro] = useState(initialIntro);
+  const hideIntro = useCallback(() => setShowIntro(false), []);
 
   return (
     <div className={styles.root}>
+      {showIntro && <IntroLoader onComplete={hideIntro} />}
+
       <Header />
 
       <main className={styles.main}>

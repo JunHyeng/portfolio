@@ -1,0 +1,86 @@
+/* I-02 인트로 커튼 — 화면 전체를 덮는 검은 막 두 장 */
+.root {
+  position: fixed;
+  inset: 0;
+  z-index: 1000; /* 헤더(100)보다 위 */
+  cursor: pointer;
+}
+
+/* 막 한 장 = 화면 절반 */
+.panel {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50%;
+  overflow: hidden;
+  background: var(--bg-deep);
+}
+
+.left {
+  left: 0;
+}
+
+.right {
+  right: 0;
+}
+
+/* 막 안쪽 레이어는 화면 전체 폭(막의 200%) — 오른쪽 막은 -100%에 두어 자기 절반만 보인다 */
+.layer {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 200%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.right .layer {
+  left: -100%;
+}
+
+.phrase {
+  margin: 0;
+  font-size: var(--fs-intro);
+  line-height: 1;
+  color: var(--text);
+  white-space: nowrap;
+}
+
+/* 줄 마스크: 글자가 이 상자 아래에서 올라온다 (이탤릭 꼬리가 잘리지 않게 위아래 여유) */
+.mask {
+  display: inline-block;
+  overflow: hidden;
+  padding: 0.08em 0.06em 0.14em;
+}
+
+.char {
+  display: inline-block;
+}
+
+.serif {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+}
+
+.sans {
+  font-family: var(--font-display);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+/* 가운데 보라 세로선 — 가운데서 위아래로 그어진다 */
+.line {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 1px;
+  margin-left: -0.5px;
+  background: var(--accent);
+  box-shadow: 0 0 12px var(--accent);
+  transform: scaleY(0);
+  transform-origin: 50% 50%;
+}
