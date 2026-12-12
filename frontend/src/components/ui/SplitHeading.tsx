@@ -35,10 +35,12 @@ export default function SplitHeading({
       const chars = visual.querySelectorAll('[data-split-char]');
       const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-      // 멈춘 채 만들어 두면 from()이 첫 그림 전에 바로 숨긴다 (useGSAP은 화면을 그리기 전에 실행)
+      // 멈춘 채 만들어 두면 첫 그림 전에 바로 숨긴다 (useGSAP은 화면을 그리기 전에 실행).
+      // from() 대신 fromTo(): 끝값을 지금 값에서 읽지 않는다. 개발 모드(StrictMode)에서 두 번 만들어질 때
+      // delay가 있는 줄은 숨긴 상태(0)가 남아 from()이 0 → 0으로 끝나 안 보이는 버그가 있었음 (2026-12-12)
       const tl = gsap.timeline({ paused: true });
-      if (reduce) tl.from(visual, { opacity: 0, duration: 0.6 }, delay);
-      else tl.from(chars, { yPercent: 110, stagger: 0.03 }, delay);
+      if (reduce) tl.fromTo(visual, { opacity: 0 }, { opacity: 1, duration: 0.6 }, delay);
+      else tl.fromTo(chars, { yPercent: 110 }, { yPercent: 0, stagger: 0.03 }, delay);
 
       // 인트로 신호가 온 뒤에야 스크롤 감지를 시작 → 화면 85% 지점에 들어오면 한 번 재생
       const watch = contextSafe!(() => {
