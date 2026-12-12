@@ -83,6 +83,12 @@
   --fs-meta: 13px;
   --ls-meta: 0.08em;
 
+  /* ── 포커스 링 (키보드 이동 표시, 3-10 품질 기준) ──
+     --accent는 배경(#0A0012)과 대비 3:1 이상 → WCAG 2.2 포커스 표시 기준 충족 */
+  --focus-ring-color: var(--accent);
+  --focus-ring-width: 2px;
+  --focus-ring-offset: 3px;
+
   /* ── 레이아웃 ── */
   --content-max: 1680px;
   --gutter: 120px;

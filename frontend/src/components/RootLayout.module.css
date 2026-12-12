@@ -5,10 +5,37 @@
   flex-direction: column;
 }
 
+/* 건너뛰기 링크 — 화면 밖에 있다가 키보드 포커스를 받으면 왼쪽 위에 나타남 (헤더보다 위) */
+.skipLink {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  min-height: 44px; /* 누름 영역 44px (3-10) */
+  padding: 0 20px;
+  border-radius: var(--radius-pill);
+  background: var(--accent);
+  font-size: var(--fs-meta);
+  font-weight: 600;
+  color: var(--bg);
+  transform: translateY(-200%);
+}
+
+.skipLink:focus-visible {
+  transform: none;
+}
+
 /* 고정 헤더(위 여백 28 + 높이 68)에 내용이 가리지 않도록 */
 .main {
   flex: 1;
   padding-top: 120px;
+}
+
+/* 건너뛰기 링크로 본문에 포커스가 오면 본문 전체에 테두리를 그리지 않는다 (스크린 리더는 위치를 앎) */
+.main:focus {
+  outline: none;
 }
 
 @media (max-width: 767px) {

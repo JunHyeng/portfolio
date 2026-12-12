@@ -31,9 +31,15 @@ export default function RootLayout() {
     <div className={styles.root}>
       {showIntro && <IntroLoader onComplete={hideIntro} />}
 
+      {/* 건너뛰기 링크: 키보드 사용자가 Tab 한 번으로 메뉴를 건너뛰고 본문으로 (평소엔 숨김) */}
+      <a href="#main" className={styles.skipLink}>
+        본문 바로가기
+      </a>
+
       <Header />
 
-      <main className={styles.main}>
+      {/* tabIndex -1: 건너뛰기 링크로 왔을 때 포커스가 본문으로 옮겨 가게 */}
+      <main id="main" tabIndex={-1} className={styles.main}>
         <Outlet />
       </main>
 
