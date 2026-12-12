@@ -1,0 +1,75 @@
+/* I-08 커스텀 커서 — 시안 05-projects: VIEW 원 지름 84, --accent 채움, 13px 굵은 글자 --bg */
+.cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 1100; /* 인트로(1000)·헤더(100)·호버 미리보기(50)보다 위 */
+  width: 84px;
+  height: 84px;
+  margin: -42px 0 0 -42px; /* 가운데가 마우스 끝에 오게 (x·y는 GSAP이 transform으로) */
+  pointer-events: none; /* 클릭은 아래로 통과 */
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.cursor[data-visible='true'] {
+  opacity: 1;
+}
+
+/* 원은 84px 하나를 크기만 바꿔 씀 (transform·opacity만 → 레이아웃 안 흔들림) */
+.dot {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: var(--accent);
+  transform: scale(0.12); /* 평소: 약 10px 점 */
+  transition:
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.35s ease;
+}
+
+/* 링크·버튼 위: 약 44px, 반투명 (아래 글자가 비쳐 보이게) */
+.cursor[data-state='link'] .dot {
+  opacity: 0.3;
+  transform: scale(0.52);
+}
+
+/* VIEW: 84px 꽉 찬 원 */
+.cursor[data-state='view'] .dot {
+  transform: scale(1);
+}
+
+.label {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--bg);
+  opacity: 0;
+  transform: scale(0.6);
+  transition:
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.2s ease;
+}
+
+.cursor[data-state='view'] .label {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* 터치 기기·모션 축소: 표시하지 않음 (JS도 따라오지 않음) */
+@media not ((hover: hover) and (pointer: fine)) {
+  .cursor {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cursor {
+    display: none;
+  }
+}

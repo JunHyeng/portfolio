@@ -2,6 +2,7 @@ import { useCallback, useRef, useState } from 'react';
 import { Outlet } from 'react-router';
 import useLenis from '../hooks/useLenis';
 import useRouteFocus from '../hooks/useRouteFocus';
+import Cursor from './Cursor';
 import Footer from './Footer';
 import Header from './Header';
 import IntroLoader from './intro/IntroLoader';
@@ -18,8 +19,8 @@ function initialIntro() {
   return play;
 }
 
-// 사용자용 공통 틀: 인트로 커튼 + 헤더 + 페이지 + 푸터 + 부드러운 스크롤(Lenis)
-// (커서·페이지 전환도 이후 작업에서 여기에 추가)
+// 사용자용 공통 틀: 인트로 커튼 + 헤더 + 페이지 + 푸터 + 커스텀 커서 + 부드러운 스크롤(Lenis)
+// (페이지 전환은 T7-2에서 여기에 추가)
 export default function RootLayout() {
   useLenis();
   // 페이지가 바뀌면 h1로 포커스 + 새 제목 알림 (Q-07)
@@ -51,6 +52,9 @@ export default function RootLayout() {
 
       {/* 페이지 이동 알림: 화면에는 안 보이고 화면 읽기 프로그램만 읽음 (내용은 useRouteFocus가 넣음) */}
       <p ref={routeAnnouncerRef} className={styles.srOnly} role="status" />
+
+      {/* 장식용 커서 (마우스 기기 + 모션 축소 아닐 때만 보임) */}
+      <Cursor />
     </div>
   );
 }
