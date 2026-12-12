@@ -44,11 +44,17 @@
   color: var(--text-sub);
 }
 
+/* 마그네틱으로 움직이는 상자 (useMagnetic) */
+.magnet {
+  display: inline-block;
+  max-width: 100%;
+  margin-top: 48px;
+}
+
 .email {
   display: inline-flex;
   align-items: center;
   gap: 16px;
-  margin-top: 48px;
   padding: 20px 36px;
   font-size: var(--fs-contact-email);
   font-weight: 500;
