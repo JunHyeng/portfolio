@@ -1,12 +1,14 @@
+import { useRef } from 'react';
 import BlobBackground, { type Blob } from '../components/ui/BlobBackground';
 import content from '../content/content';
+import ProjectHoverPreview from '../sections/projects/ProjectHoverPreview';
 import ProjectRow, { EmptyRow } from '../sections/projects/ProjectRow';
 import { emptyRowText, pad2 } from '../sections/projects/projectText';
 import listStyles from '../sections/projects/ProjectList.module.css';
 import styles from './ProjectsPage.module.css';
 
 // T2-D5 정적 구현 — 시안 docs/2-화면설계/svg-v2/05-projects.svg (1920×1080)
-// 마우스를 따라오는 썸네일·VIEW 커서(I-11)는 T6-2
+// 줄에 마우스를 올리면 대표 이미지가 커서를 따라옴(I-11, T6-2). VIEW 커서는 전역 Cursor(T7-1)가 data-cursor="view"를 보고 띄움
 const { projects } = content;
 
 // 시안 블롭 위치 (1920×1080 기준)
@@ -18,6 +20,7 @@ const PROJECTS_BLOBS: Blob[] = [
 
 export default function ProjectsPage() {
   const empty = emptyRowText(projects.length);
+  const listRef = useRef<HTMLOListElement>(null);
 
   return (
     <div className={styles.page}>
@@ -42,13 +45,15 @@ export default function ProjectsPage() {
           <span>YEAR</span>
         </div>
 
-        <ol className={listStyles.list}>
+        <ol ref={listRef} className={listStyles.list}>
           {projects.map((project, i) => (
             <ProjectRow key={project.slug} project={project} number={i + 1} />
           ))}
           {empty && <EmptyRow number={projects.length + 1} text={empty} />}
         </ol>
       </div>
+
+      <ProjectHoverPreview projects={projects} listRef={listRef} />
     </div>
   );
 }

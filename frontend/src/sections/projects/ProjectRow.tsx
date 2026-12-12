@@ -10,7 +10,7 @@ type ProjectRowProps = {
   number: number;
 };
 
-/** /projects 한 줄 — NO | 이름 | 역할 | 기술 | 연도. 줄 전체가 상세 링크 (호버 이미지 I-11은 T6-2) */
+/** /projects 한 줄 — NO | 이름 | 역할 | 기술 | 연도. 줄 전체가 상세 링크. data-preview-index로 호버 이미지(I-11)가 어느 프로젝트인지 안다 */
 export default function ProjectRow({ project, number }: ProjectRowProps) {
   const { shown, rest } = stackPreview(project.stack);
 
@@ -21,6 +21,7 @@ export default function ProjectRow({ project, number }: ProjectRowProps) {
         to={`/projects/${project.slug}`}
         className={`${styles.row} ${styles.link}`}
         data-cursor="view"
+        data-preview-index={number - 1}
       >
         <span className={styles.no}>{pad2(number)}</span>
         <h2 className={styles.title}>{project.title}</h2>
