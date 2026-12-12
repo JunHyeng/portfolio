@@ -2,6 +2,10 @@ import { useEffect, useRef } from 'react';
 import { gsap, useGSAP } from '../../lib/gsap';
 import styles from './IntroLoader.module.css';
 import { markIntroSeen, sessionStore } from './introGate';
+import { releaseIntro } from './introSignal';
+
+/** 막이 열리기 시작하고 몇 초 뒤에 Hero 리빌을 시작할지 (열림 1초 중) */
+const HERO_CUE = 0.55;
 
 type IntroLoaderProps = {
   /** 커튼이 다 열린 뒤 한 번 호출 — 부모가 로더를 없앤다 */
@@ -68,7 +72,9 @@ export default function IntroLoader({ onComplete }: IntroLoaderProps) {
         .addLabel('open')
         .to(`.${styles.line}`, { opacity: 0, duration: 0.25, ease: 'none' }, 'open')
         .to(`.${styles.left}`, { xPercent: -100, duration: 1, ease: 'power4.inOut' }, 'open')
-        .to(`.${styles.right}`, { xPercent: 100, duration: 1, ease: 'power4.inOut' }, 'open');
+        .to(`.${styles.right}`, { xPercent: 100, duration: 1, ease: 'power4.inOut' }, 'open')
+        // 막이 반쯤 넘게 열렸을 때 Hero 리빌(I-03) 시작 신호
+        .call(releaseIntro, [], `open+=${HERO_CUE}`);
 
       timelineRef.current = tl;
     },

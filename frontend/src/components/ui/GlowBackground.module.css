@@ -1,0 +1,30 @@
+/* 마우스 따라오는 보라 글로우 (블롭 위, 글자 아래) */
+.root {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.glow {
+  position: absolute;
+  width: 46vw;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  /* --brand(#35005D)에 --accent를 조금 섞어 밝힌 원 → 가장자리로 갈수록 투명 */
+  background: radial-gradient(
+    circle closest-side,
+    color-mix(in srgb, var(--accent) 28%, var(--brand)) 0%,
+    color-mix(in srgb, var(--brand) 60%, transparent) 45%,
+    transparent 100%
+  );
+  mix-blend-mode: screen;
+  opacity: 0.7;
+}
+
+@media (max-width: 767px) {
+  .glow {
+    width: 90vw;
+  }
+}

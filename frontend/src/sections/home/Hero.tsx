@@ -1,6 +1,11 @@
+import { useRef } from 'react';
 import { Link } from 'react-router';
+import { whenIntroReleased } from '../../components/intro/introSignal';
 import BlobBackground, { type Blob } from '../../components/ui/BlobBackground';
 import GlassCard from '../../components/ui/GlassCard';
+import GlowBackground from '../../components/ui/GlowBackground';
+import SplitHeading from '../../components/ui/SplitHeading';
+import { gsap, useGSAP } from '../../lib/gsap';
 import type { Profile, Skill } from '../../types/content';
 import styles from './Hero.module.css';
 
@@ -21,18 +26,47 @@ const HERO_BLOBS: Blob[] = [
 // 아래 기술 줄에 보여 줄 대표 기술 (skills에 있는 것만 표시)
 const FEATURED_SKILLS = ['Spring Boot', 'JPA', 'React'];
 
-/** 메인 첫 화면 — 정적 배치 (리빌 애니메이션은 T3-2) */
+/** 이름·직함 글자가 올라오기 시작하고 몇 초 뒤 메타 줄·아래 줄이 나올지 */
+const REST_DELAY = 0.45;
+
+/**
+ * 메인 첫 화면 — 인트로 커튼이 열리는 끝부분에 리빌(I-03) 시작.
+ * 이름 → 직함(0.15초 뒤) 글자 리빌, 이어서 메타 줄·아래 줄(기술·SCROLL·카드)이 살짝 떠오른다.
+ */
 export default function Hero({ profile, skills, year }: HeroProps) {
+  const rootRef = useRef<HTMLElement>(null);
+
+  useGSAP(
+    () => {
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      // 멈춘 채 만들어 두면 from()이 첫 그림 전에 바로 숨긴다
+      const tl = gsap.timeline({ paused: true }).from(
+        [`.${styles.metaRow}`, `.${styles.bottom}`],
+        {
+          opacity: 0,
+          y: reduce ? 0 : 24,
+          duration: reduce ? 0.6 : 0.9,
+          stagger: 0.1,
+          clearProps: 'transform,opacity',
+        },
+        REST_DELAY,
+      );
+      return whenIntroReleased(() => tl.play());
+    },
+    { scope: rootRef },
+  );
+
   // "Backend Developer" → 첫 단어는 이탤릭 세리프, 나머지는 산세리프
-  const [roleFirst, ...roleRest] = profile.title.split(' ');
+  const roleFirst = profile.title.split(' ')[0];
   const techLine = [
     roleFirst,
     ...FEATURED_SKILLS.filter((name) => skills.some((skill) => skill.name === name)),
   ];
 
   return (
-    <section className={styles.hero} aria-label="소개">
+    <section ref={rootRef} className={styles.hero} aria-label="소개">
       <BlobBackground blobs={HERO_BLOBS} />
+      <GlowBackground homeX={0.66} homeY={0.46} />
 
       <div className={styles.inner}>
         <div className={styles.metaRow}>
@@ -41,10 +75,14 @@ export default function Hero({ profile, skills, year }: HeroProps) {
         </div>
 
         <h1 className={styles.heading}>
-          <span className={styles.name}>{profile.nameEn}</span>
-          <span className={styles.role}>
-            <em className={styles.roleItalic}>{roleFirst}</em> {roleRest.join(' ')}
-          </span>
+          <SplitHeading as="span" className={styles.name} text={profile.nameEn} />
+          <SplitHeading
+            as="span"
+            className={styles.role}
+            text={profile.title}
+            italicWords={[roleFirst]}
+            delay={0.15}
+          />
         </h1>
 
         <div className={styles.bottom}>
