@@ -1,8 +1,9 @@
 import type { ReactNode } from 'react';
 import GlassCard from '../../components/ui/GlassCard';
+import Markdown from '../../components/ui/Markdown';
 import NewTabHint from '../../components/ui/NewTabHint';
 import type { Project } from '../../types/content';
-import { listItems, pad2, troubleSteps } from './projectText';
+import { pad2, troubleSteps } from './projectText';
 import styles from './ProjectStory.module.css';
 
 type ProjectStoryProps = {
@@ -26,7 +27,7 @@ function Block({ label, children }: BlockProps) {
 
 /**
  * 상세 본문 — 문제 / 내 역할 / 트러블슈팅 4단계 / 결과 / 링크 (시안 06-detail)
- * 마크다운은 지금 글머리·### 제목만 나눠 보여 준다 (제대로 된 마크다운 표시는 T6-3)
+ * 본문은 Markdown 컴포넌트로 (T6-3). 트러블슈팅은 제목마다 단계 카드(h3)로 나누고, 단계 안 글도 마크다운(제목은 h4부터)
  */
 export default function ProjectStory({ project }: ProjectStoryProps) {
   const steps = troubleSteps(project.troubleshooting);
@@ -39,17 +40,13 @@ export default function ProjectStory({ project }: ProjectStoryProps) {
     <div className={styles.story}>
       <Block label="PROBLEM">
         <GlassCard className={styles.card}>
-          <p className={styles.text}>{project.problem}</p>
+          <Markdown source={project.problem} className={styles.text} />
         </GlassCard>
       </Block>
 
       <Block label="MY ROLE">
         <GlassCard className={styles.card}>
-          <ul className={styles.bullets}>
-            {listItems(project.contributions).map((item) => (
-              <li key={item}>{item}</li>
-            ))}
-          </ul>
+          <Markdown source={project.contributions} className={styles.text} />
         </GlassCard>
       </Block>
 
@@ -61,7 +58,7 @@ export default function ProjectStory({ project }: ProjectStoryProps) {
                 <GlassCard className={styles.step}>
                   <span className={styles.stepNo}>{pad2(i + 1)}</span>
                   {step.title && <h3 className={styles.stepTitle}>{step.title}</h3>}
-                  <p className={styles.stepBody}>{step.body}</p>
+                  <Markdown source={step.body} headingBase={4} className={styles.stepBody} />
                 </GlassCard>
                 {i < steps.length - 1 && (
                   <span className={styles.arrow} aria-hidden="true">
@@ -78,7 +75,7 @@ export default function ProjectStory({ project }: ProjectStoryProps) {
       {project.results.trim() && (
         <Block label="RESULTS">
           <GlassCard className={styles.card}>
-            <p className={styles.text}>{project.results}</p>
+            <Markdown source={project.results} className={styles.text} />
           </GlassCard>
         </Block>
       )}

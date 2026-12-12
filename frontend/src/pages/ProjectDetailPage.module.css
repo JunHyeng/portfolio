@@ -88,35 +88,6 @@
   line-height: 1.4;
 }
 
-/* ── 대표 이미지 (카드 1680×760, 안쪽 여백 20, 이미지 모서리 22) ── */
-.coverCard {
-  margin: 50px 0 90px;
-  padding: 20px;
-}
-
-.cover {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  aspect-ratio: 1640 / 720;
-  overflow: hidden;
-  border-radius: 22px;
-  background: color-mix(in srgb, var(--surface) 75%, transparent);
-}
-
-.coverImg {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.placeholder {
-  font-size: var(--fs-meta);
-  font-weight: 500;
-  letter-spacing: var(--ls-meta);
-  color: var(--text-sub);
-}
-
 /* ── 다음 프로젝트: 위 선 + 라벨 + 큰 이탤릭 제목 → (아래 선은 푸터 선) ── */
 .next {
   display: block;
@@ -181,10 +152,6 @@
   .meta {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-
-  .coverCard {
-    margin-bottom: 64px;
-  }
 }
 
 @media (max-width: 767px) {
@@ -210,15 +177,5 @@
 
   .metaValue {
     margin-top: 10px;
-  }
-
-  .coverCard {
-    margin: 32px 0 48px;
-    padding: 10px;
-  }
-
-  .cover {
-    aspect-ratio: 4 / 3;
-    border-radius: 14px;
   }
 }

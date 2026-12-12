@@ -32,17 +32,6 @@ export function nextProject(projects: Project[], slug: string): Project | null {
   return projects[(i + 1) % projects.length];
 }
 
-/**
- * 마크다운 글머리 목록을 줄 배열로 ("- 항목" / "* 항목").
- * 글머리가 없는 줄도 한 항목으로 둔다. 제대로 된 마크다운 표시는 T6-3 `Markdown`에서.
- */
-export function listItems(md: string): string[] {
-  return md
-    .split('\n')
-    .map((line) => line.replace(/^\s*[-*]\s+/, '').trim())
-    .filter(Boolean);
-}
-
 export type Step = { title: string; body: string };
 
 /**

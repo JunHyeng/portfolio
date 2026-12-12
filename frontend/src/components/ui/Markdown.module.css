@@ -1,0 +1,116 @@
+/* 마크다운 본문 — 글자 크기·색은 부모(className)에서 받는다 */
+.md {
+  min-width: 0;
+  overflow-wrap: anywhere; /* 긴 주소가 카드 밖으로 나가지 않게 (320px 리플로우) */
+}
+
+.md > :first-child {
+  margin-top: 0;
+}
+
+.md :where(p, ul, ol, pre, blockquote) {
+  margin-top: 0.9em;
+}
+
+.md :where(h3, h4, h5, h6) {
+  margin-top: 1.4em;
+  font-family: var(--font-sans);
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+  color: var(--text);
+}
+
+.md h3 {
+  font-size: 1.15em;
+}
+
+.md :where(h4, h5, h6) {
+  font-size: 1em;
+}
+
+/* 글머리 목록: 시안의 가운뎃점 */
+.md ul {
+  display: grid;
+  gap: 0.7em;
+}
+
+.md ul > li {
+  display: flex;
+  gap: 0.6em;
+}
+
+.md ul > li::before {
+  content: '·';
+  flex: none;
+  color: var(--text-sub);
+}
+
+/* 번호 목록 */
+.md ol {
+  display: grid;
+  gap: 0.7em;
+  padding-left: 1.4em;
+  list-style: decimal;
+}
+
+.md ol > li::marker {
+  color: var(--text-sub);
+}
+
+/* 목록 안 문단·중첩 목록 */
+.md li > :where(p, ul, ol) {
+  margin-top: 0.4em;
+}
+
+.md li > p:first-child {
+  margin-top: 0;
+}
+
+.md a {
+  color: var(--text);
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-underline-offset: 0.2em;
+}
+
+.md a:hover {
+  color: var(--accent);
+}
+
+.md strong {
+  font-weight: 700;
+  color: var(--text);
+}
+
+.md code {
+  padding: 0.1em 0.35em;
+  border-radius: 6px;
+  font-family: ui-monospace, 'SFMono-Regular', Consolas, monospace;
+  font-size: 0.9em;
+  background: color-mix(in srgb, var(--surface) 80%, transparent);
+}
+
+.md pre {
+  overflow-x: auto;
+  padding: 16px;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--surface) 80%, transparent);
+}
+
+.md pre code {
+  padding: 0;
+  background: none;
+}
+
+.md blockquote {
+  padding-left: 1em;
+  border-left: 2px solid var(--line);
+  color: var(--text-sub);
+}
+
+.md img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 12px;
+}

@@ -2,7 +2,6 @@ import { describe, expect, it } from 'vitest';
 import type { Project } from '../../types/content';
 import {
   emptyRowText,
-  listItems,
   nextProject,
   pad2,
   stackPreview,
@@ -50,12 +49,6 @@ describe('nextProject', () => {
 
   it('1개뿐이면 null', () => {
     expect(nextProject([p('a')], 'a')).toBeNull();
-  });
-});
-
-describe('listItems', () => {
-  it('글머리를 떼고 빈 줄은 버림', () => {
-    expect(listItems('- 하나\n- 둘\n\n* 셋')).toEqual(['하나', '둘', '셋']);
   });
 });
 

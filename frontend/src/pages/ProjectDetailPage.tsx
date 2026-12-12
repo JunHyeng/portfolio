@@ -3,13 +3,14 @@ import BlobBackground, { type Blob } from '../components/ui/BlobBackground';
 import GlassCard from '../components/ui/GlassCard';
 import content from '../content/content';
 import usePageMeta from '../hooks/usePageMeta';
+import ProjectCover from '../sections/projects/ProjectCover';
 import ProjectStory from '../sections/projects/ProjectStory';
 import { nextProject, pad2, startYear } from '../sections/projects/projectText';
 import NotFoundPage from './NotFoundPage';
 import styles from './ProjectDetailPage.module.css';
 
 // T2-D5 정적 구현 — 시안 docs/2-화면설계/svg-v2/06-detail.svg (1920×2900)
-// 대표 이미지 패럴랙스(I-12)·마크다운 표시는 T6-3
+// T6-3: 대표 이미지 패럴랙스(I-12)는 ProjectCover, 본문 마크다운은 ProjectStory → Markdown
 const { projects } = content;
 
 // 시안 블롭 4개 (세로는 페이지 높이 2900 기준 %)
@@ -30,7 +31,6 @@ export default function ProjectDetailPage() {
 
   const project = projects[index];
   const next = nextProject(projects, slug);
-  const cover = project.coverUrl ?? project.images[0]?.url ?? null;
   const meta = [
     { label: 'PERIOD', value: project.period },
     { label: 'TEAM', value: project.team },
@@ -65,21 +65,15 @@ export default function ProjectDetailPage() {
           ))}
         </dl>
 
-        <GlassCard className={styles.coverCard} radius="var(--radius-card-lg)">
-          <div className={styles.cover}>
-            {cover ? (
-              <img src={cover} alt={`${project.title} 대표 이미지`} className={styles.coverImg} />
-            ) : (
-              <span className={styles.placeholder}>COVER IMAGE</span>
-            )}
-          </div>
-        </GlassCard>
+        <ProjectCover project={project} />
 
         <ProjectStory project={project} />
 
         {next && (
           <Link to={`/projects/${next.slug}`} className={styles.next}>
+            {/* 링크 이름: "NEXT PROJECT: 제목" — 목적지를 알 수 있게 */}
             <span className={styles.nextLabel}>NEXT PROJECT</span>
+            <span className="sr-only">: </span>
             <span className={styles.nextRow}>
               <span className={styles.nextTitle}>{next.title}</span>
               <span className={styles.nextArrow} aria-hidden="true">

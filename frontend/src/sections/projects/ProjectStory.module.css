@@ -32,20 +32,6 @@
 .text {
   font-size: var(--fs-detail-body);
   line-height: 1.7;
-  white-space: pre-line; /* 문단 줄바꿈 유지 */
-}
-
-.bullets {
-  display: grid;
-  gap: 14px;
-  font-size: var(--fs-detail-body);
-  line-height: 1.6;
-}
-
-.bullets li::before {
-  content: '·';
-  margin-right: 0.6em;
-  color: var(--text-sub);
 }
 
 /* ── 트러블슈팅 4단계: 295×280 카드, 사이 20, 사이에 → ── */
@@ -85,7 +71,6 @@
   font-size: var(--fs-about-row-meta);
   line-height: 1.6;
   color: var(--text-sub);
-  white-space: pre-line;
 }
 
 /* 카드 사이 화살표 (간격 20px 한가운데) */
