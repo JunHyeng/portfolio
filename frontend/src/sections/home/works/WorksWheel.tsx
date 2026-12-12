@@ -1,4 +1,5 @@
 import { useRef, useState } from 'react';
+import type { GoTo } from './goTo';
 import { useSearchParams } from 'react-router';
 import BlobBackground, { type Blob } from '../../../components/ui/BlobBackground';
 import useMediaQuery from '../../../hooks/useMediaQuery';
@@ -42,13 +43,28 @@ export default function WorksWheel({ projects }: WorksWheelProps) {
   const [activeIndex, setActiveIndex] = useState(initialIndex);
   const [lit, setLit] = useState(() => litFor(initialIndex, items.length));
 
+  // 이전·다음 버튼 (Q-02): 모드마다 useWorksWheelMotion이 "N번 카드로 이동"을 채워 준다
+  const goToRef = useRef<GoTo | null>(null);
+  // 버튼을 눌렀을 때만 화면 읽기 프로그램에 알림 (스크롤로 바뀔 때는 조용히)
+  const [announcement, setAnnouncement] = useState('');
+
   useWorksWheelMotion({
     scope: sectionRef,
     count: items.length,
     initialIndex,
     onIndexChange: setActiveIndex,
     onLitChange: setLit,
+    goToRef,
   });
+
+  const step = (delta: -1 | 1) => {
+    const target = Math.min(Math.max(activeIndex + delta, 0), items.length - 1);
+    if (target === activeIndex) return;
+    const item = items[target];
+    const name = item.kind === 'project' ? item.project.title : 'Coming soon';
+    setAnnouncement(`${items.length}개 중 ${target + 1}번째, ${name}`);
+    goToRef.current?.(target);
+  };
 
   return (
     <section ref={sectionRef} id="works" className={styles.works} aria-label="Selected Works">
@@ -66,7 +82,11 @@ export default function WorksWheel({ projects }: WorksWheelProps) {
         ))}
       </div>
 
-      <WorksProgress activeIndex={activeIndex} total={items.length} lit={lit} />
+      <WorksProgress activeIndex={activeIndex} total={items.length} lit={lit} onStep={step} />
+
+      <p className={styles.srOnly} role="status">
+        {announcement}
+      </p>
 
       <span className={styles.scrollHint} aria-hidden="true">
         SCROLL ↓

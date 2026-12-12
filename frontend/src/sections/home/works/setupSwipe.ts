@@ -1,3 +1,4 @@
+import { followFocusedCard, type GoToRef } from './goTo';
 import { litFor } from './wheelItems';
 
 type SwipeOptions = {
@@ -5,6 +6,9 @@ type SwipeOptions = {
   initialIndex: number;
   onIndexChange: (index: number) => void;
   onLitChange: (lit: number) => void;
+  /** 모션 축소면 이전·다음 버튼 이동도 즉시 */
+  reduce: boolean;
+  goToRef: GoToRef;
 };
 
 /**
@@ -14,9 +18,10 @@ type SwipeOptions = {
  * 반환값: 정리 함수
  */
 export default function setupSwipe(
+  section: HTMLElement,
   track: HTMLElement,
   cards: HTMLElement[],
-  { count, initialIndex, onIndexChange, onLitChange }: SwipeOptions,
+  { count, initialIndex, onIndexChange, onLitChange, reduce, goToRef }: SwipeOptions,
 ): () => void {
   const last = count - 1;
   // 카드 한 칸 간격 (카드 너비 + gap). 화면 크기가 바뀌어도 맞도록 매번 잰다
@@ -36,6 +41,17 @@ export default function setupSwipe(
   if (initialIndex > 0) track.scrollLeft = initialIndex * step();
   update();
 
+  // 이전·다음 버튼: 그 카드가 가운데 오게 가로 스크롤
+  const goTo = (i: number) =>
+    track.scrollTo({ left: i * step(), behavior: reduce ? 'auto' : 'smooth' });
+  goToRef.current = goTo;
+
+  const stopFollow = followFocusedCard(section, cards, goTo);
+
   track.addEventListener('scroll', update, { passive: true });
-  return () => track.removeEventListener('scroll', update);
+  return () => {
+    goToRef.current = null;
+    stopFollow();
+    track.removeEventListener('scroll', update);
+  };
 }

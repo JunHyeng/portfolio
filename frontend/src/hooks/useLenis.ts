@@ -3,6 +3,7 @@ import { useLocation } from 'react-router';
 import Lenis from 'lenis';
 import 'lenis/dist/lenis.css';
 import { gsap, ScrollTrigger } from '../lib/gsap';
+import { setActiveLenis } from '../lib/smoothScroll';
 import useReducedMotion from './useReducedMotion';
 
 // I-01 부드러운 스크롤. RootLayout에서 한 번만 호출한다.
@@ -19,6 +20,7 @@ export default function useLenis() {
 
     const lenis = new Lenis({ autoRaf: false });
     lenisRef.current = lenis;
+    setActiveLenis(lenis); // 버튼으로 스크롤 위치를 옮길 때 쓰도록 (Works 이전·다음)
 
     lenis.on('scroll', ScrollTrigger.update);
     const tick = (time: number) => lenis.raf(time * 1000);
@@ -29,6 +31,7 @@ export default function useLenis() {
       gsap.ticker.remove(tick);
       lenis.destroy();
       lenisRef.current = null;
+      setActiveLenis(null);
     };
   }, [reducedMotion]);
 

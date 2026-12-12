@@ -7,6 +7,16 @@ import { releaseIntro } from './introSignal';
 /** 막이 열리기 시작하고 몇 초 뒤에 Hero 리빌을 시작할지 (열림 1초 중) */
 const HERO_CUE = 0.55;
 
+/** 누르면 인트로를 건너뛰는 키 */
+const SKIP_KEYS = new Set(['Escape', 'Enter', ' ']);
+/** 인트로 동안 뒤 페이지가 스크롤되지 않게 막는 키 */
+const SCROLL_KEYS = new Set(['ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End']);
+
+/** 아직 막이 열리기 전이면 바로 여는 단계로 */
+function skipToOpen(tl: gsap.core.Timeline | null) {
+  if (tl && tl.time() < tl.labels.open) tl.seek('open');
+}
+
 type IntroLoaderProps = {
   /** 커튼이 다 열린 뒤 한 번 호출 — 부모가 로더를 없앤다 */
   onComplete: () => void;
@@ -41,7 +51,8 @@ function Phrase() {
  * 문구 글자 등장(0.7초, 간격 0.035) → 0.45초 정지 → 보라 세로선(0.35초)
  * → 좌우 막이 문구째 반으로 갈라지며 열림(1초, power4.inOut).
  * 막마다 화면 전체 폭 레이어에 같은 문구를 넣어, 각 막이 자기 절반만 보여 준다.
- * 클릭하면 바로 열리는 단계로 건너뛴다. 보여 줄지(세션당 1회·모션 축소)는 부모가 정한다.
+ * 클릭이나 Esc·Enter·Space로 바로 열리는 단계로 건너뛴다. 인트로 동안 뒤 페이지는 inert.
+ * 보여 줄지(세션당 1회·모션 축소)는 부모가 정한다.
  */
 export default function IntroLoader({ onComplete }: IntroLoaderProps) {
   const rootRef = useRef<HTMLDivElement>(null);
@@ -101,11 +112,30 @@ export default function IntroLoader({ onComplete }: IntroLoaderProps) {
     };
   }, []);
 
+  // 인트로 동안 막 뒤의 페이지(헤더·본문·푸터·건너뛰기 링크)를 inert로 — Tab이 가려진 링크로 가지 않게 (Q-01)
+  useEffect(() => {
+    const root = rootRef.current!;
+    const behind = [...(root.parentElement?.children ?? [])].filter((el) => el !== root);
+    behind.forEach((el) => el.setAttribute('inert', ''));
+    return () => behind.forEach((el) => el.removeAttribute('inert'));
+  }, []);
+
+  // 키보드로 건너뛰기: Esc·Enter·Space → 바로 여는 단계로. 스크롤 키는 인트로 동안 막음 (Q-01)
+  useEffect(() => {
+    const onKey = (event: KeyboardEvent) => {
+      if (SKIP_KEYS.has(event.key)) {
+        event.preventDefault();
+        skipToOpen(timelineRef.current);
+      } else if (SCROLL_KEYS.has(event.key)) {
+        event.preventDefault();
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, []);
+
   // 클릭 → 아직 열리기 전이면 바로 여는 단계로
-  const skip = () => {
-    const tl = timelineRef.current;
-    if (tl && tl.time() < tl.labels.open) tl.seek('open');
-  };
+  const skip = () => skipToOpen(timelineRef.current);
 
   return (
     <div ref={rootRef} className={styles.root} onClick={skip} aria-hidden="true" data-intro-loader>

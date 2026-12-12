@@ -1,6 +1,7 @@
 import { useRef } from 'react';
 import BlobBackground, { type Blob } from '../components/ui/BlobBackground';
 import content from '../content/content';
+import usePageMeta from '../hooks/usePageMeta';
 import ProjectHoverPreview from '../sections/projects/ProjectHoverPreview';
 import ProjectRow, { EmptyRow } from '../sections/projects/ProjectRow';
 import { emptyRowText, pad2 } from '../sections/projects/projectText';
@@ -9,7 +10,7 @@ import styles from './ProjectsPage.module.css';
 
 // T2-D5 정적 구현 — 시안 docs/2-화면설계/svg-v2/05-projects.svg (1920×1080)
 // 줄에 마우스를 올리면 대표 이미지가 커서를 따라옴(I-11, T6-2). VIEW 커서는 전역 Cursor(T7-1)가 data-cursor="view"를 보고 띄움
-const { projects } = content;
+const { profile, projects } = content;
 
 // 시안 블롭 위치 (1920×1080 기준)
 const PROJECTS_BLOBS: Blob[] = [
@@ -19,6 +20,10 @@ const PROJECTS_BLOBS: Blob[] = [
 ];
 
 export default function ProjectsPage() {
+  usePageMeta({
+    title: 'Projects',
+    description: `${profile.nameKo}의 프로젝트 ${projects.length}개 — 역할, 기술 스택, 진행 연도`,
+  });
   const empty = emptyRowText(projects.length);
   const listRef = useRef<HTMLOListElement>(null);
 

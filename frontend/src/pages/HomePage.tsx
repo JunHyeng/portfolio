@@ -1,4 +1,5 @@
 import content from '../content/content';
+import usePageMeta from '../hooks/usePageMeta';
 import AboutTeaser from '../sections/home/AboutTeaser';
 import ContactCta from '../sections/home/ContactCta';
 import Hero from '../sections/home/Hero';
@@ -11,6 +12,8 @@ const { profile, projects, skills } = content;
 const year = new Date(content.generatedAt).getFullYear();
 
 export default function HomePage() {
+  usePageMeta({ description: `${profile.nameKo} 백엔드 개발자 포트폴리오. ${profile.summary}` });
+
   return (
     <>
       <Hero profile={profile} skills={skills} year={year} />

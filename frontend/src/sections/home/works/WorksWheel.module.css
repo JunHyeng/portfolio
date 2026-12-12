@@ -123,3 +123,14 @@
     --list-card-w: min(220px, calc(24svh / 1.545));
   }
 }
+
+/* 화면에는 안 보이고 화면 읽기 프로그램만 읽는 알림 (이전·다음 버튼 결과) */
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

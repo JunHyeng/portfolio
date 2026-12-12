@@ -6,6 +6,52 @@
   z-index: 1;
 }
 
+/* 01 / 05 와 이전·다음 버튼 한 줄 */
+.row {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+.nav {
+  display: flex;
+  gap: 8px;
+}
+
+/* 누름 영역 44px (3-10). 움직이지 않는 작은 요소라 반투명 배경만 */
+.navButton {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--glass-border);
+  border-radius: 50%;
+  background: rgb(255 255 255 / 0.06);
+  font-size: 18px;
+  color: var(--text);
+  cursor: pointer;
+  transition:
+    border-color 0.3s ease,
+    color 0.3s ease;
+}
+
+.navButton:hover:not([aria-disabled='true']),
+.navButton:focus-visible {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.navButton[aria-disabled='true'] {
+  opacity: 0.35;
+  cursor: default;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .navButton {
+    transition: none;
+  }
+}
+
 .count {
   display: flex;
   align-items: baseline;

@@ -1,7 +1,10 @@
 import { Link } from 'react-router';
+import usePageMeta from '../hooks/usePageMeta';
 import styles from './pages.module.css';
 
 export default function NotFoundPage() {
+  usePageMeta({ title: '페이지를 찾을 수 없음', description: '요청한 페이지를 찾을 수 없습니다.' });
+
   return (
     <section className={styles.page}>
       <p className={styles.meta}>404</p>

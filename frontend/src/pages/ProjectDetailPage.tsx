@@ -2,6 +2,7 @@ import { Link, useParams } from 'react-router';
 import BlobBackground, { type Blob } from '../components/ui/BlobBackground';
 import GlassCard from '../components/ui/GlassCard';
 import content from '../content/content';
+import usePageMeta from '../hooks/usePageMeta';
 import ProjectStory from '../sections/projects/ProjectStory';
 import { nextProject, pad2, startYear } from '../sections/projects/projectText';
 import NotFoundPage from './NotFoundPage';
@@ -22,6 +23,9 @@ const DETAIL_BLOBS: Blob[] = [
 export default function ProjectDetailPage() {
   const { slug = '' } = useParams();
   const index = projects.findIndex((p) => p.slug === slug);
+  const found = index < 0 ? null : projects[index];
+  // 없는 프로젝트면 null → 아래 NotFoundPage가 제목을 정한다
+  usePageMeta(found && { title: found.title, description: found.summary });
   if (index < 0) return <NotFoundPage />;
 
   const project = projects[index];

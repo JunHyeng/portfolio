@@ -110,7 +110,8 @@ export default function WorksInfoPanel({ items, index }: WorksInfoPanelProps) {
 
   return (
     <GlassCard radius="var(--radius-card-lg)" className={styles.panel}>
-      <div ref={panelRef} className={styles.content} aria-live="polite">
+      {/* aria-live 없음: 스크롤할 때마다 읽히면 시끄러움. 알림은 이전·다음 버튼을 눌렀을 때만 (WorksWheel) */}
+      <div ref={panelRef} className={styles.content}>
         <Line>
           <p className={styles.meta}>
             <span className={styles.number}>({number})</span>

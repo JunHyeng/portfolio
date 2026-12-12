@@ -1,5 +1,6 @@
 import BlobBackground, { type Blob } from '../components/ui/BlobBackground';
 import content from '../content/content';
+import usePageMeta from '../hooks/usePageMeta';
 import EmailCard from '../sections/contact/EmailCard';
 import styles from './ContactPage.module.css';
 
@@ -14,6 +15,11 @@ const CONTACT_BLOBS: Blob[] = [
 ];
 
 export default function ContactPage() {
+  usePageMeta({
+    title: 'Contact',
+    description: `채용·협업 제안은 이메일로 연락 주세요 — ${profile.email}`,
+  });
+
   return (
     <section className={styles.contact} aria-labelledby="contact-title">
       <BlobBackground blobs={CONTACT_BLOBS} />

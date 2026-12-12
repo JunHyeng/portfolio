@@ -1,5 +1,7 @@
 import type { RefObject } from 'react';
 import { gsap, useGSAP } from '../../../lib/gsap';
+import { scrollToY } from '../../../lib/smoothScroll';
+import { alignOnFocusEnter, type GoToRef } from './goTo';
 import setupScrollList, { SCROLL_PER_CARD } from './setupScrollList';
 import setupSwipe from './setupSwipe';
 import { cardPose, litFor, wheelOffset } from './wheelItems';
@@ -14,6 +16,8 @@ type Options = {
   onIndexChange: (index: number) => void;
   /** 틱 바에서 몇 번째 눈금까지 밝힐지 */
   onLitChange: (lit: number) => void;
+  /** 이전·다음 버튼이 부를 "N번 카드로 이동" 함수를 여기에 넣어 준다 (Q-02 키보드) */
+  goToRef: GoToRef;
 };
 
 /** 소수 인덱스 f에 맞춰 바퀴 위 카드 위치를 잡는다 (휠 중심 기준, docs 3-4 I-04) */
@@ -46,6 +50,7 @@ export default function useWorksWheelMotion({
   initialIndex,
   onIndexChange,
   onLitChange,
+  goToRef,
 }: Options) {
   useGSAP(
     () => {
@@ -68,10 +73,10 @@ export default function useWorksWheelMotion({
           const { desktop, mouse, reduce = false } = ctx.conditions ?? {};
           if (count < 2 || !track) return;
           if (!desktop) {
-            const opts = { count, initialIndex, reduce, onIndexChange, onLitChange };
+            const opts = { count, initialIndex, reduce, onIndexChange, onLitChange, goToRef };
             return mouse
               ? setupScrollList(section, track, cards, opts)
-              : setupSwipe(track, cards, opts);
+              : setupSwipe(section, track, cards, opts);
           }
 
           const last = count - 1;
@@ -88,10 +93,17 @@ export default function useWorksWheelMotion({
               start: 'top top',
               end: () => `+=${last * SCROLL_PER_CARD}`,
               scrub: reduce ? true : 0.8,
-              // 멈추면 가장 가까운 카드로 (모션 축소면 자동 스크롤 안 함)
+              // 멈추면 가장 가까운 카드로 (모션 축소면 자동 스크롤 안 함).
+              // inertia: false — 이전·다음 버튼의 한 번에 이동을 "빠른 스크롤"로 보고 끝 카드까지 날아가지 않게
               snap: reduce
                 ? undefined
-                : { snapTo: 1 / last, duration: 0.4, delay: 0.1, ease: 'power2.inOut' },
+                : {
+                    snapTo: 1 / last,
+                    duration: 0.4,
+                    delay: 0.1,
+                    ease: 'power2.inOut',
+                    inertia: false,
+                  },
               invalidateOnRefresh: true,
               onToggle: (self) =>
                 gsap.set(cards, { willChange: self.isActive ? 'transform' : 'auto' }),
@@ -116,6 +128,14 @@ export default function useWorksWheelMotion({
             },
           });
 
+          // 이전·다음 버튼: 그 카드가 정면인 스크롤 위치로 바로 이동 (scrub이 회전을 부드럽게 이어 줌)
+          const goTo = (i: number) => {
+            const st = tween.scrollTrigger;
+            if (st) scrollToY(st.start + i * SCROLL_PER_CARD);
+          };
+          goToRef.current = goTo;
+          const stopAlign = alignOnFocusEnter(section, () => current, goTo);
+
           // 개발 확인용 ?active=N → 그 카드가 정면인 스크롤 위치로 이동
           if (initialIndex > 0) {
             const st = tween.scrollTrigger;
@@ -125,6 +145,8 @@ export default function useWorksWheelMotion({
           }
 
           return () => {
+            goToRef.current = null;
+            stopAlign();
             fade?.kill();
             gsap.set(track, { opacity: 1 });
           };
