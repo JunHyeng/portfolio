@@ -44,9 +44,11 @@ export default function EmailCard({ email, links, resumeUrl }: EmailCardProps) {
           radius="var(--radius-pill)"
           className={`${styles.pill} ${styles.copy}`}
           onClick={handleCopy}
-          aria-label={`이메일 주소 ${email} 복사`}
         >
-          {copy === 'copied' ? 'Copied ✓' : 'Copy'}
+          {/* 이름은 보이는 글자로 시작 (Q-10: 음성으로 "Copy"라고 불러도 눌림) + 숨은 설명 */}
+          {copy === 'copied' ? 'Copied' : 'Copy'}
+          {copy === 'copied' && <span aria-hidden="true"> ✓</span>}
+          <span className={styles.srOnly}> — 이메일 주소 {email}</span>
         </GlassCard>
         <a href={`mailto:${email}`} className={`${styles.pill} ${styles.open}`}>
           Open mail <span aria-hidden="true">↗</span>

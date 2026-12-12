@@ -95,13 +95,8 @@ export default function Hero({ profile, skills, year }: HeroProps) {
           </a>
 
           {/* 소개 카드 전체가 About 페이지 링크 */}
-          <GlassCard
-            as={Link}
-            to="/about"
-            className={styles.card}
-            radius={28}
-            aria-label={`About — ${profile.tagline}`}
-          >
+          <GlassCard as={Link} to="/about" className={styles.card} radius={28}>
+            {/* aria-label 없음: 보이는 글자(ABOUT · 소개 문장 · Open to work)가 그대로 링크 이름 (Q-10, 음성으로 "About"이라고 불러도 눌림) */}
             <p className={styles.cardLabel}>
               ABOUT
               <span className={styles.cardArrow} aria-hidden="true">

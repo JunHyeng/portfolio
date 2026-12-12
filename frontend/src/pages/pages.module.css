@@ -18,6 +18,9 @@
 }
 
 .link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px; /* 누름 영역 (Q-11) */
   color: var(--accent);
   text-decoration: underline;
 }

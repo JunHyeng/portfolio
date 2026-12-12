@@ -16,7 +16,9 @@
 
 .back {
   display: inline-flex;
+  align-items: center;
   gap: 6px;
+  min-height: 44px; /* 누름 영역 (Q-11) */
   font-family: var(--font-display);
   font-size: var(--fs-about-row-sub);
   font-weight: 500;
@@ -31,7 +33,7 @@
 
 /* (01) — 2026 / 큰 이탤릭 제목 / 한 줄 요약 */
 .head {
-  margin-top: 64px;
+  margin-top: 52px; /* 뒤로가기 링크가 44px로 커진 만큼 줄여 예전 간격 유지 */
 }
 
 .kicker {
@@ -192,7 +194,7 @@
   }
 
   .head {
-    margin-top: 40px;
+    margin-top: 28px;
   }
 
   .meta {

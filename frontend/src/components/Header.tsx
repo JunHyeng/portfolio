@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink } from 'react-router';
 import GlassCard from './ui/GlassCard';
 import styles from './Header.module.css';
@@ -19,6 +19,9 @@ const DELTA = 6;
 export default function Header() {
   const [hidden, setHidden] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const headerRef = useRef<HTMLElement>(null);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
+  const overlayRef = useRef<HTMLDivElement>(null);
 
   // 스크롤 내리면 숨기고, 올리면 다시 보이기
   useEffect(() => {
@@ -47,18 +50,38 @@ export default function Header() {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  // 모바일 메뉴가 열려 있는 동안: 뒤 화면 스크롤 막기 + Esc로 닫기
+  // 모바일 메뉴가 열려 있는 동안 (Q-09)
+  // - 뒤 화면 스크롤 막기, 헤더·메뉴 말고는 inert → Tab이 뒤 화면으로 빠져나가지 않음
+  // - 열면 첫 메뉴 링크로 포커스, Esc로 닫으면 Menu 버튼으로 포커스 복귀
+  // - 창이 768px 이상으로 커지면 (메뉴가 사라지므로) 닫기
   useEffect(() => {
     if (!menuOpen) return;
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
+
+    const header = headerRef.current;
+    const overlay = overlayRef.current;
+    const background = [...(header?.parentElement?.children ?? [])].filter(
+      (el) => el !== header && el !== overlay && !el.hasAttribute('inert'),
+    );
+    background.forEach((el) => el.setAttribute('inert', ''));
+
+    overlay?.querySelector<HTMLElement>('a')?.focus();
+
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setMenuOpen(false);
+      if (e.key !== 'Escape') return;
+      setMenuOpen(false);
+      menuButtonRef.current?.focus();
     };
+    const wide = window.matchMedia('(min-width: 768px)');
+    const onWide = () => wide.matches && setMenuOpen(false);
     window.addEventListener('keydown', onKey);
+    wide.addEventListener('change', onWide);
     return () => {
       document.body.style.overflow = prevOverflow;
+      background.forEach((el) => el.removeAttribute('inert'));
       window.removeEventListener('keydown', onKey);
+      wide.removeEventListener('change', onWide);
     };
   }, [menuOpen]);
 
@@ -68,7 +91,10 @@ export default function Header() {
 
   return (
     <>
-      <header className={`${styles.header} ${hidden && !menuOpen ? styles.hidden : ''}`}>
+      <header
+        ref={headerRef}
+        className={`${styles.header} ${hidden && !menuOpen ? styles.hidden : ''}`}
+      >
         <GlassCard className={styles.bar} radius="var(--radius-pill)">
           <Link to="/" className={styles.logo} onClick={closeMenu}>
             Akin
@@ -85,6 +111,7 @@ export default function Header() {
 
           {/* 모바일 메뉴 버튼 (768px 미만) */}
           <button
+            ref={menuButtonRef}
             type="button"
             className={styles.menuButton}
             aria-expanded={menuOpen}
@@ -98,6 +125,7 @@ export default function Header() {
 
       {/* 전체 화면 글래스 메뉴: 헤더(backdrop-filter) 밖에 두어야 화면 전체를 덮는다 */}
       <div
+        ref={overlayRef}
         id="mobile-menu"
         className={`${styles.overlay} ${menuOpen ? styles.open : ''}`}
         aria-hidden={!menuOpen}

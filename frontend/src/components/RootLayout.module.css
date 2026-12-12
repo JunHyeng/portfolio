@@ -34,6 +34,8 @@
 }
 
 /* 건너뛰기 링크로 본문에 포커스가 오면 본문 전체에 테두리를 그리지 않는다 (스크린 리더는 위치를 앎) */
+/* 페이지 이동 때 코드로 포커스하는 h1: 누르는 요소가 아니라서 테두리는 안 그림 */
+.main h1:focus,
 .main:focus {
   outline: none;
 }
@@ -42,4 +44,15 @@
   .main {
     padding-top: 88px;
   }
+}
+
+/* 화면 읽기 프로그램 전용 (페이지 이동 알림) */
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }

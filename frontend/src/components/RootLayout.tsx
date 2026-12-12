@@ -1,6 +1,7 @@
-import { useCallback, useState } from 'react';
+import { useCallback, useRef, useState } from 'react';
 import { Outlet } from 'react-router';
 import useLenis from '../hooks/useLenis';
+import useRouteFocus from '../hooks/useRouteFocus';
 import Footer from './Footer';
 import Header from './Header';
 import IntroLoader from './intro/IntroLoader';
@@ -21,6 +22,9 @@ function initialIntro() {
 // (커서·페이지 전환도 이후 작업에서 여기에 추가)
 export default function RootLayout() {
   useLenis();
+  // 페이지가 바뀌면 h1로 포커스 + 새 제목 알림 (Q-07)
+  const routeAnnouncerRef = useRef<HTMLParagraphElement>(null);
+  useRouteFocus(routeAnnouncerRef);
   const [showIntro, setShowIntro] = useState(initialIntro);
   const hideIntro = useCallback(() => {
     releaseIntro(); // 보통은 이미 보냈지만, 혹시 빠졌어도 Hero가 숨은 채로 남지 않게
@@ -44,6 +48,9 @@ export default function RootLayout() {
       </main>
 
       <Footer />
+
+      {/* 페이지 이동 알림: 화면에는 안 보이고 화면 읽기 프로그램만 읽음 (내용은 useRouteFocus가 넣음) */}
+      <p ref={routeAnnouncerRef} className={styles.srOnly} role="status" />
     </div>
   );
 }
