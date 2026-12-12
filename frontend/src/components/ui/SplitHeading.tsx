@@ -1,5 +1,5 @@
 import { useRef } from 'react';
-import { whenIntroReleased } from '../intro/introSignal';
+import { whenPageVisible } from '../transition/pageSignal';
 import { gsap, ScrollTrigger, useGSAP } from '../../lib/gsap';
 import styles from './SplitHeading.module.css';
 
@@ -17,7 +17,7 @@ type SplitHeadingProps = {
 /**
  * I-03 텍스트 리빌 — 글자가 단어 마스크 아래에서 올라온다.
  * 글자 나누기는 React가 직접 한다(SplitText 대신): 글꼴이 늦게 와도 다시 나눌 필요가 없다.
- * 인트로 커튼 신호를 기다린 뒤, 화면 85% 지점에 들어오면 한 번 재생. 모션 축소면 페이드만.
+ * 인트로 커튼·전환 커튼 신호(whenPageVisible)를 기다린 뒤, 화면 85% 지점에 들어오면 한 번 재생. 모션 축소면 페이드만.
  * 화면 읽기 프로그램에는 숨긴 원문 한 줄만 읽힌다.
  */
 export default function SplitHeading({
@@ -42,7 +42,7 @@ export default function SplitHeading({
       if (reduce) tl.fromTo(visual, { opacity: 0 }, { opacity: 1, duration: 0.6 }, delay);
       else tl.fromTo(chars, { yPercent: 110 }, { yPercent: 0, stagger: 0.03 }, delay);
 
-      // 인트로 신호가 온 뒤에야 스크롤 감지를 시작 → 화면 85% 지점에 들어오면 한 번 재생
+      // 인트로가 열리고 전환 커튼이 걷힌 뒤에야 스크롤 감지를 시작 → 화면 85% 지점에 들어오면 한 번 재생
       const watch = contextSafe!(() => {
         ScrollTrigger.create({
           trigger: visual,
@@ -52,7 +52,7 @@ export default function SplitHeading({
         });
       });
 
-      return whenIntroReleased(watch);
+      return whenPageVisible(watch);
     },
     { scope: visualRef, dependencies: [text] },
   );

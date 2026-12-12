@@ -1,6 +1,6 @@
 import { useRef } from 'react';
 import { Link } from 'react-router';
-import { whenIntroReleased } from '../../components/intro/introSignal';
+import { whenPageVisible } from '../../components/transition/pageSignal';
 import BlobBackground, { type Blob } from '../../components/ui/BlobBackground';
 import GlassCard from '../../components/ui/GlassCard';
 import GlowBackground from '../../components/ui/GlowBackground';
@@ -30,7 +30,7 @@ const FEATURED_SKILLS = ['Spring Boot', 'JPA', 'React'];
 const REST_DELAY = 0.45;
 
 /**
- * 메인 첫 화면 — 인트로 커튼이 열리는 끝부분에 리빌(I-03) 시작.
+ * 메인 첫 화면 — 인트로 커튼이 열리는 끝부분(다른 페이지에서 오면 전환 커튼이 걷힐 때)에 리빌(I-03) 시작.
  * 이름 → 직함(0.15초 뒤) 글자 리빌, 이어서 메타 줄·아래 줄(기술·SCROLL·카드)이 살짝 떠오른다.
  */
 export default function Hero({ profile, skills, year }: HeroProps) {
@@ -51,7 +51,7 @@ export default function Hero({ profile, skills, year }: HeroProps) {
         },
         REST_DELAY,
       );
-      return whenIntroReleased(() => tl.play());
+      return whenPageVisible(() => tl.play());
     },
     { scope: rootRef },
   );

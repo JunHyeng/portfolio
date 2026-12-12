@@ -1,5 +1,5 @@
 import { useRef } from 'react';
-import { whenIntroReleased } from '../components/intro/introSignal';
+import { whenPageVisible } from '../components/transition/pageSignal';
 import BlobBackground, { type Blob } from '../components/ui/BlobBackground';
 import SplitHeading from '../components/ui/SplitHeading';
 import content from '../content/content';
@@ -22,7 +22,7 @@ const CONTACT_BLOBS: Blob[] = [
 const REST_DELAY = 0.45;
 
 /**
- * 등장 애니메이션 (T6-4): 인트로 신호 뒤
+ * 등장 애니메이션 (T6-4): 인트로·전환 커튼 신호(whenPageVisible) 뒤
  * (CONTACT) 라벨 떠오름 → 제목 "Let's work" → "together."(0.15초 뒤) 글자 리빌(I-03)
  * → 0.45초 뒤 안내 문장·이메일 카드가 차례로 떠오름. 모션 축소면 페이드만.
  */
@@ -54,7 +54,7 @@ export default function ContactPage() {
           { ...shown, stagger: 0.1 },
           REST_DELAY,
         );
-      return whenIntroReleased(() => tl.play());
+      return whenPageVisible(() => tl.play());
     },
     { scope: rootRef },
   );

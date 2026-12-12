@@ -3,6 +3,7 @@ import { Outlet } from 'react-router';
 import useLenis from '../hooks/useLenis';
 import useRouteFocus from '../hooks/useRouteFocus';
 import Cursor from './Cursor';
+import PageTransition from './transition/PageTransition';
 import Footer from './Footer';
 import Header from './Header';
 import IntroLoader from './intro/IntroLoader';
@@ -19,10 +20,11 @@ function initialIntro() {
   return play;
 }
 
-// 사용자용 공통 틀: 인트로 커튼 + 헤더 + 페이지 + 푸터 + 커스텀 커서 + 부드러운 스크롤(Lenis)
-// (페이지 전환은 T7-2에서 여기에 추가)
+// 사용자용 공통 틀: 인트로 커튼 + 헤더 + 페이지 + 푸터 + 페이지 전환 커튼 + 커스텀 커서 + 부드러운 스크롤(Lenis)
 export default function RootLayout() {
   useLenis();
+  // 전환 커튼이 덮는 동안 이 영역 전체를 inert로 (키보드·클릭 막기)
+  const rootRef = useRef<HTMLDivElement>(null);
   // 페이지가 바뀌면 h1로 포커스 + 새 제목 알림 (Q-07)
   const routeAnnouncerRef = useRef<HTMLParagraphElement>(null);
   useRouteFocus(routeAnnouncerRef);
@@ -33,7 +35,7 @@ export default function RootLayout() {
   }, []);
 
   return (
-    <div className={styles.root}>
+    <div ref={rootRef} className={styles.root}>
       {showIntro && <IntroLoader onComplete={hideIntro} />}
 
       {/* 건너뛰기 링크: 키보드 사용자가 Tab 한 번으로 메뉴를 건너뛰고 본문으로 (평소엔 숨김) */}
@@ -52,6 +54,9 @@ export default function RootLayout() {
 
       {/* 페이지 이동 알림: 화면에는 안 보이고 화면 읽기 프로그램만 읽음 (내용은 useRouteFocus가 넣음) */}
       <p ref={routeAnnouncerRef} className={styles.srOnly} role="status" />
+
+      {/* 페이지 전환 커튼 (I-10) — 덮고 → 이동 → 걷힘. 이동 뒤 h1 포커스·제목 알림(useRouteFocus)은 그대로 */}
+      <PageTransition contentRef={rootRef} />
 
       {/* 장식용 커서 (마우스 기기 + 모션 축소 아닐 때만 보임) */}
       <Cursor />

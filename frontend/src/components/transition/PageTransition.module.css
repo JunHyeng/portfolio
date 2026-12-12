@@ -1,0 +1,9 @@
+/* I-10 페이지 전환 커튼 — 화면 전체 검은 막 (--bg-deep, 1-6 디자인 가이드) */
+.curtain {
+  position: fixed;
+  inset: 0;
+  z-index: 900; /* 헤더(100)·모바일 메뉴(90) 위, 인트로(1000)·커서(1100) 아래 */
+  background: var(--bg-deep);
+  pointer-events: none; /* 입력은 덮는 동안 inert로 막음 */
+  visibility: hidden; /* 평소엔 숨김 — GSAP이 autoAlpha로 켬. 위치(yPercent)도 GSAP만 정함 (CSS transform과 더해지지 않게) */
+}
