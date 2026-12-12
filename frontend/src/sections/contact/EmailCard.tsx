@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import GlassCard from '../../components/ui/GlassCard';
+import NewTabHint from '../../components/ui/NewTabHint';
 import { copyText, displayUrl } from '../../lib/clipboard';
 import type { Link } from '../../types/content';
 import styles from './EmailCard.module.css';
@@ -68,6 +69,7 @@ export default function EmailCard({ email, links, resumeUrl }: EmailCardProps) {
             <dd>
               <a href={link.url} target="_blank" rel="noopener noreferrer">
                 {displayUrl(link.url)} <span aria-hidden="true">↗</span>
+                <NewTabHint />
               </a>
             </dd>
           </div>

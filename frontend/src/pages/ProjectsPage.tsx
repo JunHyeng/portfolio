@@ -35,9 +35,11 @@ export default function ProjectsPage() {
         <header className={styles.head}>
           <h1 className={styles.title}>
             Projects
-            <sup className={styles.count} aria-label={`${projects.length}개`}>
+            {/* 보이는 (07)은 숨기고 "7개"로 읽게 (Q-13: sup에는 aria-label이 안 먹힘) */}
+            <sup className={styles.count} aria-hidden="true">
               ({pad2(projects.length)})
             </sup>
+            <span className="sr-only"> {projects.length}개</span>
           </h1>
           <p className={styles.note}>새 작업물이 생길 때마다 추가됩니다</p>
         </header>

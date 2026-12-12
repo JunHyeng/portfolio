@@ -1,5 +1,6 @@
 import type { Link } from '../types/content';
 import content from '../content/content.sample.json';
+import NewTabHint from './ui/NewTabHint';
 import styles from './Footer.module.css';
 
 // 전역 푸터 — 이메일, 링크 목록(content.links), © (docs 3-3 Footer)
@@ -20,6 +21,7 @@ export default function Footer() {
             <li key={link.url}>
               <a href={link.url} target="_blank" rel="noopener noreferrer" className={styles.link}>
                 {link.label}
+                <NewTabHint />
               </a>
             </li>
           ))}

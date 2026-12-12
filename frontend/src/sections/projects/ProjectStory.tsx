@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import GlassCard from '../../components/ui/GlassCard';
+import NewTabHint from '../../components/ui/NewTabHint';
 import type { Project } from '../../types/content';
 import { listItems, pad2, troubleSteps } from './projectText';
 import styles from './ProjectStory.module.css';
@@ -96,6 +97,7 @@ export default function ProjectStory({ project }: ProjectStoryProps) {
                 className={styles.linkPill}
               >
                 {link.label} <span aria-hidden="true">↗</span>
+                <NewTabHint />
               </GlassCard>
             ))}
           </div>

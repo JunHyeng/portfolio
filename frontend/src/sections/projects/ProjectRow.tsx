@@ -33,8 +33,10 @@ export default function ProjectRow({ project, number }: ProjectRowProps) {
             </li>
           ))}
           {rest > 0 && (
-            <li className={`${styles.pill} ${styles.more}`} aria-label={`외 ${rest}개`}>
-              +{rest}
+            <li className={`${styles.pill} ${styles.more}`}>
+              {/* +3은 숨기고 "외 3개"로 읽게 (Q-13: li에는 aria-label이 안 먹힘) */}
+              <span aria-hidden="true">+{rest}</span>
+              <span className="sr-only">외 {rest}개</span>
             </li>
           )}
         </ul>

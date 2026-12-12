@@ -23,9 +23,17 @@ export default function WorksProgress({ activeIndex, total, lit, onStep }: Works
   return (
     <div className={styles.progress}>
       <div className={styles.row}>
-        <p className={styles.count} aria-label={`${total}개 중 ${activeIndex + 1}번째`}>
-          <span className={styles.current}>{pad(activeIndex + 1)}</span>
-          <span className={styles.total}>/ {pad(total)}</span>
+        {/* 보이는 01 / 05는 숨기고 "5개 중 1번째"로 읽게 (Q-13: p에는 aria-label이 안 먹힘) */}
+        <p className={styles.count}>
+          <span className={styles.current} aria-hidden="true">
+            {pad(activeIndex + 1)}
+          </span>
+          <span className={styles.total} aria-hidden="true">
+            / {pad(total)}
+          </span>
+          <span className="sr-only">
+            {total}개 중 {activeIndex + 1}번째
+          </span>
         </p>
 
         <div className={styles.nav}>
