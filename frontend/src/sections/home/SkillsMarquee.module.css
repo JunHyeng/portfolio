@@ -26,7 +26,7 @@
   border-bottom: 1px solid var(--line);
 }
 
-/* T5-2에서 이 track을 xPercent로 움직인다 (목록 2벌 → -50%면 한 바퀴) */
+/* useMarqueeMotion이 이 track을 xPercent로 움직인다 (목록 2벌 → -50%면 한 바퀴) */
 .track {
   display: flex;
   width: max-content;
@@ -52,7 +52,7 @@
   color: var(--accent);
 }
 
-/* 두 번째 줄: 이탤릭 세리프, 흐린 색. 정지 상태에서도 첫 줄과 엇갈려 보이게 살짝 왼쪽으로 */
+/* 두 번째 줄: 이탤릭 세리프, 흐린 색. 모션 축소(정지)일 때도 첫 줄과 엇갈려 보이게 살짝 왼쪽으로 */
 .alt .track {
   transform: translateX(-12%);
 }
