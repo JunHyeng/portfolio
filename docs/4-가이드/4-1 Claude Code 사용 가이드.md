@@ -154,16 +154,15 @@ claude
 
 ## 7. 첫 작업 따라 하기 — T1-1 프론트 뼈대
 
-### ① 시작 전: 문서 넣기 (T1-4 일부를 먼저)
-Claude Code에 그대로 붙여넣기:
-```
-D:\portfolio-site 안의 기획 문서(1-기획, 2-화면설계, 3-개발, 9-결정과 질문 폴더의 .md 파일과 2-화면설계/svg-v2 폴더)를
-이 저장소의 docs/ 폴더로 복사해 줘. 폴더 구조는 그대로 유지하고, 이미지 png는 빼 줘.
-그리고 docs/3-개발/3-8 CLAUDE.md 초안.md 안의 코드블록 3개를
-각각 CLAUDE.md, frontend/CLAUDE.md, backend/CLAUDE.md 파일로 만들어 줘.
-끝나면 만든 파일 목록만 보여 줘.
-```
-→ 승인 질문에 Yes → 끝나면 GitHub Desktop에서 확인 후 커밋: `docs: 기획 문서와 CLAUDE.md 추가`
+### ① 시작 전: 문서는 이미 저장소 안에 있음 (2026-12-10 완료)
+> **지금 방식 — 문서 원본은 저장소의 `docs/` 하나뿐**이에요. ([[9-2 결정 기록]] 2026-12-10)
+> - 처음엔 `D:\portfolio-site`(Obsidian)의 기획 문서를 `docs/`로 복사하고, 고칠 때마다 동기화해 달라고 요청하는 방식이었어요. **이 방식은 끝났습니다.**
+> - 예전 문서는 `D:\portfolio-site\_보관-초기기획`으로 옮겨 두었고 **읽지도 고치지도 않아요**. 복사·동기화 요청도 하지 않습니다.
+> - 문서를 볼 때는 `docs/` 폴더를 IntelliJ나 Obsidian으로 여세요. Obsidian으로 보려면 `D:\portfolio-site\portfolio\docs`를 보관함(vault)으로 엽니다.
+> - 문서를 고치는 건 Claude Code가 해요. 작업이 끝날 때마다 관련 docs 문서, `5-작업기록/오늘날짜.md`, 필요하면 `9-2 결정 기록`을 갱신합니다 (루트 `CLAUDE.md` 문서 관리 규칙).
+> - `CLAUDE.md` 3개(루트·frontend·backend)는 저장소에 있는 파일이 기준이고, [[3-8 CLAUDE.md 초안]]은 그 사본이에요.
+
+새로 시작하는 대화에서 할 일은 없어요. 바로 ②처럼 작업 ID로 요청하면 Claude Code가 `CLAUDE.md`를 읽고 필요한 `docs/` 문서를 찾아봅니다.
 
 ### ② `/clear` 후 T1-1 요청
 ```
