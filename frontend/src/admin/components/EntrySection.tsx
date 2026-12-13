@@ -34,6 +34,12 @@ type Props<F extends object, B extends object> = {
   deleteNote?: string;
   /** 저장 안 한 변경이 생기거나 없어질 때 (탭 바꾸기 전 확인용) */
   onDirtyChange?: (dirty: boolean) => void;
+  /** 일부만 보일 때 (기술 수준별 탭) — 순서는 보이는 것끼리 바꾸고 전체 순서에 합쳐 저장 */
+  filter?: (item: ListItem<B>) => boolean;
+  /** 목록 위 안내 앞부분 (순서가 사이트 어디에 쓰이는지) */
+  hint?: string;
+  /** 저장한 항목이 filter 밖으로 나갔을 때 덧붙일 안내 (예: 다른 탭으로 옮겨짐) */
+  hiddenNote?: (item: ListItem<B>) => string;
 };
 
 /**
@@ -42,12 +48,13 @@ type Props<F extends object, B extends object> = {
  * 포커스: 패널 열림 → 첫 칸 / 닫힘 → 열었던 버튼 / 저장 → 그 카드의 [수정] / 삭제 → 목록 제목
  */
 export default function EntrySection<F extends object, B extends object>(props: Props<F, B>) {
-  const { resource, query, config, pending, noun, toCard } = props;
+  const { resource, query, config, pending, noun, toCard, filter } = props;
   const list = query.data ?? [];
-  const cards = list.map(toCard);
+  const visible = filter ? list.filter(filter) : list;
+  const cards = visible.map(toCard);
   const labelOf = (item: ListItem<B>) => toCard(item).title;
   const editor = useEntryEditor(resource, config, pending);
-  const actions = useEntryActions(resource, list, labelOf, pending);
+  const actions = useEntryActions(resource, list, labelOf, pending, visible);
 
   const { onDirtyChange } = props;
   useEffect(() => {
@@ -99,6 +106,7 @@ export default function EntrySection<F extends object, B extends object>(props: 
   const body = (
     <EntryListBody
       query={query}
+      empty={visible.length === 0}
       emptyText={`아직 ${noun} 항목이 없어요. [+ ${noun} 추가]로 넣어 보세요.`}
     >
       <EntryCardList
@@ -130,10 +138,10 @@ export default function EntrySection<F extends object, B extends object>(props: 
       <div className={`${styles.layout} ${editor.target ? styles.withPanel : ''}`}>
         <GlassCard {...props.regionProps} className={styles.panel}>
           <h2 ref={headingRef} tabIndex={-1} className="sr-only">
-            {noun} 목록 {list.length}개
+            {noun} 목록 {visible.length}개
           </h2>
           <p className={styles.hint}>
-            끌어서 순서 변경(사이트 소개 화면 순서) · 키보드는 ⋮⋮에서 Space → ↑ ↓
+            {props.hint ?? '끌어서 순서 변경(사이트 소개 화면 순서)'} · 키보드는 ⋮⋮에서 Space → ↑ ↓
           </p>
           {body}
           <p role="status" className={styles.ok}>
@@ -153,10 +161,13 @@ export default function EntrySection<F extends object, B extends object>(props: 
           saving={editor.saving}
           onSubmit={(event) =>
             editor.submit(event, (saved, created) => {
-              focusLater(saved.id);
+              // 다른 탭으로 옮겨져 카드가 안 보이면 목록 제목으로
+              const shown = !filter || filter(saved);
+              focusLater(shown ? saved.id : headingRef.current);
+              const moved = shown ? '' : ` ${props.hiddenNote?.(saved) ?? ''}`;
               actions.setMessage({
                 tone: 'ok',
-                text: `'${labelOf(saved)}'을(를) ${created ? '추가' : '저장'}했습니다. 사이트에는 [사이트에 반영]을 눌러야 보여요.`,
+                text: `'${labelOf(saved)}'을(를) ${created ? '추가' : '저장'}했습니다.${moved} 사이트에는 [사이트에 반영]을 눌러야 보여요.`,
               });
             })
           }

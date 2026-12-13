@@ -1,0 +1,11 @@
+/* 링크 목록 위 설명 — 시안 v2-16 */
+.intro {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.sub {
+  color: var(--text-sub);
+  font-size: var(--fs-admin-label);
+  font-weight: 400;
+}

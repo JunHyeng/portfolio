@@ -10,8 +10,8 @@ export type EntryFormConfig<F, B, Item> = {
   fromItem: (item: Item) => F;
   /** 서버에 보낼 값 (앞뒤 공백 정리 등) */
   toBody: (form: F) => B;
-  /** 서버와 같은 규칙으로 먼저 검사 — 칸 이름 → 문장 */
-  validate: (form: F) => EntryErrors;
+  /** 서버와 같은 규칙으로 먼저 검사 — 칸 이름 → 문장 (id: 고치는 항목, 새로면 null — 중복 검사용) */
+  validate: (form: F, id: number | null) => EntryErrors;
   /** 화면 순서 — 첫 오류 칸으로 포커스할 때 */
   order: string[];
   /** 서버 오류 칸 이름 → 폼 칸 (모르는 칸은 null) */

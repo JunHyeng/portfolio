@@ -1,0 +1,32 @@
+/* 둥근 탭 — 시안 v2-15·v2-16 */
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tab {
+  min-height: var(--admin-control-height);
+  padding: 0 22px;
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-pill);
+  background: var(--bg-elev);
+  color: var(--text-sub);
+  font-size: var(--fs-admin-label);
+}
+
+.tab:hover {
+  color: var(--text);
+}
+
+/* 고른 탭: 밝은 글자 + 굵게 + 밝은 테두리 (색만으로 구분하지 않게) */
+.tab[aria-selected='true'] {
+  border-color: var(--text);
+  background: var(--brand);
+  color: var(--text);
+  font-weight: 700;
+}
+
+.count {
+  font-variant-numeric: tabular-nums;
+}

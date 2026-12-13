@@ -78,7 +78,7 @@ export default function useEntryEditor<F extends object, B extends object>(
     event.preventDefault();
     if (!target || save.isPending) return;
     setError('');
-    const clientErrors = config.validate(form);
+    const clientErrors = config.validate(form, target.id);
     if (Object.keys(clientErrors).length > 0) {
       showErrors(clientErrors);
       return;

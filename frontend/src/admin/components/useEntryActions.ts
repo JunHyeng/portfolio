@@ -15,6 +15,8 @@ export default function useEntryActions<B extends object>(
   list: ListItem<B>[],
   labelOf: (item: ListItem<B>) => string,
   pending: PendingSection,
+  /** 화면에 보이는 항목 (수준별 탭처럼 일부만 보일 때). 없으면 전체 */
+  visible: ListItem<B>[] = list,
 ) {
   const reorder = resource.useReorder();
   const remove = resource.useDelete();
@@ -25,9 +27,17 @@ export default function useEntryActions<B extends object>(
     return item ? labelOf(item) : '';
   };
 
+  /** 보이는 항목의 새 순서 → 전체 순서 (안 보이는 항목은 제자리, 보이는 자리에 새 순서대로) */
+  const mergeOrder = (shownIds: number[]) => {
+    const shown = new Set(shownIds);
+    let index = 0;
+    return list.map((item) => (shown.has(item.id) ? shownIds[index++] : item.id));
+  };
+
+  /** ids = 보이는 항목의 새 순서 */
   const saveOrder = (ids: number[], movedId: number) => {
     setMessage(null);
-    reorder.mutate(ids, {
+    reorder.mutate(mergeOrder(ids), {
       onSuccess: () => {
         pendingStore.addSection(pending.key, pending.label);
         setMessage({
@@ -42,7 +52,7 @@ export default function useEntryActions<B extends object>(
   /** [위로]·[아래로] — 끝이면 안내만 */
   const move = (id: number, delta: -1 | 1) => {
     const next = moveId(
-      list.map((item) => item.id),
+      visible.map((item) => item.id),
       id,
       delta,
     );
