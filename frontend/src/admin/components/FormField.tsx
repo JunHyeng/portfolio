@@ -1,4 +1,4 @@
-import { useId, type HTMLInputTypeAttribute, type Ref } from 'react';
+import { useId, type HTMLInputTypeAttribute } from 'react';
 import styles from './FormField.module.css';
 
 type Props = {
@@ -16,11 +16,14 @@ type Props = {
   placeholder?: string;
   autoComplete?: string;
   spellCheck?: boolean;
-  inputRef?: Ref<HTMLInputElement>;
+  /** 오류 칸 포커스용 (콜백 ref) */
+  inputRef?: (node: HTMLElement | null) => void;
+  /** 여러 줄 입력(textarea) 줄 수 — 주면 textarea */
+  rows?: number;
 };
 
 /**
- * 라벨 + 한 줄 입력 + 도움말·오류 (3-3 FormField).
+ * 라벨 + 입력(한 줄, rows를 주면 여러 줄) + 도움말·오류 (3-3 FormField).
  * 도움말·오류·글자 수는 aria-describedby로 입력칸에 이어져 화면 읽기 프로그램이 같이 읽는다.
  */
 export default function FormField({
@@ -36,6 +39,7 @@ export default function FormField({
   autoComplete = 'off',
   spellCheck,
   inputRef,
+  rows,
 }: Props) {
   const id = useId();
   const hintId = `${id}-hint`;
@@ -59,20 +63,37 @@ export default function FormField({
           </span>
         )}
       </div>
-      <input
-        ref={inputRef}
-        id={id}
-        className={styles.input}
-        type={type}
-        value={value}
-        onChange={(event) => onChange(event.target.value)}
-        placeholder={placeholder}
-        autoComplete={autoComplete}
-        spellCheck={spellCheck}
-        aria-required={required || undefined}
-        aria-invalid={error ? true : undefined}
-        aria-describedby={describedBy}
-      />
+      {rows ? (
+        <textarea
+          ref={inputRef}
+          id={id}
+          className={`${styles.textarea} ${styles.plainTextarea}`}
+          rows={rows}
+          value={value}
+          onChange={(event) => onChange(event.target.value)}
+          placeholder={placeholder}
+          autoComplete={autoComplete}
+          spellCheck={spellCheck}
+          aria-required={required || undefined}
+          aria-invalid={error ? true : undefined}
+          aria-describedby={describedBy}
+        />
+      ) : (
+        <input
+          ref={inputRef}
+          id={id}
+          className={styles.input}
+          type={type}
+          value={value}
+          onChange={(event) => onChange(event.target.value)}
+          placeholder={placeholder}
+          autoComplete={autoComplete}
+          spellCheck={spellCheck}
+          aria-required={required || undefined}
+          aria-invalid={error ? true : undefined}
+          aria-describedby={describedBy}
+        />
+      )}
       {hint && (
         <p id={hintId} className={styles.hint}>
           {hint}

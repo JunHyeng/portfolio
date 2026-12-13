@@ -1,0 +1,134 @@
+/* 프로필 — 시안 v2-14 (왼쪽 390px 사진·이력서 카드 + 오른쪽 기본 정보 카드) */
+.title {
+  font-size: var(--fs-admin-h1);
+  line-height: var(--admin-control-height);
+}
+
+.dirty {
+  align-self: center;
+  color: var(--accent);
+  font-size: var(--fs-admin-label);
+}
+
+.save {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 150px;
+  min-height: var(--admin-control-height);
+  padding: 0 28px;
+  border-radius: var(--radius-pill);
+  background: var(--accent);
+  color: var(--bg);
+  font-weight: 600;
+}
+
+.save:hover {
+  filter: brightness(1.08);
+}
+
+.save[aria-disabled='true'] {
+  cursor: progress;
+  opacity: 0.75;
+}
+
+.ok,
+.error {
+  font-size: var(--fs-admin-label);
+}
+
+.ok:not(:empty),
+.error:not(:empty) {
+  margin-top: 12px;
+  padding: 12px 16px;
+  border: 1px solid currentcolor;
+  border-radius: var(--radius-control);
+  background: var(--bg-elev);
+}
+
+.ok {
+  color: var(--ok);
+}
+
+.error {
+  color: var(--danger);
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 390px minmax(0, 1fr);
+  align-items: start;
+  gap: var(--admin-gap);
+  margin-top: var(--admin-gap);
+}
+
+.card {
+  display: grid;
+  gap: 24px;
+  padding: 28px;
+}
+
+.section {
+  display: grid;
+  gap: 10px;
+}
+
+.section + .section {
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+}
+
+.heading {
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.note {
+  color: var(--text-sub);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.notice {
+  display: grid;
+  justify-items: start;
+  gap: 12px;
+  margin-top: var(--admin-gap);
+  padding: 28px;
+  color: var(--text-sub);
+}
+
+.retry {
+  min-height: 44px;
+  padding: 0 20px;
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-pill);
+  color: var(--text);
+}
+
+.loading {
+  margin-top: var(--admin-gap);
+  color: var(--text-sub);
+}
+
+@media (max-width: 1279px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .card {
+    padding: 20px 16px;
+  }
+}

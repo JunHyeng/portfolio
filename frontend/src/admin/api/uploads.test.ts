@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { checkImageFile, MAX_UPLOAD_BYTES } from './uploads';
+import { checkImageFile, checkPdfFile, MAX_UPLOAD_BYTES } from './uploads';
 
 const file = (name: string, type: string, size: number) =>
   new File([new Uint8Array(size)], name, { type });
@@ -26,5 +26,17 @@ describe('이미지 파일 거르기 (올리기 전)', () => {
       /5\.0MB예요\. 5MB 이하만/,
     );
     expect(checkImageFile(file('empty.png', 'image/png', 0))).toMatch(/빈 파일/);
+  });
+});
+
+describe('이력서 PDF 거르기 (올리기 전)', () => {
+  it('PDF·5MB 이하만 통과 (형식 정보가 비어도 .pdf 이름이면 서버에 맡김)', () => {
+    expect(checkPdfFile(file('cv.pdf', 'application/pdf', 10))).toBeNull();
+    expect(checkPdfFile(file('cv.PDF', '', 10))).toBeNull();
+    expect(checkPdfFile(file('cv.docx', 'application/msword', 10))).toMatch(/PDF만/);
+    expect(checkPdfFile(file('cv.png', 'image/png', 10))).toMatch(/PDF만/);
+    expect(checkPdfFile(file('cv.pdf', 'application/pdf', MAX_UPLOAD_BYTES + 1))).toMatch(
+      /5MB 이하만/,
+    );
   });
 });

@@ -17,6 +17,10 @@
   object-fit: cover;
 }
 
+.square {
+  aspect-ratio: 1 / 1;
+}
+
 .actions {
   display: flex;
   gap: 8px;

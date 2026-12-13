@@ -29,3 +29,28 @@ export async function uploadImage(file: File): Promise<string> {
   });
   return url;
 }
+
+/** 이력서 PDF (3-9) — 서버가 파일 앞부분(%PDF)으로 다시 검사 */
+export const PDF_ACCEPT = '.pdf,application/pdf';
+
+export function checkPdfFile(file: File): string | null {
+  const isPdf = file.type === 'application/pdf' || file.name.toLowerCase().endsWith('.pdf');
+  if (!isPdf) return `'${file.name}'은(는) PDF가 아니에요. PDF만 올릴 수 있어요.`;
+  if (file.size > MAX_UPLOAD_BYTES) {
+    const mb = (file.size / 1024 / 1024).toFixed(1);
+    return `'${file.name}'은(는) ${mb}MB예요. 5MB 이하만 올릴 수 있어요.`;
+  }
+  if (file.size === 0) return `'${file.name}'은(는) 빈 파일이에요.`;
+  return null;
+}
+
+/** POST /api/admin/uploads/resume → 저장된 주소 */
+export async function uploadResume(file: File): Promise<string> {
+  const formData = new FormData();
+  formData.append('file', file);
+  const { url } = await apiRequest<{ url: string }>('/api/admin/uploads/resume', {
+    method: 'POST',
+    formData,
+  });
+  return url;
+}

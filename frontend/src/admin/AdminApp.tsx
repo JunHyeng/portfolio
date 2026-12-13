@@ -8,6 +8,7 @@ import DashboardPage from './pages/DashboardPage';
 import LoginPage from './pages/LoginPage';
 import ProjectEditPage from './pages/ProjectEditPage';
 import ProjectListPage from './pages/ProjectListPage';
+import ProfilePage from './pages/ProfilePage';
 import { createQueryClient } from './queryClient';
 import { useNoIndex } from './useAdminMeta';
 
@@ -29,7 +30,7 @@ export default function AdminApp() {
             <Route index element={<DashboardPage />} />
             <Route path="projects" element={<ProjectListPage />} />
             <Route path="projects/:id" element={<ProjectEditPage />} />
-            <Route path="profile" element={<ComingSoonPage title="프로필" task="T14-1" />} />
+            <Route path="profile" element={<ProfilePage />} />
             <Route path="careers" element={<ComingSoonPage title="경력·자격증" task="T14-2" />} />
             <Route path="skills" element={<ComingSoonPage title="기술 스택" task="T14-3" />} />
             <Route path="links" element={<ComingSoonPage title="링크" task="T14-3" />} />

@@ -28,6 +28,8 @@ export type PendingStore = {
   addEdit(id: number, title: string): void;
   /** 삭제 — 같은 프로젝트의 공개 토글 기록은 뺀다 */
   addDelete(id: number, title: string): void;
+  /** 프로젝트 말고 한 화면 단위 변경 (예: key 'profile', label '프로필 수정') — 같은 key는 한 줄 */
+  addSection(key: string, label: string): void;
   clear(): void;
   subscribe(listener: () => void): () => void;
 };
@@ -82,6 +84,9 @@ export function createPendingStore(getStorage: () => Storage | null): PendingSto
     addDelete(id, title) {
       const others = without(`visibility:${id}`).filter((change) => change.key !== `edit:${id}`);
       write([...others, { key: `delete:${id}`, label: `${title} 삭제` }]);
+    },
+    addSection(key, label) {
+      write([...without(key), { key, label }]);
     },
     clear() {
       if (read().length > 0) write([]);
