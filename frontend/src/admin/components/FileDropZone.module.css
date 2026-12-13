@@ -1,0 +1,60 @@
+/* 시안 v2-09 — 점선 글래스 상자 */
+.zone {
+  position: relative;
+  border: 1px dashed var(--glass-border);
+  border-radius: 16px;
+  background: rgb(255 255 255 / 0.02);
+}
+
+.zone:hover,
+.over {
+  border-color: var(--accent);
+  background: rgb(183 148 255 / 0.08);
+}
+
+/* 파일을 끌고 올라오면 실선으로 — 색 + 모양으로 구분 */
+.over {
+  border-style: solid;
+}
+
+.input {
+  display: none;
+}
+
+.button {
+  display: grid;
+  place-content: center;
+  gap: 8px;
+  width: 100%;
+  border-radius: inherit;
+  color: var(--text-sub);
+  text-align: center;
+}
+
+.large .button {
+  min-height: 188px;
+  padding: 24px;
+}
+
+.small .button {
+  min-height: 48px;
+  padding: 10px 16px;
+}
+
+.button[aria-disabled='true'] {
+  cursor: progress;
+}
+
+.label {
+  color: var(--text);
+  font-size: var(--fs-admin-label);
+}
+
+.hint {
+  font-size: 11px;
+  letter-spacing: 0.02em;
+}
+
+.small .hint {
+  font-size: 11px;
+}

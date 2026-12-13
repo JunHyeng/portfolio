@@ -68,8 +68,28 @@ describe('프로젝트 폼 검사 (서버 규칙과 같게)', () => {
     expect(validate({ ...valid, githubUrl: 'https://github.com/a', demoUrl: '' })).toEqual({});
   });
 
+  it('갤러리: 장마다 설명 필수(공백만은 안 됨)·200자, 10장까지', () => {
+    const img = (alt: string) => ({ url: 'https://x.dev/a.png', alt });
+    expect(validate({ ...valid, images: [img('메인'), img('  ')] }).images).toBe(
+      '2번 이미지의 설명(대체 텍스트)을 입력해 주세요.',
+    );
+    expect(validate({ ...valid, images: [img('a'.repeat(201))] }).images).toMatch(/200자/);
+    expect(
+      validate({ ...valid, images: Array.from({ length: 11 }, () => img('a')) }).images,
+    ).toMatch(/10장/);
+    expect(validate({ ...valid, images: [img(' 메인 ')] })).toEqual({});
+    expect(
+      toRequest({ ...valid, images: [img(' 메인 ')], coverUrl: 'https://x.dev/c.png' }),
+    ).toMatchObject({
+      images: [{ alt: '메인' }],
+      coverUrl: 'https://x.dev/c.png',
+    });
+  });
+
   it('첫 오류 칸은 화면 순서대로, 서버 칸 이름은 폼 칸으로', () => {
     expect(firstError({ demoUrl: 'x', title: 'y' })).toBe('title');
+    expect(firstError({ githubUrl: 'x', images: 'y' })).toBe('images');
+    expect(firstError({ images: 'y', results: 'z' })).toBe('results');
     expect(firstError({})).toBeNull();
     expect(toFieldName('stack[1]')).toBe('stack');
     expect(toFieldName('images[0].alt')).toBe('images');

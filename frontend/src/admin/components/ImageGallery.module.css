@@ -1,0 +1,120 @@
+.wrap {
+  display: grid;
+  gap: 12px;
+}
+
+.list {
+  display: grid;
+  gap: 12px;
+}
+
+/* 시안의 01·02·03 타일 — 설명 칸이 들어가야 해서 한 줄씩 (9-2) */
+.item {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr);
+  gap: 8px 12px;
+  position: relative;
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--bg-elev);
+}
+
+.number {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  padding: 1px 6px;
+  border-radius: 6px;
+  background: rgb(0 0 0 / 0.65);
+  color: var(--text);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+
+.thumb {
+  width: 96px;
+  height: 72px;
+  border-radius: 10px;
+  background: var(--brand);
+  object-fit: cover;
+}
+
+.body {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+
+.altLabel {
+  color: var(--text-sub);
+  font-size: 12px;
+}
+
+.altInput {
+  width: 100%;
+  height: 40px;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--bg);
+  color: var(--text);
+  font-size: var(--fs-admin-label);
+}
+
+.altInput::placeholder {
+  color: var(--text-sub);
+}
+
+.altInput[aria-invalid='true'] {
+  border-color: var(--danger);
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+/* 누름 영역 32px (WCAG 2.5.8 최소 24px) */
+.small {
+  min-height: 32px;
+  padding: 0 10px;
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-pill);
+  color: var(--text-sub);
+  font-size: 12px;
+}
+
+.small:hover {
+  background: var(--surface);
+  color: var(--text);
+}
+
+.small[aria-disabled='true'] {
+  cursor: default;
+  opacity: 0.45;
+}
+
+.remove:hover {
+  color: var(--danger);
+}
+
+.note,
+.error {
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.note {
+  color: var(--text-sub);
+}
+
+.error {
+  color: var(--danger);
+}
+
+.note:empty,
+.error:empty {
+  margin-top: -12px;
+}

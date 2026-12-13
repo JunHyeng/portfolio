@@ -20,13 +20,20 @@ export type ProjectForm = {
   results: string;
   githubUrl: string;
   demoUrl: string;
-  /** 이미지는 T13-3(ImageUploader)에서 바꿈 — 지금은 그대로 들고 있다가 다시 보냄 */
+  /** 대표 이미지 주소 ('' = 없음) — ImageUploader */
   coverUrl: string;
+  /** 갤러리 — ImageGallery (첫 장이 사이트 메인 카드) */
   images: ProjectImage[];
 };
 
 export type FieldName = Exclude<keyof ProjectForm, 'coverUrl' | 'images'>;
 export type FormErrors = Partial<Record<FieldName | 'images', string>>;
+
+/** 칸 하나 바꾸기 — 값, 또는 이전 값을 받아 새 값을 돌려주는 함수 */
+export type SetField = <K extends keyof ProjectForm>(
+  name: K,
+  value: ProjectForm[K] | ((previous: ProjectForm[K]) => ProjectForm[K]),
+) => void;
 
 /** 화면 위→아래 순서 — 첫 오류 칸으로 포커스할 때 */
 export const FIELD_ORDER: FieldName[] = [
@@ -56,6 +63,8 @@ export const LIMITS = {
   url: 500,
   tags: 20,
   tag: 50,
+  images: 10,
+  alt: 200,
 } as const;
 
 export const SLUG_PATTERN = /^[a-z0-9]+(-[a-z0-9]+)*$/;
@@ -111,7 +120,7 @@ export function toRequest(form: ProjectForm): ProjectSaveBody {
     role: form.role.trim(),
     stack: form.stack.map((tag) => tag.trim()).filter(Boolean),
     coverUrl: url(form.coverUrl),
-    images: form.images,
+    images: form.images.map((image) => ({ url: image.url, alt: image.alt.trim() })),
     problem: form.problem,
     contributions: form.contributions,
     troubleshooting: form.troubleshooting,
@@ -163,6 +172,15 @@ export function validate(form: ProjectForm): FormErrors {
     else if (!URL_PATTERN.test(value))
       errors[name] = 'http:// 또는 https:// 로 시작하는 주소를 입력해 주세요.';
   }
+  if (body.images.length > LIMITS.images)
+    errors.images = `갤러리 이미지는 ${LIMITS.images}장까지 넣을 수 있습니다.`;
+  else {
+    const empty = body.images.findIndex((image) => !image.alt);
+    const long = body.images.findIndex((image) => image.alt.length > LIMITS.alt);
+    if (empty >= 0) errors.images = `${empty + 1}번 이미지의 설명(대체 텍스트)을 입력해 주세요.`;
+    else if (long >= 0)
+      errors.images = `${long + 1}번 이미지 설명은 ${LIMITS.alt}자 이하로 입력해 주세요.`;
+  }
   return errors;
 }
 
@@ -173,7 +191,9 @@ export function toFieldName(serverField: string): FieldName | 'images' | null {
   return (FIELD_ORDER as string[]).includes(base) ? (base as FieldName) : null;
 }
 
-/** 첫 오류 칸 (화면 순서) */
+/** 첫 오류 칸 (화면 순서 — 오른쪽 카드는 이미지 → GitHub → 배포 주소) */
 export function firstError(errors: FormErrors): FieldName | 'images' | null {
-  return FIELD_ORDER.find((name) => errors[name]) ?? (errors.images ? 'images' : null);
+  const order: (FieldName | 'images')[] = [...FIELD_ORDER];
+  order.splice(order.indexOf('githubUrl'), 0, 'images');
+  return order.find((name) => errors[name]) ?? null;
 }

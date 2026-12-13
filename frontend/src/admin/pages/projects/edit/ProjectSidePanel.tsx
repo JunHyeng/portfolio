@@ -1,13 +1,21 @@
 import FormField from '../../../components/FormField';
+import ImageGallery from '../../../components/ImageGallery';
+import ImageUploader from '../../../components/ImageUploader';
 import Switch from '../../../components/Switch';
-import { type FieldName, type FormErrors, type ProjectForm } from './projectForm';
+import {
+  LIMITS,
+  type FieldName,
+  type FormErrors,
+  type ProjectForm,
+  type SetField,
+} from './projectForm';
 import styles from './ProjectEdit.module.css';
 
 type Props = {
   form: ProjectForm;
   errors: FormErrors;
-  set: <K extends keyof ProjectForm>(name: K, value: ProjectForm[K]) => void;
-  register: (name: FieldName) => (node: HTMLElement | null) => void;
+  set: SetField;
+  register: (name: FieldName | 'images') => (node: HTMLElement | null) => void;
   /** 수정 중인 프로젝트의 공개 상태 — 새 프로젝트면 null */
   published: boolean | null;
   toggling: boolean;
@@ -45,22 +53,32 @@ export default function ProjectSidePanel({
 
       <hr className={styles.divider} />
 
-      <section aria-labelledby="project-images">
-        <h2 id="project-images" className={styles.sideTitle}>
-          대표 이미지 · 갤러리
+      <section aria-labelledby="project-cover" className={styles.imageSection}>
+        <h2 id="project-cover" className={styles.sideTitle}>
+          대표 이미지
         </h2>
-        <div className={styles.imagePlaceholder}>
-          {form.coverUrl ? (
-            <img className={styles.cover} src={form.coverUrl} alt="지금 대표 이미지" />
-          ) : (
-            <p>대표 이미지 없음</p>
-          )}
-          <p>갤러리 이미지 {form.images.length}장</p>
-        </div>
-        <p className={styles.sideNote}>
-          이미지 올리기는 다음 작업(T13-3)에서 만들어요. 지금 있는 이미지는 그대로 저장돼요.
-        </p>
-        {errors.images && <p className={styles.sideError}>{errors.images}</p>}
+        <p className={styles.sideNote}>상세 페이지 맨 위. 없으면 갤러리 첫 장을 써요.</p>
+        <ImageUploader
+          value={form.coverUrl}
+          onChange={(url) => set('coverUrl', url)}
+          previewAlt={`${form.title.trim() || '프로젝트'} 대표 이미지 미리보기`}
+        />
+      </section>
+
+      <hr className={styles.divider} />
+
+      <section aria-labelledby="project-gallery" className={styles.imageSection}>
+        <h2 id="project-gallery" className={styles.sideTitle}>
+          갤러리 이미지 (메인 활용)
+        </h2>
+        <p className={styles.sideNote}>첫 장이 메인 카드·목록 미리보기에 쓰여요.</p>
+        <ImageGallery
+          images={form.images}
+          onChange={(update) => set('images', update)}
+          max={LIMITS.images}
+          error={errors.images}
+          focusRef={register('images')}
+        />
       </section>
 
       <hr className={styles.divider} />

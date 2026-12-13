@@ -1,0 +1,66 @@
+.wrap {
+  display: grid;
+  gap: 8px;
+}
+
+.preview {
+  display: grid;
+  gap: 10px;
+}
+
+.image {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  border: 1px solid var(--glass-border);
+  border-radius: 16px;
+  background: var(--brand);
+  object-fit: cover;
+}
+
+.actions {
+  display: flex;
+  gap: 8px;
+}
+
+.hidden {
+  display: none;
+}
+
+.action {
+  min-height: 40px;
+  padding: 0 18px;
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-pill);
+  background: var(--bg-elev);
+  font-size: var(--fs-admin-label);
+}
+
+.action:hover {
+  background: var(--surface);
+}
+
+.action[aria-disabled='true'],
+.action:disabled {
+  cursor: progress;
+  opacity: 0.6;
+}
+
+.note,
+.error {
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.note {
+  color: var(--text-sub);
+}
+
+.error {
+  color: var(--danger);
+}
+
+/* 빈 안내 줄은 자리만 차지하지 않게 (알림 영역은 남겨 둠 — display:none이면 읽어 주지 않음) */
+.note:empty,
+.error:empty {
+  margin-top: -8px;
+}

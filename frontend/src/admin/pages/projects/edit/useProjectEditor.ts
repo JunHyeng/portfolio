@@ -15,6 +15,7 @@ import {
   type FieldName,
   type FormErrors,
   type ProjectForm,
+  type SetField,
 } from './projectForm';
 
 export type EditorMessage = { tone: 'ok' | 'error'; text: string } | null;
@@ -43,8 +44,12 @@ export default function useProjectEditor(detail: ProjectDetail | null) {
     else fieldRefs.current.delete(name);
   };
 
-  const set = <K extends keyof ProjectForm>(name: K, value: ProjectForm[K]) => {
-    setForm((current) => ({ ...current, [name]: value }));
+  /** 칸 하나 바꾸기 — 값, 또는 이전 값을 받아 새 값을 돌려주는 함수(이미지를 차례로 올릴 때) */
+  const set: SetField = (name, value) => {
+    setForm((current) => ({
+      ...current,
+      [name]: typeof value === 'function' ? value(current[name]) : value,
+    }));
   };
 
   const showErrors = (next: FormErrors) => {

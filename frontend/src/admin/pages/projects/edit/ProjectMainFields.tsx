@@ -1,13 +1,19 @@
 import FormField from '../../../components/FormField';
 import MarkdownEditor from '../../../components/MarkdownEditor';
 import TagInput from '../../../components/TagInput';
-import { LIMITS, type FieldName, type FormErrors, type ProjectForm } from './projectForm';
+import {
+  LIMITS,
+  type FieldName,
+  type FormErrors,
+  type ProjectForm,
+  type SetField,
+} from './projectForm';
 import styles from './ProjectEdit.module.css';
 
 type Props = {
   form: ProjectForm;
   errors: FormErrors;
-  set: <K extends keyof ProjectForm>(name: K, value: ProjectForm[K]) => void;
+  set: SetField;
   register: (name: FieldName) => (node: HTMLElement | null) => void;
   /** 이미 공개된 프로젝트 — slug를 바꾸면 주소가 바뀐다고 알림 */
   published: boolean;
