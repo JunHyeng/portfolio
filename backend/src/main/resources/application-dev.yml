@@ -11,3 +11,9 @@ logging:
   level:
     # 실행되는 SQL을 콘솔에 보여 준다 (개발 중 확인용)
     org.hibernate.SQL: debug
+
+app:
+  cors:
+    # Vite 개발 서버 (관리자 화면이 API를 부를 주소)
+    allowed-origins:
+      - http://localhost:5173

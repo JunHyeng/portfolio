@@ -8,7 +8,7 @@ tags: [개발, API, 백엔드]
 - Base URL: 운영 `https://<render-앱>.onrender.com` / 개발 `http://localhost:8080`
 - 형식: JSON, 날짜는 ISO-8601
 - 관리자 API는 헤더 `Authorization: Bearer <JWT>` 필요
-- 실제 동작하는 문서는 Swagger UI: `/swagger-ui.html` (운영에서는 관리자만 접근)
+- 실제 동작하는 문서는 Swagger UI: `/swagger-ui.html` (운영에서는 관리자만 접근 — 지금은 dev에서만 켜짐, 운영 공개 방식은 T11-1에서 결정)
 
 ## 공통 응답
 **성공**: 데이터 그대로 반환 (목록은 배열)
@@ -24,6 +24,16 @@ tags: [개발, API, 백엔드]
 | 404 | 대상 없음 |
 | 409 | 중복 (slug 등) |
 | 429 | 로그인 시도 초과 |
+
+공통 오류 코드 (`global/error/ErrorCode`, T8-2) — 도메인 코드(`PROJECT_NOT_FOUND` 등)는 기능을 만들 때 추가
+| code | 상태 | 언제 |
+|---|---|---|
+| `INVALID_INPUT` | 400 | 본문·쿼리 값 검증 실패(`errors: [{ field, message }]`), 값 형식 틀림, 필수 값 빠짐 |
+| `INVALID_JSON` | 400 | 본문이 JSON이 아니거나 깨짐 |
+| `UNAUTHORIZED` | 401 | 로그인 필요 (보안 필터에서도 같은 JSON) |
+| `NOT_FOUND` | 404 | 없는 주소 |
+| `METHOD_NOT_ALLOWED` | 405 | 요청 방식(GET·POST 등)이 다름 |
+| `INTERNAL_ERROR` | 500 | 예상 못 한 오류 — 응답엔 일반 문구만, 원인은 서버 로그 |
 
 ## 공개 API (인증 없음)
 | 메서드 | 경로 | 설명 |
@@ -95,5 +105,6 @@ tags: [개발, API, 백엔드]
 | GET | `/api/admin/publish/latest` | 마지막 반영 기록 |
 
 ## CORS
-- 허용 출처: Vercel 운영 주소, `http://localhost:5173` (개발)
-- 허용 경로: `/api/**`
+- 허용 출처: Vercel 운영 주소, `http://localhost:5173` (개발) — `app.cors.allowed-origins` (dev는 yml, prod는 환경변수 `CORS_ALLOWED_ORIGINS`, 여러 개면 쉼표) ✅ T8-2
+- 허용 경로: `/api/**` · 방식 GET·POST·PUT·PATCH·DELETE·OPTIONS · 헤더 `Authorization`, `Content-Type` · 쿠키 안 씀 · 미리 확인 결과 1시간 기억
+- 허용하지 않은 출처의 미리 확인 요청은 403

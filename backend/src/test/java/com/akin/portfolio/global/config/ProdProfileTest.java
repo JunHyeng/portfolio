@@ -1,0 +1,60 @@
+package com.akin.portfolio.global.config;
+
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.options;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.header;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
+
+import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
+import org.springframework.http.HttpHeaders;
+import org.springframework.test.context.ActiveProfiles;
+import org.springframework.test.web.servlet.MockMvc;
+
+/**
+ * prod 프로필 설정 확인 — 환경변수 자리에 테스트 값을 넣고(DB는 H2로 대신) 켠다.
+ * CORS_ALLOWED_ORIGINS의 쉼표 목록이 그대로 허용되고, Swagger는 꺼져 있어야 한다.
+ */
+@SpringBootTest(properties = {
+		"DB_URL=jdbc:h2:mem:prodcheck;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE",
+		"DB_USERNAME=sa",
+		"DB_PASSWORD=",
+		"CORS_ALLOWED_ORIGINS=https://a.example.com,https://b.example.com",
+})
+@ActiveProfiles("prod")
+@AutoConfigureMockMvc
+class ProdProfileTest {
+
+	@Autowired
+	private MockMvc mockMvc;
+
+	@Autowired
+	private CorsProperties corsProperties;
+
+	@Test
+	void 쉼표로_적은_운영_주소가_모두_허용된다() throws Exception {
+		assertThat(corsProperties.allowedOrigins()).containsExactly("https://a.example.com", "https://b.example.com");
+
+		mockMvc.perform(options("/api/admin/projects")
+						.header(HttpHeaders.ORIGIN, "https://b.example.com")
+						.header(HttpHeaders.ACCESS_CONTROL_REQUEST_METHOD, "GET"))
+				.andExpect(status().isOk())
+				.andExpect(header().string(HttpHeaders.ACCESS_CONTROL_ALLOW_ORIGIN, "https://b.example.com"));
+	}
+
+	@Test
+	void 개발_주소는_운영에서_허용되지_않는다() throws Exception {
+		mockMvc.perform(options("/api/admin/projects")
+						.header(HttpHeaders.ORIGIN, "http://localhost:5173")
+						.header(HttpHeaders.ACCESS_CONTROL_REQUEST_METHOD, "GET"))
+				.andExpect(status().isForbidden());
+	}
+
+	@Test
+	void 운영에서는_Swagger가_꺼져_있다() throws Exception {
+		mockMvc.perform(get("/v3/api-docs")).andExpect(status().isNotFound());
+	}
+}

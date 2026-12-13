@@ -1,9 +1,21 @@
 # prod 프로필 — Render 배포용. DB는 Aiven PostgreSQL (T15-1)
 # 비밀값은 코드에 쓰지 않고 Render 환경변수로만 넣는다:
-#   SPRING_PROFILES_ACTIVE=prod, DB_URL, DB_USERNAME, DB_PASSWORD
+#   SPRING_PROFILES_ACTIVE=prod, DB_URL, DB_USERNAME, DB_PASSWORD, CORS_ALLOWED_ORIGINS
 spring:
   datasource:
     # 예: jdbc:postgresql://<호스트>:<포트>/<DB이름>?sslmode=require
     url: ${DB_URL}
     username: ${DB_USERNAME}
     password: ${DB_PASSWORD}
+
+app:
+  cors:
+    # Vercel 운영 주소. 여러 개면 쉼표로 (예: https://a.vercel.app,https://b.com)
+    allowed-origins: ${CORS_ALLOWED_ORIGINS}
+
+# Swagger는 운영에서 끈다 (3-9: 운영에서는 관리자만 — 공개 방식은 T11-1에서 다시 정함)
+springdoc:
+  api-docs:
+    enabled: false
+  swagger-ui:
+    enabled: false
