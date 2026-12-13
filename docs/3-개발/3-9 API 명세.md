@@ -87,7 +87,18 @@ tags: [개발, API, 백엔드]
   "published": false
 }
 ```
-검증: `slug` 영문 소문자·숫자·하이픈, 중복 불가 / `title` 필수 1~100자 / URL 형식 검사
+검증 (`ProjectSaveRequest`, T9-3 ✅ — 생성·수정 공용, 실패 시 400 `INVALID_INPUT` + `errors[{ field, message }]`, 필드 이름 예: `slug`, `stack[1]`, `images[0].alt`)
+- `slug` 필수, 100자 이하, 영문 소문자·숫자를 하이픈 하나로 이음 (`^[a-z0-9]+(-[a-z0-9]+)*$`, 앞뒤·연속 하이픈 안 됨), 중복이면 409
+- `title` 필수 1~100자 (앞뒤 공백 정리)
+- 길이: `summary` 300 · `period` 50 · `team` 100 · `role` 200 · 마크다운 4개 각 20,000자 · 태그 20개(각 1~50자) · 이미지 10장
+- URL(`coverUrl`, `githubUrl`, `demoUrl`)은 `http(s)://` 로 시작, 500자 이하. 빈 값이면 `null`로 저장
+- 이미지는 `url`(http(s)) · `alt`(대체 텍스트) **둘 다 필수** — 3-10 접근성
+- 그 밖의 글자 칸은 빼거나 `null`이면 빈 문자열 `""`로 저장 (DB NOT NULL, 프론트 타입 `string`)
+- `published`는 보내도 무시 (공개는 `PATCH .../visibility`)
+
+응답
+- 상태: 목록·상세·수정·공개 토글·순서 변경 200 · 생성 **201** + `Location: /api/admin/projects/{id}` · 삭제 **204**(본문 없음) · 주소의 id가 숫자가 아니면 400 `INVALID_INPUT`
+- `PATCH .../visibility` 본문 `{ "published": true }` (빠지면 400, field `published`) · `PUT /order` 본문 `{ "ids": [...] }` (비면 400, field `ids`)
 
 동작 규칙 (`ProjectService`, T9-2 ✅)
 - 목록 응답은 한 줄 요약 `{ id, slug, title, period, published, sortOrder, updatedAt }` (태그·이미지 없음), 상세·생성·수정 응답은 요청 예시의 값 전부 + `id, published, sortOrder, createdAt, updatedAt`
