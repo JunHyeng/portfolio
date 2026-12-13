@@ -20,7 +20,11 @@ public enum ErrorCode {
 	SLUG_DUPLICATED(HttpStatus.CONFLICT, "이미 쓰고 있는 slug입니다."),
 
 	// 프로필 (T10-1) — 행은 V1이 넣으므로, 없으면 DB 초기화 문제
-	PROFILE_NOT_FOUND(HttpStatus.NOT_FOUND, "프로필 정보가 없습니다. DB 초기 데이터를 확인해 주세요.");
+	PROFILE_NOT_FOUND(HttpStatus.NOT_FOUND, "프로필 정보가 없습니다. DB 초기 데이터를 확인해 주세요."),
+
+	// 경력·자격증 (T10-2)
+	CAREER_NOT_FOUND(HttpStatus.NOT_FOUND, "경력을 찾을 수 없습니다."),
+	CERTIFICATE_NOT_FOUND(HttpStatus.NOT_FOUND, "자격증·학력을 찾을 수 없습니다.");
 
 	private final HttpStatus status;
 	private final String message;
