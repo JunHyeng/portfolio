@@ -33,6 +33,11 @@ app:
     storage: ${UPLOAD_STORAGE:local}
     cloudinary-url: ${CLOUDINARY_URL:}
     local-dir: ${java.io.tmpdir}/akin-portfolio-uploads
+  publish:
+    # dev 기본은 로그만(log) — 내 PC에서 눌러도 운영 사이트가 다시 빌드되지 않게.
+    # 실제로 시험하려면 환경변수 PUBLISH_HOOK=vercel + VERCEL_DEPLOY_HOOK_URL
+    hook: ${PUBLISH_HOOK:log}
+    deploy-hook-url: ${VERCEL_DEPLOY_HOOK_URL:}
   cors:
     # Vite 개발 서버 (관리자 화면이 API를 부를 주소)
     allowed-origins:

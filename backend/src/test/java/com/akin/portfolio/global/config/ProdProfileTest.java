@@ -29,6 +29,7 @@ import org.springframework.test.web.servlet.MockMvc;
 		"ADMIN_PASSWORD_HASH=$2a$10$5OU8EcamuZVpz1L6j1LFw.1KycNmjU.C.uM1rB5iv5Q4Jl6b0XylG",
 		"JWT_SECRET=test-only-prod-profile-secret-0123456789",
 		"CLOUDINARY_URL=cloudinary://123456:test-secret@test-cloud",
+		"VERCEL_DEPLOY_HOOK_URL=https://api.vercel.com/v1/integrations/deploy/test/hook",
 		"CORS_ALLOWED_ORIGINS=https://a.example.com,https://b.example.com",
 })
 @ActiveProfiles("prod")
@@ -93,5 +94,11 @@ class ProdProfileTest {
 				.isInstanceOf(com.akin.portfolio.domain.upload.CloudinaryFileStorage.class);
 		assertThat(context.containsBean("localUploadsSecurityFilterChain")).isFalse();
 		mockMvc.perform(get("/uploads/images/a.webp")).andExpect(status().isUnauthorized());
+	}
+
+	@Test
+	void 운영에서는_Vercel_Deploy_Hook을_부른다() {
+		assertThat(context.getBean(com.akin.portfolio.domain.publish.DeployHook.class))
+				.isInstanceOf(com.akin.portfolio.domain.publish.VercelDeployHook.class);
 	}
 }

@@ -38,7 +38,11 @@ public enum ErrorCode {
 	// 업로드 (T11-2)
 	INVALID_FILE(HttpStatus.BAD_REQUEST, "파일을 확인해 주세요."),
 	FILE_TOO_LARGE(HttpStatus.CONTENT_TOO_LARGE, "파일은 5MB 이하만 올릴 수 있습니다."),
-	UPLOAD_FAILED(HttpStatus.BAD_GATEWAY, "파일 저장소에 올리지 못했습니다. 잠시 뒤에 다시 시도해 주세요.");
+	UPLOAD_FAILED(HttpStatus.BAD_GATEWAY, "파일 저장소에 올리지 못했습니다. 잠시 뒤에 다시 시도해 주세요."),
+
+	// 사이트 반영 (T11-3)
+	PUBLISH_TOO_SOON(HttpStatus.TOO_MANY_REQUESTS, "방금 반영을 요청했습니다. 1분 뒤에 다시 눌러 주세요."),
+	PUBLISH_FAILED(HttpStatus.BAD_GATEWAY, "Vercel에 반영을 요청하지 못했습니다. 잠시 뒤에 다시 눌러 주세요.");
 
 	private final HttpStatus status;
 	private final String message;

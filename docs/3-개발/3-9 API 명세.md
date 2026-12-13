@@ -176,6 +176,14 @@ tags: [개발, API, 백엔드]
 | POST | `/api/admin/publish` | Vercel Deploy Hook 호출 → `{ requestedAt }`. 1분 안에 다시 누르면 429 |
 | GET | `/api/admin/publish/latest` | 마지막 반영 기록 |
 
+구현 (T11-3 ✅)
+- `POST /api/admin/publish` → 200 `{ status: "REQUESTED", requestedAt }` (명세의 `{ requestedAt }`에 `status`를 더함, latest와 같은 모양)
+- 1분 제한: **마지막 성공(REQUESTED)** 뒤 1분 안이면 429 `PUBLISH_TOO_SOON`("N초 뒤에 다시") — Vercel은 부르지 않음. 실패한 요청은 세지 않아 바로 다시 누를 수 있음. 기록이 DB에 있어 서버를 다시 켜도 이어짐
+- Vercel 호출 실패(주소 오류·네트워크·10초 넘게 응답 없음·Vercel 오류) → 502 `PUBLISH_FAILED`, 기록은 `FAILED`로 남음
+- `GET /latest` → 200 `{ status, requestedAt }` (성공·실패 상관없이 가장 최근 1건), 한 번도 없으면 **204**(본문 없음)
+- `REQUESTED`는 "Vercel이 빌드 요청을 받음"까지 — 실제 빌드 성공 여부는 Vercel 화면에서 확인
+- dev 기본은 Vercel을 부르지 않고 로그만(`app.publish.hook: log`). 운영은 `vercel` + 환경변수 `VERCEL_DEPLOY_HOOK_URL`
+
 ## CORS
 - 허용 출처: Vercel 운영 주소, `http://localhost:5173` (개발) — `app.cors.allowed-origins` (dev는 yml, prod는 환경변수 `CORS_ALLOWED_ORIGINS`, 여러 개면 쉼표) ✅ T8-2
 - 허용 경로: `/api/**` · 방식 GET·POST·PUT·PATCH·DELETE·OPTIONS · 헤더 `Authorization`, `Content-Type` · 쿠키 안 씀 · 미리 확인 결과 1시간 기억
