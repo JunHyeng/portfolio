@@ -25,6 +25,9 @@ import org.springframework.test.web.servlet.MockMvc;
 		"DB_URL=jdbc:h2:mem:prodcheck;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE",
 		"DB_USERNAME=sa",
 		"DB_PASSWORD=",
+		"ADMIN_USERNAME=prod-admin",
+		"ADMIN_PASSWORD_HASH=$2a$10$5OU8EcamuZVpz1L6j1LFw.1KycNmjU.C.uM1rB5iv5Q4Jl6b0XylG",
+		"JWT_SECRET=test-only-prod-profile-secret-0123456789",
 		"CORS_ALLOWED_ORIGINS=https://a.example.com,https://b.example.com",
 })
 @ActiveProfiles("prod")

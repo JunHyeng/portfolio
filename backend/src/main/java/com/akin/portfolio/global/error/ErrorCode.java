@@ -28,7 +28,11 @@ public enum ErrorCode {
 
 	// 기술·링크 (T10-3)
 	SKILL_NOT_FOUND(HttpStatus.NOT_FOUND, "기술을 찾을 수 없습니다."),
-	LINK_NOT_FOUND(HttpStatus.NOT_FOUND, "링크를 찾을 수 없습니다.");
+	LINK_NOT_FOUND(HttpStatus.NOT_FOUND, "링크를 찾을 수 없습니다."),
+
+	// 로그인 (T11-1)
+	LOGIN_FAILED(HttpStatus.UNAUTHORIZED, "아이디 또는 비밀번호가 올바르지 않습니다."),
+	LOGIN_LOCKED(HttpStatus.TOO_MANY_REQUESTS, "로그인 시도가 너무 많습니다. 잠시 뒤에 다시 시도해 주세요.");
 
 	private final HttpStatus status;
 	private final String message;

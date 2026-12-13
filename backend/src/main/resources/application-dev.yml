@@ -20,6 +20,14 @@ logging:
     org.hibernate.SQL: debug
 
 app:
+  # 개발용 관리자 계정 — 내 PC 전용 값(운영 값 아님). 아이디 admin / 비밀번호 admin1234
+  # 운영은 application-prod.yml → 환경변수 ADMIN_USERNAME, ADMIN_PASSWORD_HASH
+  admin:
+    username: admin
+    password-hash: "$2a$10$5OU8EcamuZVpz1L6j1LFw.1KycNmjU.C.uM1rB5iv5Q4Jl6b0XylG"
+  jwt:
+    # 개발용 서명 키 (32바이트 이상). 운영은 환경변수 JWT_SECRET
+    secret: dev-only-jwt-secret-not-for-production-0123456789
   cors:
     # Vite 개발 서버 (관리자 화면이 API를 부를 주소)
     allowed-origins:
