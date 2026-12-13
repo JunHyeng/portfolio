@@ -1,0 +1,37 @@
+/* 임시 대시보드 (T12-2에서 교체) */
+.page {
+  min-height: 100vh;
+  padding: 48px 24px;
+  font-size: var(--fs-admin-body);
+}
+
+.title {
+  font-size: var(--fs-admin-h1);
+}
+
+.text {
+  margin-top: 16px;
+  color: var(--text-sub);
+}
+
+.actions {
+  margin-top: 24px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.link,
+.button {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--admin-control-height);
+  padding: 0 20px;
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-pill);
+}
+
+.link:hover,
+.button:hover {
+  background: var(--surface);
+}

@@ -1,0 +1,120 @@
+/* 관리자 로그인 — 시안 08-admin(글래스 카드·보라 버튼)과 같은 톤, 애니메이션 없음 (1-6) */
+.page {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: 24px 16px;
+  background:
+    radial-gradient(60% 50% at 70% 20%, var(--blob-2), transparent 70%),
+    radial-gradient(50% 45% at 20% 85%, var(--blob-1), transparent 70%), var(--bg);
+  font-size: var(--fs-admin-body);
+}
+
+.card {
+  width: 100%;
+  max-width: 420px;
+  padding: 40px 32px;
+}
+
+.brand {
+  font-family: var(--font-display);
+  font-size: var(--fs-admin-brand);
+  font-weight: 600;
+}
+
+.badge {
+  margin-left: 6px;
+  color: var(--accent);
+  font-size: var(--fs-admin-badge);
+  letter-spacing: var(--ls-meta);
+  vertical-align: middle;
+}
+
+.title {
+  margin-top: 24px;
+  font-size: var(--fs-admin-h1);
+}
+
+.notice,
+.formError {
+  margin-top: 20px;
+  padding: 12px 14px;
+  border-radius: var(--radius-control);
+  line-height: 1.5;
+}
+
+.notice {
+  border: 1px solid var(--line);
+  background: var(--bg-elev);
+  color: var(--text-sub);
+}
+
+.formError {
+  border: 1px solid var(--danger);
+  background: var(--bg-elev);
+  color: var(--danger);
+}
+
+.form {
+  margin-top: 28px;
+  display: grid;
+  gap: 20px;
+}
+
+.field {
+  display: grid;
+  gap: 8px;
+}
+
+.field label {
+  color: var(--text-sub);
+  font-size: var(--fs-admin-label);
+  font-weight: 500;
+}
+
+.field input {
+  width: 100%;
+  height: var(--admin-control-height);
+  padding: 0 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-control);
+  background: var(--surface);
+}
+
+.field input:hover {
+  border-color: var(--glass-border);
+}
+
+.field input[aria-invalid='true'] {
+  border-color: var(--danger);
+}
+
+.fieldError {
+  color: var(--danger);
+  font-size: var(--fs-admin-label);
+}
+
+.submit {
+  height: var(--admin-control-height);
+  margin-top: 8px;
+  border-radius: var(--radius-pill);
+  background: var(--accent);
+  color: var(--bg);
+  font-weight: 600;
+}
+
+.submit:hover {
+  filter: brightness(1.08);
+}
+
+.submit[aria-disabled='true'] {
+  cursor: progress;
+  opacity: 0.75;
+}
+
+@media (max-width: 480px) {
+  .card {
+    padding: 32px 20px;
+  }
+}
