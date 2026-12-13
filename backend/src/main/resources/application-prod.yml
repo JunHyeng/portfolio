@@ -1,0 +1,9 @@
+# prod 프로필 — Render 배포용. DB는 Aiven PostgreSQL (T15-1)
+# 비밀값은 코드에 쓰지 않고 Render 환경변수로만 넣는다:
+#   SPRING_PROFILES_ACTIVE=prod, DB_URL, DB_USERNAME, DB_PASSWORD
+spring:
+  datasource:
+    # 예: jdbc:postgresql://<호스트>:<포트>/<DB이름>?sslmode=require
+    url: ${DB_URL}
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
