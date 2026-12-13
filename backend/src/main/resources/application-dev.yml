@@ -9,6 +9,10 @@ spring:
   flyway:
     # 테이블(db/migration) + 개발용 샘플 데이터(db/dev/R__dev_sample_data.sql) — 샘플은 dev에서만
     locations: classpath:db/migration,classpath:db/dev
+  h2:
+    console:
+      # http://localhost:8080/h2-console 에서 메모리 DB 확인 (보안은 H2ConsoleSecurityConfig, dev만)
+      enabled: true
 
 logging:
   level:

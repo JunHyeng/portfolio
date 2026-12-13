@@ -10,6 +10,7 @@ import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
+import org.springframework.context.ApplicationContext;
 import org.springframework.http.HttpHeaders;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.test.context.ActiveProfiles;
@@ -38,6 +39,9 @@ class ProdProfileTest {
 
 	@Autowired
 	private JdbcTemplate jdbc;
+
+	@Autowired
+	private ApplicationContext context;
 
 	@Test
 	void 쉼표로_적은_운영_주소가_모두_허용된다() throws Exception {
@@ -70,5 +74,12 @@ class ProdProfileTest {
 		assertThat(jdbc.queryForObject("SELECT COUNT(*) FROM profile", Integer.class)).isEqualTo(1);
 		assertThat(jdbc.queryForObject("SELECT COUNT(*) FROM project", Integer.class)).isZero();
 		assertThat(jdbc.queryForObject("SELECT COUNT(*) FROM career", Integer.class)).isZero();
+	}
+
+	@Test
+	void 운영에서는_H2_콘솔이_꺼져_있고_주소도_막혀_있다() throws Exception {
+		assertThat(context.getEnvironment().getProperty("spring.h2.console.enabled", Boolean.class)).isFalse();
+		assertThat(context.containsBean("h2ConsoleSecurityFilterChain")).isFalse();
+		mockMvc.perform(get("/h2-console/")).andExpect(status().isUnauthorized());
 	}
 }

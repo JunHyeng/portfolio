@@ -7,6 +7,10 @@ spring:
     url: ${DB_URL}
     username: ${DB_USERNAME}
     password: ${DB_PASSWORD}
+  h2:
+    console:
+      # 운영에서는 H2 콘솔을 절대 켜지 않는다 (기본값도 false지만 명시)
+      enabled: false
 
 app:
   cors:
