@@ -50,6 +50,11 @@ tags: [개발, API, 백엔드]
 | GET | `/api/public/content` | 사이트 전체 공개 데이터 1번에 반환 (Vercel 빌드용) |
 | GET | `/api/health` | 서버 상태 (관리자 화면이 서버 깨우기용으로 호출) |
 
+`GET /api/public/content` (T10-4 ✅) — 로그인 없이 200, 모양은 3-5 "공개 데이터 형태" = 프론트 `SiteContent`
+- 공개 프로젝트만 순서대로, `order`는 1부터 빈칸 없이 / 경력·자격증·기술·링크는 순서대로 전부 / 관리용 값(id·published·sortOrder·시각) 없음 / `generatedAt` UTC ISO 8601
+- 프로필 행이 없으면 404 `PROFILE_NOT_FOUND`
+- `/api/health`는 아직 없음 — Render 배포(T15-2) 때 만듦
+
 ## 인증
 | 메서드 | 경로 | 요청 | 응답 |
 |---|---|---|---|

@@ -34,10 +34,10 @@ class SecurityCorsTest {
 
 	@Test
 	void 공개_주소는_로그인_없이_통과한다() throws Exception {
-		// 아직 컨트롤러가 없어서 404 — 401이 아니면 보안 통과
+		// T10-4에서 컨트롤러가 생김 — 로그인 없이 200이면 보안 통과
 		mockMvc.perform(get("/api/public/content"))
-				.andExpect(status().isNotFound())
-				.andExpect(jsonPath("$.code").value("NOT_FOUND"));
+				.andExpect(status().isOk())
+				.andExpect(jsonPath("$.profile").exists());
 	}
 
 	@Test

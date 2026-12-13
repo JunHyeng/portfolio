@@ -11,6 +11,10 @@ spring:
       ddl-auto: validate
     # 화면(뷰)까지 DB 연결을 붙잡지 않게 (REST API라 필요 없음)
     open-in-view: false
+    properties:
+      hibernate:
+        # 목록의 태그·이미지 같은 연결 데이터를 프로젝트마다 따로 읽지 않고 100개씩 묶어 한 번에 (N+1 방지, T10-4)
+        default_batch_fetch_size: 100
   flyway:
     # 테이블 SQL: db/migration/V1__init.sql, V2__... (운영·개발 공통)
     # dev는 application-dev.yml에서 샘플 데이터 폴더(db/dev)를 더 붙인다
