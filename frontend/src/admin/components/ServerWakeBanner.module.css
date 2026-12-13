@@ -1,0 +1,27 @@
+.banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 20px;
+  margin-bottom: var(--admin-gap);
+  padding: 18px 28px;
+  color: var(--text-sub);
+}
+
+.error {
+  border-color: var(--danger);
+  color: var(--danger);
+}
+
+.retry {
+  min-height: 44px;
+  padding: 0 20px;
+  border: 1px solid currentColor;
+  border-radius: var(--radius-pill);
+  color: var(--text);
+}
+
+.retry:hover {
+  background: var(--surface);
+}

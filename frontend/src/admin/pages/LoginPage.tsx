@@ -3,6 +3,7 @@ import { useId, useRef, useState, type FormEvent } from 'react';
 import { Navigate, useLocation, useNavigate } from 'react-router';
 import GlassCard from '../../components/ui/GlassCard';
 import { ApiError } from '../api/apiError';
+import { useServerHealth } from '../api/health';
 import type { LoginLocationState } from '../auth/RequireAuth';
 import { tokenStore } from '../auth/tokenStore';
 import useAuth from '../auth/useAuth';
@@ -26,6 +27,8 @@ function safeFrom(state: unknown): string {
 /** /admin/login — 아이디·비밀번호 (3-10 7.3.x: 레이블, 글자로 된 오류, 자동완성 허용) */
 export default function LoginPage() {
   useAdminMeta('로그인');
+  // 아이디를 입력하는 동안 잠든 서버를 미리 깨운다 (결과는 대시보드의 서버 상태가 이어 받음)
+  useServerHealth();
   const { isLoggedIn, login } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();

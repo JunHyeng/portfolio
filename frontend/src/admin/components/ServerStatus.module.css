@@ -1,0 +1,31 @@
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 40px;
+  padding: 0 18px;
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-pill);
+  background: var(--bg-elev);
+  font-size: var(--fs-admin-label);
+  white-space: nowrap;
+}
+
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--text-sub);
+}
+
+.ok .dot {
+  background: var(--ok);
+}
+
+.down {
+  color: var(--danger);
+}
+
+.down .dot {
+  background: var(--danger);
+}

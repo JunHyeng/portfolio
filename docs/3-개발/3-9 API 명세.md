@@ -57,7 +57,7 @@ tags: [개발, API, 백엔드]
 `GET /api/public/content` (T10-4 ✅) — 로그인 없이 200, 모양은 3-5 "공개 데이터 형태" = 프론트 `SiteContent`
 - 공개 프로젝트만 순서대로, `order`는 1부터 빈칸 없이 / 경력·자격증·기술·링크는 순서대로 전부 / 관리용 값(id·published·sortOrder·시각) 없음 / `generatedAt` UTC ISO 8601
 - 프로필 행이 없으면 404 `PROFILE_NOT_FOUND`
-- `/api/health`는 아직 없음 — Render 배포(T15-2) 때 만듦
+- `GET /api/health` (T12-2 ✅) — 로그인 없이 200 `{ "status": "UP" }`, `Cache-Control: no-store`(저장된 응답 때문에 자는 서버가 켜진 것처럼 보이지 않게). DB는 보지 않음
 
 ## 인증
 | 메서드 | 경로 | 요청 | 응답 |

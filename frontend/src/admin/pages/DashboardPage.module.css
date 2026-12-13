@@ -1,37 +1,116 @@
-/* 임시 대시보드 (T12-2에서 교체) */
-.page {
-  min-height: 100vh;
-  padding: 48px 24px;
-  font-size: var(--fs-admin-body);
+/* 대시보드 — 시안 08-admin */
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px var(--admin-gap);
 }
 
 .title {
   font-size: var(--fs-admin-h1);
-}
-
-.text {
-  margin-top: 16px;
-  color: var(--text-sub);
+  line-height: var(--admin-control-height);
 }
 
 .actions {
-  margin-top: 24px;
   display: flex;
   flex-wrap: wrap;
+  align-items: flex-start;
   gap: 12px;
 }
 
-.link,
-.button {
+.secondary {
   display: inline-flex;
   align-items: center;
   min-height: var(--admin-control-height);
-  padding: 0 20px;
+  padding: 0 24px;
   border: 1px solid var(--glass-border);
   border-radius: var(--radius-pill);
+  background: var(--bg-elev);
+  font-weight: 500;
 }
 
-.link:hover,
-.button:hover {
+.secondary:hover {
   background: var(--surface);
+}
+
+.statsSection {
+  margin-top: var(--admin-gap);
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--admin-gap);
+}
+
+.stat {
+  display: grid;
+  gap: 6px;
+  padding: 24px;
+}
+
+.statLabel {
+  color: var(--text-sub);
+  font-size: var(--fs-admin-label);
+}
+
+.statValue {
+  font-family: var(--font-display);
+  font-size: var(--fs-admin-stat);
+  font-weight: 600;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+
+.statSub {
+  min-height: 1.5em;
+  color: var(--text-sub);
+  font-size: var(--fs-admin-label);
+}
+
+.panel {
+  margin-top: var(--admin-gap);
+  padding: 28px;
+}
+
+.panelHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 8px;
+}
+
+.panelTitle {
+  font-size: var(--fs-admin-panel);
+}
+
+.more {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+@media (max-width: 1279px) {
+  .stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 480px) {
+  .stats {
+    gap: 12px;
+  }
+
+  .stat {
+    padding: 18px;
+  }
+
+  .panel {
+    padding: 20px 16px;
+  }
 }

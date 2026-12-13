@@ -1,0 +1,44 @@
+.wrap {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  max-width: 300px;
+}
+
+.button {
+  min-width: 164px;
+  min-height: var(--admin-control-height);
+  padding: 0 28px;
+  border-radius: var(--radius-pill);
+  background: var(--accent);
+  color: var(--bg);
+  font-weight: 600;
+}
+
+.button:hover {
+  filter: brightness(1.08);
+}
+
+.button[aria-disabled='true'] {
+  cursor: progress;
+  opacity: 0.75;
+}
+
+.last {
+  color: var(--text-sub);
+  font-size: var(--fs-admin-label);
+}
+
+.ok,
+.error {
+  font-size: var(--fs-admin-label);
+  text-align: center;
+}
+
+.ok {
+  color: var(--ok);
+}
+
+.error {
+  color: var(--danger);
+}

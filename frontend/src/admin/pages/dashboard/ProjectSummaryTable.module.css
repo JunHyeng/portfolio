@@ -1,0 +1,78 @@
+.scroll {
+  overflow-x: auto;
+}
+
+.table {
+  width: 100%;
+  min-width: 520px;
+  border-collapse: collapse;
+}
+
+.table th,
+.table td {
+  height: 60px;
+  padding: 0 12px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: middle;
+}
+
+.table thead th {
+  height: 44px;
+  color: var(--text-sub);
+  font-size: var(--fs-admin-label);
+  font-weight: 500;
+}
+
+.order,
+.date {
+  color: var(--text-sub);
+  font-variant-numeric: tabular-nums;
+}
+
+.order {
+  width: 72px;
+}
+
+.name {
+  font-size: var(--fs-admin-body);
+  font-weight: 500;
+}
+
+.date {
+  width: 140px;
+}
+
+/* 공개 상태: 색 + 글자 + 테두리 모양으로 구분 (색만으로 구분하지 않게) */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 0 12px;
+  border: 1px dashed var(--glass-border);
+  border-radius: var(--radius-pill);
+  color: var(--text-sub);
+  font-size: var(--fs-admin-label);
+}
+
+.public {
+  border-style: solid;
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.message {
+  display: grid;
+  justify-items: start;
+  gap: 12px;
+  padding: 24px 12px;
+  color: var(--text-sub);
+}
+
+.retry {
+  min-height: 44px;
+  padding: 0 20px;
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-pill);
+  color: var(--text);
+}

@@ -1,0 +1,184 @@
+/* 관리자 공통 틀 — 시안 08-admin: 왼쪽 글래스 사이드바 + 오른쪽 내용, 애니메이션 없음 (1-6) */
+.root {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: grid;
+  grid-template-columns: var(--admin-sidebar-width) minmax(0, 1fr);
+  gap: var(--admin-gap);
+  padding: 18px;
+  background:
+    radial-gradient(45% 40% at 62% 18%, var(--blob-2), transparent 70%),
+    radial-gradient(40% 40% at 18% 88%, var(--blob-1), transparent 70%), var(--bg);
+  font-size: var(--fs-admin-body);
+}
+
+.skipLink {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 20px;
+  border-radius: var(--radius-pill);
+  background: var(--accent);
+  color: var(--bg);
+  font-size: var(--fs-admin-label);
+  font-weight: 600;
+  transform: translateY(-200%);
+}
+
+.skipLink:focus-visible {
+  transform: none;
+}
+
+/* ── 사이드바 ── */
+.sidebar {
+  position: sticky;
+  top: 18px;
+  height: calc(100vh - 36px);
+  height: calc(100dvh - 36px);
+  display: flex;
+  flex-direction: column;
+  padding: 28px 12px 20px;
+}
+
+.brandRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 12px;
+}
+
+.brand {
+  font-family: var(--font-display);
+  font-size: var(--fs-admin-brand);
+  font-weight: 600;
+}
+
+.badge {
+  margin-left: 6px;
+  color: var(--accent);
+  font-size: var(--fs-admin-badge);
+  letter-spacing: var(--ls-meta);
+  vertical-align: middle;
+}
+
+.menuButton {
+  display: none;
+}
+
+.navArea {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  margin-top: 28px;
+}
+
+.menu {
+  display: grid;
+  gap: 4px;
+}
+
+.link {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: var(--radius-control);
+  color: var(--text-sub);
+}
+
+.link:hover {
+  background: var(--surface);
+  color: var(--text);
+}
+
+/* 현재 메뉴: 배경 + 글자색 + 왼쪽 막대 (색만으로 구분하지 않게, 3-10) */
+.active {
+  background: var(--surface);
+  color: var(--text);
+  font-weight: 600;
+  box-shadow: inset 3px 0 0 var(--accent);
+}
+
+.logout {
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: var(--radius-control);
+  color: var(--text-sub);
+  text-align: left;
+}
+
+.logout:hover {
+  background: var(--surface);
+  color: var(--text);
+}
+
+/* ── 내용 ── */
+.content {
+  min-width: 0;
+  padding: 8px 12px 40px;
+}
+
+.topBar {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 8px;
+}
+
+.main:focus {
+  outline: none;
+}
+
+.main h1:focus {
+  outline: none;
+}
+
+/* ── 좁은 화면: 사이드바 → 위쪽 막대 + [메뉴] ── */
+@media (max-width: 1023px) {
+  .root {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+    padding: 12px;
+  }
+
+  .sidebar {
+    position: static;
+    height: auto;
+    padding: 12px;
+  }
+
+  .brandRow {
+    padding: 0 0 0 8px;
+  }
+
+  .menuButton {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 18px;
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-pill);
+  }
+
+  .navArea {
+    display: none;
+    margin-top: 12px;
+  }
+
+  .navArea.open {
+    display: flex;
+    gap: 8px;
+  }
+
+  .content {
+    padding: 0 4px 32px;
+  }
+
+  .topBar {
+    justify-content: flex-start;
+  }
+}
