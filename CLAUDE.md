@@ -4,7 +4,7 @@
 
 - 채용 담당자용 사용자 화면 + 내가 쓰는 관리자(CRUD) 화면 + Spring Boot API
 - frontend/: Vite React TS, GSAP, Vercel / backend/: Java 25 Spring Boot 4.2, JPA, PostgreSQL, Render
-- 사용자 화면은 빌드 때 /api/public/content 를 받아 정적으로 만든다 (런타임 API 호출 금지)
+- 사용자 화면은 빌드 때 /api/public/content 를 받아 정적으로 만든다 (런타임 API 호출 금지 — 예외: 방문 기록 sendBeacon "보내고 잊기", 응답을 기다리지 않음)
 
 ## 문서 (필요한 부분만 읽기)
 docs/ 폴더: 1-6 디자인 가이드, 1-7 인터랙션 기획(Works는 B안 카드 휠), 1-8 관리자 기능 기획,

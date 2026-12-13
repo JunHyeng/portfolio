@@ -43,12 +43,16 @@ tags: [개발, API, 백엔드]
 | `PROFILE_NOT_FOUND` | 404 | 프로필 행이 없음 (V1이 넣으므로 정상이면 안 생김 — DB 초기화 확인) (T10-1) |
 | `CAREER_NOT_FOUND` · `CERTIFICATE_NOT_FOUND` | 404 | 수정·삭제할 경력 / 자격증·학력 id가 없음 (T10-2) |
 | `SKILL_NOT_FOUND` · `LINK_NOT_FOUND` | 404 | 수정·삭제할 기술 / 링크 id가 없음 (T10-3) |
+| `INVALID_TRACK` | 400 | 방문 기록의 값이 형식에 안 맞음 — 저장하지 않음 (S-A) |
+| `TRACK_TOO_MANY` | 429 | 방문 기록 속도 제한 넘음 (S-A) |
+| `INVALID_RANGE` | 400 | 통계 기간이 틀림(from > to, 366일 넘음, 날짜 형식) (S-A) |
 
 ## 공개 API (인증 없음)
 | 메서드 | 경로 | 설명 |
 |---|---|---|
 | GET | `/api/public/content` | 사이트 전체 공개 데이터 1번에 반환 (Vercel 빌드용) |
 | GET | `/api/health` | 서버 상태 (관리자 화면이 서버 깨우기용으로 호출) |
+| POST | `/api/public/track` | 방문 기록 1건 (사용자 화면이 sendBeacon으로 보냄, 2026-12-13 추가 — 아래 "방문 통계") |
 
 `GET /api/public/content` (T10-4 ✅) — 로그인 없이 200, 모양은 3-5 "공개 데이터 형태" = 프론트 `SiteContent`
 - 공개 프로젝트만 순서대로, `order`는 1부터 빈칸 없이 / 경력·자격증·기술·링크는 순서대로 전부 / 관리용 값(id·published·sortOrder·시각) 없음 / `generatedAt` UTC ISO 8601
@@ -183,6 +187,46 @@ tags: [개발, API, 백엔드]
 - `GET /latest` → 200 `{ status, requestedAt }` (성공·실패 상관없이 가장 최근 1건), 한 번도 없으면 **204**(본문 없음)
 - `REQUESTED`는 "Vercel이 빌드 요청을 받음"까지 — 실제 빌드 성공 여부는 Vercel 화면에서 확인
 - dev 기본은 Vercel을 부르지 않고 로그만(`app.publish.hook: log`). 운영은 `vercel` + 환경변수 `VERCEL_DEPLOY_HOOK_URL`
+
+## 방문 통계 (2026-12-13 추가 — S-A, 제안)
+기획: [[1-8 관리자 기능 기획]] "방문 통계" · 테이블: [[3-5 데이터 구조]] "방문 기록"
+
+### `POST /api/public/track` — 인증 없음 (TA-2)
+사용자 화면이 페이지를 볼 때마다 `navigator.sendBeacon(url, body)`로 보냄. 화면은 응답을 기다리지도 읽지도 않음
+- **본문은 `text/plain`에 JSON 글자** — sendBeacon은 `application/json`이면 미리 확인(preflight)이 필요해 막히므로. 서버는 `text/plain`·`application/json` 둘 다 받음. 본문 2KB 넘으면 413
+```json
+{ "path": "/projects/akin-portfolio", "referrer": "https://www.google.com/search?q=...", "ref": "toss", "entry": true }
+```
+| 필드 | 규칙 (틀리면 400 `INVALID_TRACK`, 저장 안 함) |
+|---|---|
+| `path` | 필수. `/`로 시작, 200자 이하, 사이트 경로 모양만(`/`, `/about`, `/projects`, `/projects/{slug}`, `/contact`) — `/admin…`은 받지 않음 |
+| `referrer` | 선택. 서버가 **도메인만** 뽑아 저장 (`www.` 뗌), 같은 사이트·형식 틀림은 NULL |
+| `ref` | 선택. 소문자로 바꾼 뒤 `^[a-z0-9-]{1,50}$`만, 아니면 버림(NULL — 오류로 보지 않음) |
+| `entry` | 선택(기본 false). 그 탭의 첫 페이지면 true |
+
+- 응답: 저장했든 제외했든 **204** (봇이 제외된 걸 알 수 없게). 서버가 정하는 값: 시각, 기기(UA), `visitor_hash`(IP+UA+그날 salt), `project_slug`(path에서)
+- **제외(204, 저장 안 함)**: UA가 봇(bot·crawler·spider·preview·headless 등 목록)이거나 비었음 / dev 프로필은 기본으로 저장 안 함(`app.track.enabled`)
+- **속도 제한**: 같은 방문자(해시) 분당 30건, 서버 전체 분당 600건 → 넘으면 429 `TRACK_TOO_MANY`. 메모리에서 셈(로그인 잠금과 같은 방식)
+- IP는 `X-Forwarded-For`의 첫 값(Render 프록시 뒤) — 해시 계산에만 쓰고 저장·로그 안 함
+- CORS: 허용 출처(Vercel 주소)에서 온 요청만. sendBeacon은 응답을 읽지 않으므로 이것만으로 충분
+
+### `GET /api/admin/stats?from=2026-12-01&to=2026-12-30` — 관리자 (TA-3)
+- `from`·`to`: `YYYY-MM-DD`, 둘 다 포함. 없으면 **오늘까지 30일**. from > to 이거나 366일 넘으면 400 `INVALID_RANGE`
+```json
+{
+  "from": "2026-12-01", "to": "2026-12-30",
+  "totals": { "visits": 120, "views": 412, "visitors": 95 },
+  "daily": [ { "date": "2026-12-01", "visits": 3, "views": 11, "visitors": 3 } ],
+  "projects": [ { "slug": "akin-portfolio", "title": "Akin Portfolio", "views": 88 } ],
+  "referrers": [ { "host": "google.com", "visits": 40 }, { "host": null, "visits": 51 } ],
+  "devices": { "DESKTOP": 300, "MOBILE": 100, "TABLET": 12 },
+  "refs": [ { "tag": "toss", "visits": 2, "views": 9, "pages": [ { "path": "/projects/akin-portfolio", "views": 4 } ] } ]
+}
+```
+- `daily`는 기록이 없는 날도 0으로 채워 빠짐없이. `visitors`(순방문자)는 날짜별 서로 다른 해시 수, `totals.visitors`는 그 합(**추정치**)
+- `projects`: 지금 있는 프로젝트는 제목을 붙이고, 지운 프로젝트는 `title: null`. 많은 순
+- `referrers`: 방문(entry) 기준 많은 순 10개, `host: null` = 직접 입력·북마크
+- `devices`: 페이지 조회 수 기준
 
 ## CORS
 - 허용 출처: Vercel 운영 주소, `http://localhost:5173` (개발) — `app.cors.allowed-origins` (dev는 yml, prod는 환경변수 `CORS_ALLOWED_ORIGINS`, 여러 개면 쉼표) ✅ T8-2
