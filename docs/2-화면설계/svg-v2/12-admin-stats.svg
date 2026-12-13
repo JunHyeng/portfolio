@@ -1,0 +1,209 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="2380" viewBox="0 0 1920 2380" xmlns:c2pa="http://c2pa.org/manifest">
+<defs><radialGradient id="b1" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#35005D" stop-opacity="1"/><stop offset="1" stop-color="#35005D" stop-opacity="0"/></radialGradient><radialGradient id="b2" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#6A2BC2" stop-opacity="0.55"/><stop offset="1" stop-color="#6A2BC2" stop-opacity="0"/></radialGradient><linearGradient id="gs" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0.35"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0.06"/></linearGradient><linearGradient id="gf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0.10"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0.03"/></linearGradient><linearGradient id="area" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B794FF" stop-opacity="0.35"/><stop offset="1" stop-color="#B794FF" stop-opacity="0"/></linearGradient></defs>
+<rect id="Background" width="1920" height="2380" fill="#0A0012"/>
+<circle id="Blob" cx="1400" cy="300" r="520" fill="url(#b1)"/>
+<circle id="Blob" cx="500" cy="900" r="380" fill="url(#b2)"/>
+<circle id="Blob" cx="1600" cy="2080" r="460" fill="url(#b1)"/>
+<rect id="Glass Sidebar" x="24" y="24" width="260" height="2332" rx="24" fill="url(#gf)" stroke="url(#gs)" stroke-width="1"/>
+<text x="56" y="84" font-family="Inter" font-size="24" font-weight="600" fill="#FFFFFF">Akin</text>
+<text x="120" y="84" font-family="Inter" font-size="11" font-weight="700" fill="#B794FF" letter-spacing="2">ADMIN</text>
+<text x="64" y="147" font-family="Noto Sans KR" font-size="16" font-weight="500" fill="#9A8FAB">대시보드</text>
+<rect id="Active" x="40" y="172" width="228" height="48" rx="14" fill="#B794FF" fill-opacity="0.18"/>
+<text x="64" y="203" font-family="Noto Sans KR" font-size="16" font-weight="500" fill="#FFFFFF">방문 통계</text>
+<rect x="178" y="187" width="40" height="20" rx="10" fill="#B794FF" fill-opacity="0.25"/>
+<text x="198" y="201" font-family="Inter" font-size="10" font-weight="700" fill="#B794FF" text-anchor="middle">NEW</text>
+<text x="64" y="259" font-family="Noto Sans KR" font-size="16" font-weight="500" fill="#9A8FAB">프로젝트</text>
+<text x="64" y="315" font-family="Noto Sans KR" font-size="16" font-weight="500" fill="#9A8FAB">프로필</text>
+<text x="64" y="371" font-family="Noto Sans KR" font-size="16" font-weight="500" fill="#9A8FAB">경력·자격증</text>
+<text x="64" y="427" font-family="Noto Sans KR" font-size="16" font-weight="500" fill="#9A8FAB">기술 스택</text>
+<text x="64" y="483" font-family="Noto Sans KR" font-size="16" font-weight="500" fill="#9A8FAB">링크</text>
+<text x="64" y="2320" font-family="Noto Sans KR" font-size="15" font-weight="400" fill="#9A8FAB">로그아웃</text>
+<text x="330" y="104" font-family="Noto Sans KR" font-size="40" font-weight="700" fill="#FFFFFF">방문 통계</text>
+<rect x="1300" y="64" width="72" height="44" rx="22.0" fill="#FFFFFF" fill-opacity="0.05" stroke="#2A0049" stroke-width="1"/>
+<text x="1336.0" y="91.4" font-family="Noto Sans KR" font-size="15" font-weight="500" fill="#9A8FAB" text-anchor="middle">7일</text>
+<rect x="1382" y="64" width="86" height="44" rx="22.0" fill="#B794FF" fill-opacity="0.22" stroke="#B794FF" stroke-width="1"/>
+<text x="1425.0" y="91.4" font-family="Noto Sans KR" font-size="15" font-weight="600" fill="#FFFFFF" text-anchor="middle">30일</text>
+<rect x="1478" y="64" width="86" height="44" rx="22.0" fill="#FFFFFF" fill-opacity="0.05" stroke="#2A0049" stroke-width="1"/>
+<text x="1521.0" y="91.4" font-family="Noto Sans KR" font-size="15" font-weight="500" fill="#9A8FAB" text-anchor="middle">90일</text>
+<rect x="1574" y="64" width="115" height="44" rx="22.0" fill="#FFFFFF" fill-opacity="0.05" stroke="#2A0049" stroke-width="1"/>
+<text x="1631.5" y="91.4" font-family="Noto Sans KR" font-size="15" font-weight="500" fill="#9A8FAB" text-anchor="middle">직접 선택</text>
+<text x="1886" y="138" font-family="Noto Sans KR" font-size="13" font-weight="400" fill="#9A8FAB" text-anchor="end">2026-11-14 ~ 2026-12-13 · 관리자·봇 제외</text>
+<rect id="Glass Card / Stat" x="330" y="170" width="375" height="150" rx="24" fill="url(#gf)" stroke="url(#gs)" stroke-width="1"/>
+<text x="360" y="215" font-family="Noto Sans KR" font-size="15" font-weight="400" fill="#9A8FAB">방문</text>
+<text x="360" y="290" font-family="Inter" font-size="52" font-weight="600" fill="#FFFFFF">342</text>
+<text x="675" y="290" font-family="Noto Sans KR" font-size="15" font-weight="600" fill="#7CFFB2" text-anchor="end">▲ 31%</text>
+<rect id="Glass Card / Stat" x="725" y="170" width="375" height="150" rx="24" fill="url(#gf)" stroke="url(#gs)" stroke-width="1"/>
+<text x="755" y="215" font-family="Noto Sans KR" font-size="15" font-weight="400" fill="#9A8FAB">순방문자 (추정)</text>
+<text x="755" y="290" font-family="Inter" font-size="52" font-weight="600" fill="#FFFFFF">158</text>
+<text x="1070" y="290" font-family="Noto Sans KR" font-size="15" font-weight="600" fill="#7CFFB2" text-anchor="end">▲ 22%</text>
+<rect id="Glass Card / Stat" x="1120" y="170" width="375" height="150" rx="24" fill="url(#gf)" stroke="url(#gs)" stroke-width="1"/>
+<text x="1150" y="215" font-family="Noto Sans KR" font-size="15" font-weight="400" fill="#9A8FAB">페이지 조회</text>
+<text x="1150" y="290" font-family="Inter" font-size="52" font-weight="600" fill="#FFFFFF">1,027</text>
+<text x="1465" y="290" font-family="Noto Sans KR" font-size="15" font-weight="600" fill="#7CFFB2" text-anchor="end">▲ 27%</text>
+<rect id="Glass Card / Stat" x="1515" y="170" width="371" height="150" rx="24" fill="url(#gf)" stroke="url(#gs)" stroke-width="1"/>
+<text x="1545" y="215" font-family="Noto Sans KR" font-size="15" font-weight="400" fill="#9A8FAB">방문당 페이지</text>
+<text x="1545" y="290" font-family="Inter" font-size="52" font-weight="600" fill="#FFFFFF">3.0</text>
+<text x="1856" y="290" font-family="Noto Sans KR" font-size="15" font-weight="600" fill="#FF8FA3" text-anchor="end">▼ 0.2</text>
+<rect id="Glass Card / Chart" x="330" y="350" width="1556" height="520" rx="24" fill="url(#gf)" stroke="url(#gs)" stroke-width="1"/>
+<text x="370" y="410" font-family="Noto Sans KR" font-size="20" font-weight="700" fill="#FFFFFF">날짜별 추이</text>
+<rect x="370" y="448" width="26" height="4" rx="2" fill="#B794FF"/>
+<text x="406" y="455" font-family="Noto Sans KR" font-size="14" font-weight="500" fill="#9A8FAB">방문</text>
+<path d="M466 450 L492 450" stroke="#E6DBFF" stroke-width="3" stroke-dasharray="6 4"/>
+<text x="502" y="455" font-family="Noto Sans KR" font-size="14" font-weight="500" fill="#9A8FAB">페이지 조회</text>
+<rect id="Glass Pill" x="1696" y="380" width="150" height="40" rx="20.0" fill="url(#gf)" stroke="url(#gs)" stroke-width="1"/>
+<text x="1771.0" y="405.04" font-family="Noto Sans KR" font-size="14" font-weight="500" fill="#FFFFFF" text-anchor="middle">표로 보기</text>
+<rect x="426" y="800" width="1410" height="1" rx="0" fill="#2A0049"/>
+<text x="412" y="805.0" font-family="Inter" font-size="13" font-weight="400" fill="#9A8FAB" text-anchor="end">0</text>
+<rect x="426" y="722" width="1410" height="1" rx="0" fill="#2A0049"/>
+<text x="412" y="727.5" font-family="Inter" font-size="13" font-weight="400" fill="#9A8FAB" text-anchor="end">15</text>
+<rect x="426" y="645" width="1410" height="1" rx="0" fill="#2A0049"/>
+<text x="412" y="650.0" font-family="Inter" font-size="13" font-weight="400" fill="#9A8FAB" text-anchor="end">30</text>
+<rect x="426" y="568" width="1410" height="1" rx="0" fill="#2A0049"/>
+<text x="412" y="572.5" font-family="Inter" font-size="13" font-weight="400" fill="#9A8FAB" text-anchor="end">45</text>
+<rect x="426" y="490" width="1410" height="1" rx="0" fill="#2A0049"/>
+<text x="412" y="495.0" font-family="Inter" font-size="13" font-weight="400" fill="#9A8FAB" text-anchor="end">60</text>
+<text x="426.0" y="826" font-family="Inter" font-size="13" font-weight="400" fill="#9A8FAB" text-anchor="middle">11/14</text>
+<text x="620.4827586206897" y="826" font-family="Inter" font-size="13" font-weight="400" fill="#9A8FAB" text-anchor="middle"></text>
+<text x="814.9655172413793" y="826" font-family="Inter" font-size="13" font-weight="400" fill="#9A8FAB" text-anchor="middle"></text>
+<text x="1009.448275862069" y="826" font-family="Inter" font-size="13" font-weight="400" fill="#9A8FAB" text-anchor="middle">11/26</text>
+<text x="1203.9310344827586" y="826" font-family="Inter" font-size="13" font-weight="400" fill="#9A8FAB" text-anchor="middle"></text>
+<text x="1398.4137931034484" y="826" font-family="Inter" font-size="13" font-weight="400" fill="#9A8FAB" text-anchor="middle"></text>
+<text x="1592.896551724138" y="826" font-family="Inter" font-size="13" font-weight="400" fill="#9A8FAB" text-anchor="middle">12/08</text>
+<text x="1787.3793103448274" y="826" font-family="Inter" font-size="13" font-weight="400" fill="#9A8FAB" text-anchor="middle"></text>
+<text x="1836.0" y="826" font-family="Inter" font-size="13" font-weight="400" fill="#9A8FAB" text-anchor="middle">12/13</text>
+<path d="M426.0 707.0 L474.6 655.3 L523.2 681.2 L571.9 676.0 L620.5 608.8 L669.1 712.2 L717.7 738.0 L766.3 639.8 L815.0 588.2 L863.6 629.5 L912.2 655.3 L960.8 572.7 L1009.4 691.5 L1058.1 701.8 L1106.7 603.7 L1155.3 567.5 L1203.9 593.3 L1252.6 634.7 L1301.2 521.0 L1349.8 546.8 L1398.4 650.2 L1447.0 676.0 L1495.7 577.8 L1544.3 619.2 L1592.9 536.5 L1641.5 577.8 L1690.1 557.2 L1738.8 614.0 L1787.4 593.3 L1836.0 603.7" fill="none" stroke="#E6DBFF" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="8 6"/>
+<path d="M426.0 769.0 L474.6 753.5 L523.2 763.8 L571.9 758.7 L620.5 738.0 L669.1 774.2 L717.7 779.3 L766.3 748.3 L815.0 732.8 L863.6 743.2 L912.2 753.5 L960.8 727.7 L1009.4 763.8 L1058.1 769.0 L1106.7 738.0 L1155.3 722.5 L1203.9 732.8 L1252.6 748.3 L1301.2 707.0 L1349.8 717.3 L1398.4 753.5 L1447.0 758.7 L1495.7 727.7 L1544.3 743.2 L1592.9 712.2 L1641.5 727.7 L1690.1 722.5 L1738.8 738.0 L1787.4 732.8 L1836.0 738.0 L1836.0 800 L426.0 800 Z" fill="url(#area)"/>
+<path d="M426.0 769.0 L474.6 753.5 L523.2 763.8 L571.9 758.7 L620.5 738.0 L669.1 774.2 L717.7 779.3 L766.3 748.3 L815.0 732.8 L863.6 743.2 L912.2 753.5 L960.8 727.7 L1009.4 763.8 L1058.1 769.0 L1106.7 738.0 L1155.3 722.5 L1203.9 732.8 L1252.6 748.3 L1301.2 707.0 L1349.8 717.3 L1398.4 753.5 L1447.0 758.7 L1495.7 727.7 L1544.3 743.2 L1592.9 712.2 L1641.5 727.7 L1690.1 722.5 L1738.8 738.0 L1787.4 732.8 L1836.0 738.0" fill="none" stroke="#B794FF" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="1836.0" cy="738.0" r="6" fill="#B794FF" stroke="#0A0012" stroke-width="3"/>
+<path d="M1301.2 490 L1301.2 800" stroke="#9A8FAB" stroke-width="1" stroke-dasharray="3 4"/>
+<rect x="1317.1724137931035" y="637.0" width="170" height="84" rx="12" fill="#1F0037" stroke="#35005D" stroke-width="1"/>
+<text x="1333.1724137931035" y="665.0" font-family="Inter" font-size="13" font-weight="600" fill="#9A8FAB">12/02 (화)</text>
+<text x="1333.1724137931035" y="689.0" font-family="Noto Sans KR" font-size="15" font-weight="600" fill="#FFFFFF">방문 18 · 조회 54</text>
+<text x="1333.1724137931035" y="711.0" font-family="Noto Sans KR" font-size="13" font-weight="400" fill="#9A8FAB">순방문자 9</text>
+<rect id="Glass Card / Projects" x="330" y="900" width="768" height="420" rx="24" fill="url(#gf)" stroke="url(#gs)" stroke-width="1"/>
+<text x="370" y="960" font-family="Noto Sans KR" font-size="20" font-weight="700" fill="#FFFFFF">프로젝트별 조회</text>
+<text x="1058" y="960" font-family="Noto Sans KR" font-size="13" font-weight="500" fill="#9A8FAB" text-anchor="end">평균 머문 시간</text>
+<text x="370" y="1022" font-family="Noto Sans KR" font-size="15" font-weight="500" fill="#FFFFFF">Akin Portfolio</text>
+<rect x="550" y="1008" width="338" height="18" rx="9" fill="#FFFFFF" fill-opacity="0.05"/>
+<rect x="550" y="1008" width="338.0" height="18" rx="9" fill="#B794FF" fill-opacity="0.9"/>
+<text x="958" y="1022" font-family="Inter" font-size="15" font-weight="600" fill="#FFFFFF" text-anchor="end">214</text>
+<text x="370" y="1084" font-family="Noto Sans KR" font-size="15" font-weight="500" fill="#FFFFFF">Sample Project</text>
+<rect x="550" y="1070" width="338" height="18" rx="9" fill="#FFFFFF" fill-opacity="0.05"/>
+<rect x="550" y="1070" width="238.49532710280374" height="18" rx="9" fill="#B794FF" fill-opacity="0.55"/>
+<text x="958" y="1084" font-family="Inter" font-size="15" font-weight="600" fill="#FFFFFF" text-anchor="end">151</text>
+<text x="370" y="1146" font-family="Noto Sans KR" font-size="15" font-weight="500" fill="#FFFFFF">Second Project</text>
+<rect x="550" y="1132" width="338" height="18" rx="9" fill="#FFFFFF" fill-opacity="0.05"/>
+<rect x="550" y="1132" width="138.99065420560748" height="18" rx="9" fill="#B794FF" fill-opacity="0.55"/>
+<text x="958" y="1146" font-family="Inter" font-size="15" font-weight="600" fill="#FFFFFF" text-anchor="end">88</text>
+<text x="370" y="1208" font-family="Noto Sans KR" font-size="15" font-weight="500" fill="#FFFFFF">Draft Project</text>
+<rect x="550" y="1194" width="338" height="18" rx="9" fill="#FFFFFF" fill-opacity="0.05"/>
+<rect x="550" y="1194" width="18" height="18" rx="9" fill="#B794FF" fill-opacity="0.55"/>
+<text x="958" y="1208" font-family="Inter" font-size="15" font-weight="600" fill="#FFFFFF" text-anchor="end">0</text>
+<text x="1058" y="1022" font-family="Noto Sans KR" font-size="14" font-weight="500" fill="#9A8FAB" text-anchor="end">1분 42초</text>
+<text x="1058" y="1084" font-family="Noto Sans KR" font-size="14" font-weight="500" fill="#9A8FAB" text-anchor="end">58초</text>
+<text x="1058" y="1146" font-family="Noto Sans KR" font-size="14" font-weight="500" fill="#9A8FAB" text-anchor="end">41초</text>
+<text x="1058" y="1208" font-family="Noto Sans KR" font-size="14" font-weight="500" fill="#9A8FAB" text-anchor="end">–</text>
+<text x="370" y="1290" font-family="Noto Sans KR" font-size="13" font-weight="500" fill="#FFD27C">✎ 막대 옆 숫자 = 조회 수. 막대 클릭 → 그 프로젝트의 날짜별 조회</text>
+<rect id="Glass Card / Referrer" x="1118" y="900" width="768" height="420" rx="24" fill="url(#gf)" stroke="url(#gs)" stroke-width="1"/>
+<text x="1158" y="960" font-family="Noto Sans KR" font-size="20" font-weight="700" fill="#FFFFFF">유입 경로</text>
+<text x="1158" y="1022" font-family="Noto Sans KR" font-size="15" font-weight="500" fill="#FFFFFF">직접 입력·북마크</text>
+<rect x="1358" y="1008" width="418" height="18" rx="9" fill="#FFFFFF" fill-opacity="0.05"/>
+<rect x="1358" y="1008" width="418.0" height="18" rx="9" fill="#B794FF" fill-opacity="0.9"/>
+<text x="1846" y="1022" font-family="Inter" font-size="15" font-weight="600" fill="#FFFFFF" text-anchor="end">121</text>
+<text x="1158" y="1080" font-family="Noto Sans KR" font-size="15" font-weight="500" fill="#FFFFFF">회사 링크 (ref)</text>
+<rect x="1358" y="1066" width="418" height="18" rx="9" fill="#FFFFFF" fill-opacity="0.05"/>
+<rect x="1358" y="1066" width="255.63636363636363" height="18" rx="9" fill="#B794FF" fill-opacity="0.55"/>
+<text x="1846" y="1080" font-family="Inter" font-size="15" font-weight="600" fill="#FFFFFF" text-anchor="end">74</text>
+<text x="1158" y="1138" font-family="Noto Sans KR" font-size="15" font-weight="500" fill="#FFFFFF">사람인</text>
+<rect x="1358" y="1124" width="418" height="18" rx="9" fill="#FFFFFF" fill-opacity="0.05"/>
+<rect x="1358" y="1124" width="200.36363636363637" height="18" rx="9" fill="#B794FF" fill-opacity="0.55"/>
+<text x="1846" y="1138" font-family="Inter" font-size="15" font-weight="600" fill="#FFFFFF" text-anchor="end">58</text>
+<text x="1158" y="1196" font-family="Noto Sans KR" font-size="15" font-weight="500" fill="#FFFFFF">원티드</text>
+<rect x="1358" y="1182" width="418" height="18" rx="9" fill="#FFFFFF" fill-opacity="0.05"/>
+<rect x="1358" y="1182" width="141.63636363636363" height="18" rx="9" fill="#B794FF" fill-opacity="0.55"/>
+<text x="1846" y="1196" font-family="Inter" font-size="15" font-weight="600" fill="#FFFFFF" text-anchor="end">41</text>
+<text x="1158" y="1254" font-family="Noto Sans KR" font-size="15" font-weight="500" fill="#FFFFFF">GitHub</text>
+<rect x="1358" y="1240" width="418" height="18" rx="9" fill="#FFFFFF" fill-opacity="0.05"/>
+<rect x="1358" y="1240" width="110.54545454545455" height="18" rx="9" fill="#B794FF" fill-opacity="0.55"/>
+<text x="1846" y="1254" font-family="Inter" font-size="15" font-weight="600" fill="#FFFFFF" text-anchor="end">32</text>
+<rect id="Glass Card / Device" x="330" y="1350" width="768" height="300" rx="24" fill="url(#gf)" stroke="url(#gs)" stroke-width="1"/>
+<text x="370" y="1410" font-family="Noto Sans KR" font-size="20" font-weight="700" fill="#FFFFFF">기기</text>
+<rect x="370" y="1450" width="467.84" height="28" rx="6" fill="#B794FF" fill-opacity="0.95"/>
+<rect x="837.8399999999999" y="1450" width="199.52" height="28" rx="6" fill="#B794FF" fill-opacity="0.55"/>
+<rect x="1037.36" y="1450" width="20.64" height="28" rx="6" fill="#B794FF" fill-opacity="0.25"/>
+<rect x="370" y="1515" width="14" height="14" rx="3" fill="#B794FF" fill-opacity="0.95"/>
+<text x="394" y="1528" font-family="Noto Sans KR" font-size="15" font-weight="500" fill="#FFFFFF">PC 68%</text>
+<rect x="550" y="1515" width="14" height="14" rx="3" fill="#B794FF" fill-opacity="0.55"/>
+<text x="574" y="1528" font-family="Noto Sans KR" font-size="15" font-weight="500" fill="#FFFFFF">모바일 29%</text>
+<rect x="730" y="1515" width="14" height="14" rx="3" fill="#B794FF" fill-opacity="0.25"/>
+<text x="754" y="1528" font-family="Noto Sans KR" font-size="15" font-weight="500" fill="#FFFFFF">태블릿 3%</text>
+<text x="370" y="1600" font-family="Noto Sans KR" font-size="13" font-weight="400" fill="#9A8FAB">화면 너비 기준: 1024px 이상 PC · 768~1023 태블릿 · 767 이하 모바일</text>
+<rect id="Glass Card / Pages" x="1118" y="1350" width="768" height="300" rx="24" fill="url(#gf)" stroke="url(#gs)" stroke-width="1"/>
+<text x="1158" y="1410" font-family="Noto Sans KR" font-size="20" font-weight="700" fill="#FFFFFF">많이 본 페이지</text>
+<text x="1158" y="1460" font-family="Inter" font-size="15" font-weight="400" fill="#FFFFFF">/ (홈)</text>
+<text x="1846" y="1460" font-family="Inter" font-size="15" font-weight="600" fill="#FFFFFF" text-anchor="end">412</text>
+<rect x="1158" y="1478" width="688" height="1" rx="0" fill="#2A0049"/>
+<text x="1158" y="1506" font-family="Inter" font-size="15" font-weight="400" fill="#FFFFFF">/projects/akin-portfolio</text>
+<text x="1846" y="1506" font-family="Inter" font-size="15" font-weight="600" fill="#FFFFFF" text-anchor="end">214</text>
+<rect x="1158" y="1524" width="688" height="1" rx="0" fill="#2A0049"/>
+<text x="1158" y="1552" font-family="Inter" font-size="15" font-weight="400" fill="#FFFFFF">/about</text>
+<text x="1846" y="1552" font-family="Inter" font-size="15" font-weight="600" fill="#FFFFFF" text-anchor="end">167</text>
+<rect x="1158" y="1570" width="688" height="1" rx="0" fill="#2A0049"/>
+<text x="1158" y="1598" font-family="Inter" font-size="15" font-weight="400" fill="#FFFFFF">/projects</text>
+<text x="1846" y="1598" font-family="Inter" font-size="15" font-weight="600" fill="#FFFFFF" text-anchor="end">121</text>
+<rect id="Glass Card / Ref Links" x="330" y="1680" width="1556" height="600" rx="24" fill="url(#gf)" stroke="url(#gs)" stroke-width="1"/>
+<text x="370" y="1740" font-family="Noto Sans KR" font-size="20" font-weight="700" fill="#FFFFFF">회사 링크 (ref)</text>
+<text x="370" y="1772" font-family="Noto Sans KR" font-size="14" font-weight="400" fill="#9A8FAB">지원할 때 회사마다 다른 링크를 보내면, 그 링크로 들어온 방문을 따로 볼 수 있어요</text>
+<text x="370" y="1820" font-family="Noto Sans KR" font-size="14" font-weight="500" fill="#9A8FAB">회사 이름 (영문·숫자)</text>
+<rect x="370" y="1832" width="300" height="48" rx="14" fill="#FFFFFF" fill-opacity="0.04" stroke="#2A0049" stroke-width="1"/>
+<text x="388" y="1862.0" font-family="Noto Sans KR" font-size="16" font-weight="400" fill="#FFFFFF">kakao</text>
+<rect x="690" y="1832" width="760" height="48" rx="14" fill="#FFFFFF" fill-opacity="0.04" stroke="#2A0049" stroke-width="1"/>
+<text x="708" y="1862" font-family="Inter" font-size="15" font-weight="400" fill="#B794FF">https://portfolio-orcin-six-24.vercel.app/?ref=kakao</text>
+<rect id="Button" x="1466" y="1832" width="140" height="48" rx="24.0" fill="#B794FF"/>
+<text x="1536.0" y="1861.4" font-family="Noto Sans KR" font-size="15" font-weight="500" fill="#0A0012" text-anchor="middle">링크 복사</text>
+<text x="1622" y="1862" font-family="Noto Sans KR" font-size="14" font-weight="600" fill="#7CFFB2">✓ 복사됨</text>
+<text x="370" y="1945" font-family="Noto Sans KR" font-size="13" font-weight="600" fill="#9A8FAB">회사 (ref)</text>
+<text x="600" y="1945" font-family="Noto Sans KR" font-size="13" font-weight="600" fill="#9A8FAB">처음 방문</text>
+<text x="820" y="1945" font-family="Noto Sans KR" font-size="13" font-weight="600" fill="#9A8FAB">마지막 방문</text>
+<text x="1040" y="1945" font-family="Noto Sans KR" font-size="13" font-weight="600" fill="#9A8FAB">방문</text>
+<text x="1140" y="1945" font-family="Noto Sans KR" font-size="13" font-weight="600" fill="#9A8FAB">조회</text>
+<text x="1240" y="1945" font-family="Noto Sans KR" font-size="13" font-weight="600" fill="#9A8FAB">본 페이지</text>
+<rect x="370" y="1963" width="1476" height="1" rx="0" fill="#2A0049"/>
+<text x="370" y="2008" font-family="Inter" font-size="16" font-weight="600" fill="#FFFFFF">kakao</text>
+<text x="600" y="2008" font-family="Noto Sans KR" font-size="15" font-weight="400" fill="#FFFFFF">12/11</text>
+<text x="820" y="2008" font-family="Noto Sans KR" font-size="15" font-weight="400" fill="#FFFFFF">오늘 14:02</text>
+<text x="1040" y="2008" font-family="Noto Sans KR" font-size="15" font-weight="400" fill="#FFFFFF">3</text>
+<text x="1140" y="2008" font-family="Noto Sans KR" font-size="15" font-weight="400" fill="#FFFFFF">9</text>
+<text x="1240" y="2008" font-family="Noto Sans KR" font-size="15" font-weight="400" fill="#FFFFFF">Akin Portfolio · About · Contact</text>
+<rect x="370" y="2026" width="1476" height="1" rx="0" fill="#2A0049"/>
+<text x="370" y="2060" font-family="Inter" font-size="16" font-weight="600" fill="#FFFFFF">toss</text>
+<text x="600" y="2060" font-family="Noto Sans KR" font-size="15" font-weight="400" fill="#FFFFFF">12/12</text>
+<text x="820" y="2060" font-family="Noto Sans KR" font-size="15" font-weight="400" fill="#FFFFFF">어제 10:41</text>
+<text x="1040" y="2060" font-family="Noto Sans KR" font-size="15" font-weight="400" fill="#FFFFFF">1</text>
+<text x="1140" y="2060" font-family="Noto Sans KR" font-size="15" font-weight="400" fill="#FFFFFF">2</text>
+<text x="1240" y="2060" font-family="Noto Sans KR" font-size="15" font-weight="400" fill="#FFFFFF">홈 · About</text>
+<rect x="370" y="2078" width="1476" height="1" rx="0" fill="#2A0049"/>
+<text x="370" y="2112" font-family="Inter" font-size="16" font-weight="600" fill="#FFFFFF">naver</text>
+<text x="600" y="2112" font-family="Noto Sans KR" font-size="15" font-weight="400" fill="#FFFFFF">12/09</text>
+<text x="820" y="2112" font-family="Noto Sans KR" font-size="15" font-weight="400" fill="#FFFFFF">12/10 18:20</text>
+<text x="1040" y="2112" font-family="Noto Sans KR" font-size="15" font-weight="400" fill="#FFFFFF">2</text>
+<text x="1140" y="2112" font-family="Noto Sans KR" font-size="15" font-weight="400" fill="#FFFFFF">6</text>
+<text x="1240" y="2112" font-family="Noto Sans KR" font-size="15" font-weight="400" fill="#FFFFFF">Projects · Akin Portfolio</text>
+<rect x="370" y="2130" width="1476" height="1" rx="0" fill="#2A0049"/>
+<text x="370" y="2164" font-family="Inter" font-size="16" font-weight="600" fill="#FFFFFF">woowahan</text>
+<text x="600" y="2164" font-family="Noto Sans KR" font-size="15" font-weight="400" fill="#FFFFFF">12/09</text>
+<text x="820" y="2164" font-family="Noto Sans KR" font-size="15" font-weight="400" fill="#FFFFFF">12/09 09:15</text>
+<text x="1040" y="2164" font-family="Noto Sans KR" font-size="15" font-weight="400" fill="#FFFFFF">1</text>
+<text x="1140" y="2164" font-family="Noto Sans KR" font-size="15" font-weight="400" fill="#FFFFFF">1</text>
+<text x="1240" y="2164" font-family="Noto Sans KR" font-size="15" font-weight="400" fill="#FFFFFF">홈</text>
+<rect x="370" y="2182" width="1476" height="1" rx="0" fill="#2A0049"/>
+<text x="370" y="2216" font-family="Inter" font-size="16" font-weight="600" fill="#FFFFFF">coupang</text>
+<text x="600" y="2216" font-family="Noto Sans KR" font-size="15" font-weight="400" fill="#9A8FAB">–</text>
+<text x="820" y="2216" font-family="Noto Sans KR" font-size="15" font-weight="400" fill="#9A8FAB">–</text>
+<text x="1040" y="2216" font-family="Noto Sans KR" font-size="15" font-weight="400" fill="#9A8FAB">0</text>
+<text x="1140" y="2216" font-family="Noto Sans KR" font-size="15" font-weight="400" fill="#9A8FAB">0</text>
+<text x="1240" y="2216" font-family="Noto Sans KR" font-size="15" font-weight="400" fill="#9A8FAB">아직 방문 없음</text>
+<rect x="370" y="2234" width="1476" height="1" rx="0" fill="#2A0049"/>
+<text x="370" y="2266" font-family="Noto Sans KR" font-size="13" font-weight="500" fill="#FFD27C">✎ 같은 ref로 들어온 방문은 세션이 끝날 때까지 이후 페이지 조회에도 ref가 붙음</text>
+<text x="330" y="2330" font-family="Noto Sans KR" font-size="13" font-weight="500" fill="#FFD27C">✎ IP 원본·쿠키 저장 안 함 · 순방문자는 하루 단위 해시로 추정 · /admin·로그인한 관리자·개발 환경·봇 제외 · 모든 차트는 '표로 보기' 제공 (3-10)</text>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYToyOTNiODM1Yi0zMTI5LTRkYzQtOTkzYS01M2FlMTAzMDcwNzkAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaKjmKi65t3mOPKNH62sTCbQAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDpmNGViYTMwMi1iYzA0LTRlMDgtOTU4My1mOWZlZjc5OGQyNmZscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNoiB3hFFqSm/o45o2Y9mIWfAAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggDO2Azi4fPmTKyPBnJnBY3/hZd0ccSSLoiYTX7gyl/Y6kZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaIEgcfPt95FA5Pp1c8+9qMAAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIGMi9DFBSlIS5BFuCunJRkzncOUCkrGOIJQcoCFMzGcSZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GWWvZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjI5M2I4MzViLTMxMjktNGRjNC05OTNhLTUzYWUxMDMwNzA3OS9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjI3NGNiZGE3LWUzNGEtNDllYi05YjA2LWZkYzU0NDUzYTg1MXJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCAM7YDOLh8+ZMrI8GcmcFjf+Fl3RxxJIuiJhNfuDKX9jqJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggl5snV+uhHuM4Q7FDA4KI8A+HwQY5Fy+8hieHklnJV4CiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFgg0rmBY4nM+/DmgAkqvM23cQgf4SMWVeM1F0WCnMGAjql0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQM60ffbRBnj+HZOl3O6QXNOmUUdTBguVnLbyfYBRdu09ZKDZTXxQsNYxTzPhPE+BbENADUy375t9i7uxTjYJLv4=</c2pa:manifest></metadata></svg>
