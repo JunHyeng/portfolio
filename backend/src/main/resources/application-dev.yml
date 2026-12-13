@@ -28,6 +28,11 @@ app:
   jwt:
     # 개발용 서명 키 (32바이트 이상). 운영은 환경변수 JWT_SECRET
     secret: dev-only-jwt-secret-not-for-production-0123456789
+  upload:
+    # dev 기본은 내 PC 폴더(local). Cloudinary로 시험하려면 환경변수 UPLOAD_STORAGE=cloudinary + CLOUDINARY_URL
+    storage: ${UPLOAD_STORAGE:local}
+    cloudinary-url: ${CLOUDINARY_URL:}
+    local-dir: ${java.io.tmpdir}/akin-portfolio-uploads
   cors:
     # Vite 개발 서버 (관리자 화면이 API를 부를 주소)
     allowed-origins:

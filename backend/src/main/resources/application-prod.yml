@@ -1,7 +1,7 @@
 # prod 프로필 — Render 배포용. DB는 Aiven PostgreSQL (T15-1)
 # 비밀값은 코드에 쓰지 않고 Render 환경변수로만 넣는다:
 #   SPRING_PROFILES_ACTIVE=prod, DB_URL, DB_USERNAME, DB_PASSWORD, CORS_ALLOWED_ORIGINS,
-#   ADMIN_USERNAME, ADMIN_PASSWORD_HASH, JWT_SECRET
+#   ADMIN_USERNAME, ADMIN_PASSWORD_HASH, JWT_SECRET, CLOUDINARY_URL
 spring:
   datasource:
     # 예: jdbc:postgresql://<호스트>:<포트>/<DB이름>?sslmode=require
@@ -22,6 +22,11 @@ app:
   jwt:
     # 32바이트 이상 랜덤 문자열
     secret: ${JWT_SECRET}
+  upload:
+    # 운영은 Cloudinary만 (무료 서버는 재시작하면 디스크 파일이 사라짐). 비었으면 서버가 켜지지 않음
+    storage: cloudinary
+    # cloudinary://API키:API비밀@클라우드이름 — Cloudinary 대시보드의 API Environment variable
+    cloudinary-url: ${CLOUDINARY_URL}
   cors:
     # Vercel 운영 주소. 여러 개면 쉼표로 (예: https://a.vercel.app,https://b.com)
     allowed-origins: ${CORS_ALLOWED_ORIGINS}

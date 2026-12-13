@@ -25,6 +25,8 @@ dependencies {
 	implementation 'org.springframework.boot:spring-boot-starter-security'
 	// JWT 발급·검증 (Spring Security 공식 리소스 서버 기능, T11-1)
 	implementation 'org.springframework.boot:spring-boot-starter-security-oauth2-resource-server'
+	// 이미지·PDF 저장소 (무료 서버는 재시작하면 파일이 사라져서 외부 저장, T11-2)
+	implementation 'com.cloudinary:cloudinary-http5:2.7.0'
 	implementation 'org.springframework.boot:spring-boot-starter-validation'
 	implementation 'org.springframework.boot:spring-boot-starter-webmvc'
 	implementation 'org.flywaydb:flyway-database-postgresql'

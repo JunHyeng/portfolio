@@ -12,6 +12,7 @@ public enum ErrorCode {
 	INVALID_JSON(HttpStatus.BAD_REQUEST, "요청 본문을 읽을 수 없습니다. JSON 형식을 확인해 주세요."),
 	UNAUTHORIZED(HttpStatus.UNAUTHORIZED, "로그인이 필요합니다."),
 	NOT_FOUND(HttpStatus.NOT_FOUND, "요청한 주소를 찾을 수 없습니다."),
+	UNSUPPORTED_MEDIA_TYPE(HttpStatus.UNSUPPORTED_MEDIA_TYPE, "요청 형식(Content-Type)이 맞지 않습니다."),
 	METHOD_NOT_ALLOWED(HttpStatus.METHOD_NOT_ALLOWED, "지원하지 않는 요청 방식입니다."),
 	INTERNAL_ERROR(HttpStatus.INTERNAL_SERVER_ERROR, "서버 오류가 발생했습니다. 잠시 후 다시 시도해 주세요."),
 
@@ -32,7 +33,12 @@ public enum ErrorCode {
 
 	// 로그인 (T11-1)
 	LOGIN_FAILED(HttpStatus.UNAUTHORIZED, "아이디 또는 비밀번호가 올바르지 않습니다."),
-	LOGIN_LOCKED(HttpStatus.TOO_MANY_REQUESTS, "로그인 시도가 너무 많습니다. 잠시 뒤에 다시 시도해 주세요.");
+	LOGIN_LOCKED(HttpStatus.TOO_MANY_REQUESTS, "로그인 시도가 너무 많습니다. 잠시 뒤에 다시 시도해 주세요."),
+
+	// 업로드 (T11-2)
+	INVALID_FILE(HttpStatus.BAD_REQUEST, "파일을 확인해 주세요."),
+	FILE_TOO_LARGE(HttpStatus.CONTENT_TOO_LARGE, "파일은 5MB 이하만 올릴 수 있습니다."),
+	UPLOAD_FAILED(HttpStatus.BAD_GATEWAY, "파일 저장소에 올리지 못했습니다. 잠시 뒤에 다시 시도해 주세요.");
 
 	private final HttpStatus status;
 	private final String message;

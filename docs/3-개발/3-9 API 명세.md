@@ -121,7 +121,7 @@ tags: [개발, API, 백엔드]
 - 전체 수정: 태그·이미지는 보낸 목록으로 통째로 교체(빠진 이미지는 삭제). 공개 여부·순서는 바뀌지 않음
 - 공개 토글 응답: 한 줄 요약
 - 순서 변경: `ids`에 **모든 프로젝트가 빠짐없이 한 번씩** 있어야 함, 아니면 400 `INVALID_INPUT`(아무것도 안 바뀜). 응답은 새 순서의 한 줄 요약 배열
-- 삭제: 이미지·태그도 DB에서 삭제, 남은 프로젝트 순서를 1부터 다시 매김 (Cloudinary 파일 삭제는 T11-2)
+- 삭제: 이미지·태그도 DB에서 삭제, 남은 프로젝트 순서를 1부터 다시 매김 (Cloudinary 파일은 지우지 않음 — 9-2 보류)
 
 ## 관리자 API — 나머지 (같은 패턴)
 | 리소스 | 경로 | 지원 |
@@ -163,6 +163,12 @@ tags: [개발, API, 백엔드]
 |---|---|---|
 | POST | `/api/admin/uploads/image` | `multipart/form-data` `file` → `{ url }`. jpg/png/webp, 최대 5MB, 서버에서 가로 1600px·webp로 변환 저장 |
 | POST | `/api/admin/uploads/resume` | PDF, 최대 5MB → `{ url }` |
+
+구현 (T11-2 ✅)
+- 응답 201 `{ url }` (+ `Location`). 이 주소를 프로필 `photoUrl`·`resumeUrl`, 프로젝트 `coverUrl`·`images[].url`에 넣어 저장
+- 형식은 확장자·Content-Type이 아니라 **파일 앞부분 바이트(서명)**로 판별. svg·gif는 거부(svg는 스크립트를 담을 수 있음). 저장 이름은 서버가 만든 무작위 값(UUID)
+- 오류: 파일 없음·빈 파일·형식 틀림 400 `INVALID_FILE`(안내 문구) / 5MB 초과 413 `FILE_TOO_LARGE` / multipart가 아님 415 `UNSUPPORTED_MEDIA_TYPE` / 저장소 실패 502 `UPLOAD_FAILED`
+- 저장소: 운영은 Cloudinary — 이미지는 업로드하면서 Cloudinary가 가로 1600px 이하·webp로 바꿔 저장(`c_limit,w_1600`, 원본 안 남음), PDF는 raw 파일(`portfolio/resumes/…pdf`). dev 기본은 내 PC 임시 폴더에 원본 그대로 두고 `http://localhost:8080/uploads/…` 로 보여 줌(로그인 없이 GET만)
 
 ## 사이트 반영
 | 메서드 | 경로 | 설명 |

@@ -5,6 +5,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.http.ResponseEntity;
 import org.springframework.http.converter.HttpMessageNotReadableException;
+import org.springframework.web.HttpMediaTypeNotSupportedException;
 import org.springframework.web.HttpRequestMethodNotSupportedException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.MissingServletRequestParameterException;
@@ -12,6 +13,8 @@ import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.method.annotation.HandlerMethodValidationException;
 import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
+import org.springframework.web.multipart.MaxUploadSizeExceededException;
+import org.springframework.web.multipart.MultipartException;
 import org.springframework.web.servlet.resource.NoResourceFoundException;
 
 /**
@@ -71,6 +74,24 @@ public class GlobalExceptionHandler {
 	@ExceptionHandler(HttpRequestMethodNotSupportedException.class)
 	public ResponseEntity<ErrorResponse> handleMethod(HttpRequestMethodNotSupportedException e) {
 		return respond(ErrorResponse.of(ErrorCode.METHOD_NOT_ALLOWED));
+	}
+
+	/** 요청 형식(Content-Type)이 다름 — 예: 업로드 주소에 JSON을 보냄 */
+	@ExceptionHandler(HttpMediaTypeNotSupportedException.class)
+	public ResponseEntity<ErrorResponse> handleMediaType(HttpMediaTypeNotSupportedException e) {
+		return respond(ErrorResponse.of(ErrorCode.UNSUPPORTED_MEDIA_TYPE));
+	}
+
+	/** 업로드 파일이 서버 한도(spring.servlet.multipart.max-file-size)를 넘음 */
+	@ExceptionHandler(MaxUploadSizeExceededException.class)
+	public ResponseEntity<ErrorResponse> handleUploadSize(MaxUploadSizeExceededException e) {
+		return respond(ErrorResponse.of(ErrorCode.FILE_TOO_LARGE));
+	}
+
+	/** 업로드 요청이 깨짐 (multipart 형식이 아님 등) */
+	@ExceptionHandler(MultipartException.class)
+	public ResponseEntity<ErrorResponse> handleMultipart(MultipartException e) {
+		return respond(ErrorResponse.of(ErrorCode.INVALID_FILE));
 	}
 
 	/** 그 밖의 예상 못 한 오류 — 응답엔 일반 문구만, 원인은 로그에 */

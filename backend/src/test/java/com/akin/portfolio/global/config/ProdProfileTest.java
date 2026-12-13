@@ -28,6 +28,7 @@ import org.springframework.test.web.servlet.MockMvc;
 		"ADMIN_USERNAME=prod-admin",
 		"ADMIN_PASSWORD_HASH=$2a$10$5OU8EcamuZVpz1L6j1LFw.1KycNmjU.C.uM1rB5iv5Q4Jl6b0XylG",
 		"JWT_SECRET=test-only-prod-profile-secret-0123456789",
+		"CLOUDINARY_URL=cloudinary://123456:test-secret@test-cloud",
 		"CORS_ALLOWED_ORIGINS=https://a.example.com,https://b.example.com",
 })
 @ActiveProfiles("prod")
@@ -84,5 +85,13 @@ class ProdProfileTest {
 		assertThat(context.getEnvironment().getProperty("spring.h2.console.enabled", Boolean.class)).isFalse();
 		assertThat(context.containsBean("h2ConsoleSecurityFilterChain")).isFalse();
 		mockMvc.perform(get("/h2-console/")).andExpect(status().isUnauthorized());
+	}
+
+	@Test
+	void 운영에서는_Cloudinary에_저장하고_로컬_업로드_주소는_없다() throws Exception {
+		assertThat(context.getBean(com.akin.portfolio.domain.upload.FileStorage.class))
+				.isInstanceOf(com.akin.portfolio.domain.upload.CloudinaryFileStorage.class);
+		assertThat(context.containsBean("localUploadsSecurityFilterChain")).isFalse();
+		mockMvc.perform(get("/uploads/images/a.webp")).andExpect(status().isUnauthorized());
 	}
 }

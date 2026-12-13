@@ -19,6 +19,11 @@ spring:
     # 테이블 SQL: db/migration/V1__init.sql, V2__... (운영·개발 공통)
     # dev는 application-dev.yml에서 샘플 데이터 폴더(db/dev)를 더 붙인다
     locations: classpath:db/migration
+  servlet:
+    multipart:
+      # 업로드 한도 (3-9: 이미지·PDF 5MB). 넘으면 413 FILE_TOO_LARGE
+      max-file-size: 5MB
+      max-request-size: 6MB
 
 app:
   jwt:
@@ -28,3 +33,7 @@ app:
 server:
   # Render는 PORT 환경변수로 포트를 알려 준다. 없으면 8080
   port: ${PORT:8080}
+  tomcat:
+    # 한도를 넘은 업로드도 이 크기까지는 끝까지 받아서 버리고 413 JSON을 돌려준다
+    # (기본 2MB면 그보다 큰 파일은 연결이 끊겨 브라우저가 오류 내용을 못 받음)
+    max-swallow-size: 20MB
