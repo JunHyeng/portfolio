@@ -1,0 +1,205 @@
+/* 프로젝트 관리 표 — 시안 v2-13 */
+.scroll {
+  overflow-x: auto;
+}
+
+.table {
+  width: 100%;
+  min-width: 920px;
+  border-collapse: collapse;
+}
+
+.table th,
+.table td {
+  padding: 12px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: middle;
+}
+
+.table thead th {
+  padding-block: 0 14px;
+  color: var(--text-sub);
+  font-size: var(--fs-admin-label);
+  font-weight: 500;
+}
+
+.table tbody tr {
+  position: relative;
+  background: transparent;
+}
+
+/* 끌고 있는 줄 — 시안의 보라 강조 카드 */
+.dragging {
+  z-index: 1;
+  outline: 1px solid var(--accent);
+  outline-offset: -1px;
+  background: var(--brand) !important;
+}
+
+.orderCell {
+  width: 130px;
+}
+
+.order {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.handle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 44px;
+  border-radius: 8px;
+  color: var(--text-sub);
+  letter-spacing: 0;
+  cursor: grab;
+  touch-action: none;
+}
+
+.handle:hover {
+  background: var(--surface);
+  color: var(--text);
+}
+
+.dragging .handle {
+  cursor: grabbing;
+}
+
+.number {
+  min-width: 1.5em;
+  color: var(--text-sub);
+  font-variant-numeric: tabular-nums;
+}
+
+.arrows {
+  display: grid;
+  gap: 2px;
+}
+
+/* 끌기 대신 쓰는 한 칸 이동 (WCAG 2.5.7) — 누름 영역 24px 이상 (2.5.8) */
+.arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 24px;
+  border-radius: 6px;
+  color: var(--text-sub);
+  font-size: 10px;
+}
+
+.arrow:hover {
+  background: var(--surface);
+  color: var(--text);
+}
+
+.arrow[aria-disabled='true'] {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.titleCell {
+  font-weight: 400;
+}
+
+.titleWrap {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.thumb {
+  flex: none;
+  width: 72px;
+  height: 48px;
+  border-radius: 8px;
+  object-fit: cover;
+  background: var(--brand);
+}
+
+.noThumb {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-sub);
+  font-size: 11px;
+}
+
+.titleText {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+
+.name {
+  font-size: 17px;
+  font-weight: 500;
+}
+
+.slug {
+  color: var(--text-sub);
+  font-size: var(--fs-admin-label);
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.tag {
+  padding: 3px 12px;
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-pill);
+  background: var(--bg-elev);
+  color: var(--text-sub);
+  font-size: 12px;
+}
+
+.muted {
+  color: var(--text-sub);
+}
+
+.date {
+  width: 130px;
+  color: var(--text-sub);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.actions {
+  display: flex;
+  gap: 4px;
+}
+
+.edit,
+.delete {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 10px;
+  border-radius: 8px;
+}
+
+.edit {
+  color: var(--accent);
+}
+
+.delete {
+  color: var(--text-sub);
+}
+
+.edit:hover,
+.delete:hover {
+  background: var(--surface);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.delete:hover {
+  color: var(--danger);
+}

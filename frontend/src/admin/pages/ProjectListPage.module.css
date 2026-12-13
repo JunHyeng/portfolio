@@ -1,0 +1,45 @@
+/* 프로젝트 목록 — 시안 v2-13 */
+.panel {
+  margin-top: var(--admin-gap);
+  padding: 24px 28px 28px;
+}
+
+.message {
+  display: grid;
+  justify-items: start;
+  gap: 12px;
+  padding: 24px 12px;
+  color: var(--text-sub);
+}
+
+.button {
+  min-height: 44px;
+  padding: 0 20px;
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-pill);
+  color: var(--text);
+}
+
+.ok,
+.error {
+  font-size: var(--fs-admin-label);
+}
+
+.ok:not(:empty),
+.error:not(:empty) {
+  margin-top: 12px;
+}
+
+.ok {
+  color: var(--ok);
+}
+
+.error {
+  color: var(--danger);
+}
+
+@media (max-width: 480px) {
+  .panel {
+    padding: 16px;
+  }
+}

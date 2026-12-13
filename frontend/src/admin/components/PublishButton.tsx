@@ -1,7 +1,8 @@
-import { useId, useState } from 'react';
-import { useLatestPublish, usePublish } from '../api/publish';
+import { useId } from 'react';
+import { useLatestPublish } from '../api/publish';
 import { formatDateTime } from '../format';
 import styles from './PublishButton.module.css';
+import usePublishAction from './usePublishAction';
 
 /**
  * [사이트에 반영] + 마지막 반영 시각 (3-3, 1-8 "저장과 반영 분리").
@@ -9,19 +10,8 @@ import styles from './PublishButton.module.css';
  */
 export default function PublishButton() {
   const latest = useLatestPublish();
-  const publish = usePublish();
+  const { run, isPending, message } = usePublishAction();
   const lastId = useId();
-  const [message, setMessage] = useState<{ tone: 'ok' | 'error'; text: string } | null>(null);
-
-  const handleClick = () => {
-    if (publish.isPending) return;
-    setMessage(null);
-    publish.mutate(undefined, {
-      onSuccess: () =>
-        setMessage({ tone: 'ok', text: '반영을 요청했습니다. 1~2분 뒤 사이트에 보입니다.' }),
-      onError: (error) => setMessage({ tone: 'error', text: error.message }),
-    });
-  };
 
   let lastText = '마지막 반영: 불러오는 중…';
   if (latest.isError) lastText = '마지막 반영: 불러오지 못함';
@@ -36,11 +26,11 @@ export default function PublishButton() {
       <button
         className={styles.button}
         type="button"
-        onClick={handleClick}
-        aria-disabled={publish.isPending}
+        onClick={run}
+        aria-disabled={isPending}
         aria-describedby={lastId}
       >
-        {publish.isPending ? '요청 중…' : '사이트에 반영'}
+        {isPending ? '요청 중…' : '사이트에 반영'}
       </button>
       <p id={lastId} className={styles.last}>
         {lastText}

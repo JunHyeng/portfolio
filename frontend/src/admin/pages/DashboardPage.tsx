@@ -2,6 +2,7 @@ import { Link } from 'react-router';
 import GlassCard from '../../components/ui/GlassCard';
 import { useProjects } from '../api/projects';
 import { useLatestPublish } from '../api/publish';
+import PageHeader, { PageHeaderLink } from '../components/PageHeader';
 import PublishButton from '../components/PublishButton';
 import { formatDate, formatTime } from '../format';
 import useAdminMeta from '../useAdminMeta';
@@ -41,15 +42,10 @@ export default function DashboardPage() {
 
   return (
     <>
-      <div className={styles.header}>
-        <h1 className={styles.title}>대시보드</h1>
-        <div className={styles.actions}>
-          <PublishButton />
-          <Link className={styles.secondary} to="/admin/projects/new">
-            + 새 프로젝트
-          </Link>
-        </div>
-      </div>
+      <PageHeader title="대시보드">
+        <PublishButton />
+        <PageHeaderLink to="/admin/projects/new">+ 새 프로젝트</PageHeaderLink>
+      </PageHeader>
 
       <section aria-labelledby="dashboard-stats" className={styles.statsSection}>
         <h2 id="dashboard-stats" className="sr-only">

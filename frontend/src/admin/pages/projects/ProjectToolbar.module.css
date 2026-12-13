@@ -1,0 +1,67 @@
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 32px;
+  margin-top: var(--admin-gap);
+}
+
+.search {
+  flex: 0 1 320px;
+  min-width: 220px;
+}
+
+.input {
+  width: 100%;
+  min-height: var(--admin-control-height);
+  padding: 0 20px;
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-pill);
+  background: var(--bg-elev);
+  color: var(--text);
+}
+
+.input::placeholder {
+  color: var(--text-sub);
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.filter {
+  min-height: 44px;
+  padding: 0 18px;
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-pill);
+  background: var(--bg-elev);
+  color: var(--text-sub);
+  font-size: var(--fs-admin-label);
+}
+
+.filter:hover {
+  color: var(--text);
+}
+
+/* 고른 것: 밝은 글자 + 굵게 + 강조 테두리 (색만으로 구분하지 않게) */
+.filter[aria-pressed='true'] {
+  border-color: var(--text);
+  background: var(--surface);
+  color: var(--text);
+  font-weight: 600;
+}
+
+.hint {
+  margin-left: auto;
+  color: var(--text-sub);
+  font-size: 12px;
+}
+
+@media (max-width: 1279px) {
+  .hint {
+    flex-basis: 100%;
+    margin-left: 0;
+  }
+}

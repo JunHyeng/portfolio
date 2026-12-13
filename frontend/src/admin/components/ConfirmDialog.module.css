@@ -1,0 +1,75 @@
+/* 시안 v2-13 삭제 확인 — 글래스 카드 */
+.dialog {
+  width: min(520px, calc(100vw - 32px));
+  margin: auto;
+  padding: 32px;
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-card);
+  background: var(--bg-elev);
+  color: var(--text);
+  font-size: var(--fs-admin-body);
+}
+
+.dialog::backdrop {
+  background: rgb(0 0 0 / 0.6);
+  backdrop-filter: blur(4px);
+}
+
+.title {
+  font-size: var(--fs-admin-panel);
+}
+
+.description {
+  margin-top: 10px;
+  color: var(--text-sub);
+}
+
+.error {
+  margin-top: 8px;
+  color: var(--danger);
+  font-size: var(--fs-admin-label);
+}
+
+.error:empty {
+  margin-top: 0;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.cancel,
+.confirm {
+  min-width: 92px;
+  min-height: var(--admin-control-height);
+  padding: 0 24px;
+  border-radius: var(--radius-pill);
+  font-weight: 500;
+}
+
+.cancel {
+  border: 1px solid var(--glass-border);
+  background: var(--surface);
+}
+
+.cancel:hover {
+  background: var(--line);
+}
+
+.confirm {
+  background: var(--danger);
+  color: var(--bg);
+  font-weight: 600;
+}
+
+.confirm:hover {
+  filter: brightness(1.06);
+}
+
+.confirm[aria-disabled='true'] {
+  cursor: progress;
+  opacity: 0.75;
+}

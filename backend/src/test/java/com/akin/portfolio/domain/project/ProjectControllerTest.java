@@ -112,7 +112,10 @@ class ProjectControllerTest {
 				.andExpect(jsonPath("$[0].sortOrder").value(1))
 				.andExpect(jsonPath("$[0].published").value(true))
 				.andExpect(jsonPath("$[0].updatedAt").value(matchesPattern("\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}.*")))
-				.andExpect(jsonPath("$[0].stack").doesNotExist())
+				.andExpect(jsonPath("$[0].stack", hasSize(6)))
+				.andExpect(jsonPath("$[0].stack[0]").value("React"))
+				.andExpect(jsonPath("$[0].coverUrl").hasJsonPath())
+				.andExpect(jsonPath("$[0].images").doesNotExist())
 				.andExpect(jsonPath("$[7].slug").value("draft-project"))
 				.andExpect(jsonPath("$[7].published").value(false));
 	}

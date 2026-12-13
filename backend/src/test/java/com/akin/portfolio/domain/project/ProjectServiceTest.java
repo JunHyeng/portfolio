@@ -67,6 +67,10 @@ class ProjectServiceTest {
 		assertThat(list).extracting(ProjectSummaryResponse::sortOrder).containsExactly(1, 2, 3, 4, 5, 6, 7, 8);
 		assertThat(list.getLast().slug()).isEqualTo("draft-project");
 		assertThat(list.getLast().published()).isFalse();
+		// 표에 보일 기술 태그는 트랜잭션 밖에서도 읽힌다 (DTO로 미리 복사)
+		assertThat(list.getFirst().stack()).containsExactly("React", "TypeScript", "GSAP", "Spring Boot", "JPA",
+				"PostgreSQL");
+		assertThat(list.getLast().stack()).containsExactly("Java", "Spring Boot");
 	}
 
 	@Test

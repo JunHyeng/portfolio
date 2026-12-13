@@ -120,7 +120,7 @@ tags: [개발, API, 백엔드]
 - `PATCH .../visibility` 본문 `{ "published": true }` (빠지면 400, field `published`) · `PUT /order` 본문 `{ "ids": [...] }` (비면 400, field `ids`)
 
 동작 규칙 (`ProjectService`, T9-2 ✅)
-- 목록 응답은 한 줄 요약 `{ id, slug, title, period, published, sortOrder, updatedAt }` (태그·이미지 없음), 상세·생성·수정 응답은 요청 예시의 값 전부 + `id, published, sortOrder, createdAt, updatedAt`
+- 목록 응답은 한 줄 요약 `{ id, slug, title, period, coverUrl, stack, published, sortOrder, updatedAt }` (이미지 목록 없음 — 표의 썸네일·기술 태그용으로 `coverUrl`·`stack`은 T13-1에서 추가). 공개 토글 응답도 같은 모양, 상세·생성·수정 응답은 요청 예시의 값 전부 + `id, published, sortOrder, createdAt, updatedAt`
 - 생성: 항상 **비공개**, 순서는 맨 뒤(가장 큰 순서 + 1). 요청의 `published`는 생성 때 쓰지 않음 — 공개는 `PATCH .../visibility`로
 - 전체 수정: 태그·이미지는 보낸 목록으로 통째로 교체(빠진 이미지는 삭제). 공개 여부·순서는 바뀌지 않음
 - 공개 토글 응답: 한 줄 요약
