@@ -1,0 +1,218 @@
+/* 프로젝트 작성·수정 — 시안 v2-09 (왼쪽 내용 카드 + 오른쪽 400px 카드) */
+.title {
+  font-size: var(--fs-admin-h1);
+  line-height: var(--admin-control-height);
+}
+
+.headerWrap {
+  display: grid;
+  gap: 4px;
+}
+
+.save,
+.secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 134px;
+  min-height: var(--admin-control-height);
+  padding: 0 28px;
+  border-radius: var(--radius-pill);
+}
+
+.save {
+  background: var(--accent);
+  color: var(--bg);
+  font-weight: 600;
+}
+
+.save:hover {
+  filter: brightness(1.08);
+}
+
+.save[aria-disabled='true'] {
+  cursor: progress;
+  opacity: 0.75;
+}
+
+.secondary {
+  border: 1px solid var(--glass-border);
+  background: var(--bg-elev);
+  font-weight: 500;
+}
+
+.secondary:hover {
+  background: var(--surface);
+}
+
+.back {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  min-height: 32px;
+  color: var(--text-sub);
+  font-size: var(--fs-admin-label);
+}
+
+.back:hover {
+  color: var(--text);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.dirty {
+  color: var(--accent);
+  font-size: var(--fs-admin-label);
+}
+
+.ok,
+.error {
+  font-size: var(--fs-admin-label);
+}
+
+.ok:not(:empty),
+.error:not(:empty) {
+  margin-top: 12px;
+  padding: 12px 16px;
+  border: 1px solid currentcolor;
+  border-radius: var(--radius-control);
+  background: var(--bg-elev);
+}
+
+.ok {
+  color: var(--ok);
+}
+
+.error {
+  color: var(--danger);
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 400px;
+  align-items: start;
+  gap: var(--admin-gap);
+  margin-top: var(--admin-gap);
+}
+
+.mainCard,
+.sideCard {
+  padding: 28px;
+}
+
+.fields {
+  display: grid;
+  gap: 24px;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.side {
+  display: grid;
+  gap: 16px;
+}
+
+.sideRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.sideTitle {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.sideNote {
+  color: var(--text-sub);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.sideError {
+  color: var(--danger);
+  font-size: var(--fs-admin-label);
+}
+
+.divider {
+  border: 0;
+  border-top: 1px solid var(--line);
+}
+
+.imagePlaceholder {
+  display: grid;
+  place-items: center;
+  gap: 8px;
+  min-height: 160px;
+  margin-block: 12px 8px;
+  padding: 16px;
+  border: 1px dashed var(--glass-border);
+  border-radius: 16px;
+  color: var(--text-sub);
+  font-size: var(--fs-admin-label);
+  text-align: center;
+}
+
+.cover {
+  width: 100%;
+  max-height: 180px;
+  border-radius: 10px;
+  object-fit: cover;
+}
+
+.delete {
+  justify-self: start;
+  min-height: 44px;
+  margin-top: 16px;
+  color: var(--danger);
+  font-size: 14px;
+}
+
+.delete:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.notice {
+  display: grid;
+  justify-items: start;
+  gap: 12px;
+  margin-top: var(--admin-gap);
+  padding: 28px;
+  color: var(--text-sub);
+}
+
+.retry {
+  min-height: 44px;
+  padding: 0 20px;
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-pill);
+  color: var(--text);
+}
+
+.loading {
+  margin-top: var(--admin-gap);
+  color: var(--text-sub);
+}
+
+@media (max-width: 1279px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .mainCard,
+  .sideCard {
+    padding: 20px 16px;
+  }
+}

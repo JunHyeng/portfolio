@@ -44,6 +44,15 @@ describe('반영 안 된 변경 목록', () => {
     expect(storage.getItem('akin-admin-pending')).toBeNull();
   });
 
+  it('수정은 프로젝트마다 한 줄(새 제목으로), 삭제하면 수정 기록도 빠진다', () => {
+    const store = createPendingStore(() => memoryStorage());
+    store.addEdit(2, 'Old');
+    store.addEdit(2, 'New');
+    expect(store.list().map((c) => c.label)).toEqual(['New 수정']);
+    store.addDelete(2, 'New');
+    expect(store.list().map((c) => c.label)).toEqual(['New 삭제']);
+  });
+
   it('바뀌면 구독자에게 알린다', () => {
     const store = createPendingStore(() => memoryStorage());
     let calls = 0;

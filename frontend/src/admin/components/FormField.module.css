@@ -1,0 +1,78 @@
+/* 관리자 입력칸 공통 — 시안 v2-09 (라벨 13px, 입력창 --surface 계열, 높이 48px) */
+.field {
+  display: grid;
+  align-content: start; /* 옆 칸에 도움말·오류가 있어 줄이 길어져도 입력칸은 위에 붙어 있게 */
+  gap: 8px;
+  min-width: 0;
+}
+
+.labelRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 12px;
+}
+
+.label {
+  color: var(--text-sub);
+  font-size: var(--fs-admin-label);
+  font-weight: 500;
+}
+
+.required {
+  font-weight: 400;
+}
+
+.count {
+  color: var(--text-sub);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.over {
+  color: var(--danger);
+  font-weight: 600;
+}
+
+.input,
+.textarea {
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-control);
+  background: var(--bg-elev);
+  color: var(--text);
+  font-size: var(--fs-admin-body);
+}
+
+.input {
+  height: var(--admin-control-height);
+  padding: 0 14px;
+}
+
+.input::placeholder,
+.textarea::placeholder {
+  color: var(--text-sub);
+}
+
+.input:hover,
+.textarea:hover {
+  border-color: var(--glass-border);
+}
+
+.input[aria-invalid='true'],
+.textarea[aria-invalid='true'] {
+  border-color: var(--danger);
+}
+
+.hint {
+  color: var(--text-sub);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.error {
+  color: var(--danger);
+  font-size: var(--fs-admin-label);
+  line-height: 1.5;
+}

@@ -6,6 +6,7 @@ import AdminLayout from './layout/AdminLayout';
 import ComingSoonPage from './pages/ComingSoonPage';
 import DashboardPage from './pages/DashboardPage';
 import LoginPage from './pages/LoginPage';
+import ProjectEditPage from './pages/ProjectEditPage';
 import ProjectListPage from './pages/ProjectListPage';
 import { createQueryClient } from './queryClient';
 import { useNoIndex } from './useAdminMeta';
@@ -27,10 +28,7 @@ export default function AdminApp() {
           <Route element={<AdminLayout />}>
             <Route index element={<DashboardPage />} />
             <Route path="projects" element={<ProjectListPage />} />
-            <Route
-              path="projects/*"
-              element={<ComingSoonPage title="프로젝트 작성·수정" task="T13-2" />}
-            />
+            <Route path="projects/:id" element={<ProjectEditPage />} />
             <Route path="profile" element={<ComingSoonPage title="프로필" task="T14-1" />} />
             <Route path="careers" element={<ComingSoonPage title="경력·자격증" task="T14-2" />} />
             <Route path="skills" element={<ComingSoonPage title="기술 스택" task="T14-3" />} />

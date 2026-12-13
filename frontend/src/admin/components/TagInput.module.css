@@ -1,0 +1,76 @@
+.box {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.tags {
+  display: contents;
+}
+
+/* 시안 v2-09 기술 알약 */
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  min-height: 40px;
+  padding: 0 4px 0 16px;
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-pill);
+  background: var(--bg-elev);
+  font-size: var(--fs-admin-label);
+}
+
+.remove {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  color: var(--text-sub);
+  font-size: 16px;
+}
+
+.remove:hover {
+  background: var(--surface);
+  color: var(--text);
+}
+
+.addRow {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.input {
+  width: 132px;
+  min-height: 40px;
+  padding: 0 16px;
+  border: 1px dashed var(--glass-border);
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--text);
+  font-size: var(--fs-admin-label);
+}
+
+.input::placeholder {
+  color: var(--text);
+}
+
+.input:focus {
+  border-style: solid;
+}
+
+.input[aria-invalid='true'] {
+  border-color: var(--danger);
+}
+
+.addButton {
+  min-height: 40px;
+  padding: 0 14px;
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+  font-size: var(--fs-admin-label);
+}

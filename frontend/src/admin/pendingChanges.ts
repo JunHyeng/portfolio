@@ -24,6 +24,8 @@ export type PendingStore = {
   addOrder(): void;
   /** 공개 토글 — before: 바꾸기 전 값, after: 바꾼 값 */
   addVisibility(id: number, title: string, before: boolean, after: boolean): void;
+  /** 내용 수정 (공개된 프로젝트만 — 비공개는 사이트에 안 보이므로 부르는 쪽에서 거름). 제목이 바뀌면 새 제목으로 */
+  addEdit(id: number, title: string): void;
   /** 삭제 — 같은 프로젝트의 공개 토글 기록은 뺀다 */
   addDelete(id: number, title: string): void;
   clear(): void;
@@ -73,8 +75,13 @@ export function createPendingStore(getStorage: () => Storage | null): PendingSto
       }
       write([...without(key), { key, label: `${title} ${after ? '공개' : '비공개'}`, from }]);
     },
+    addEdit(id, title) {
+      const key = `edit:${id}`;
+      write([...without(key), { key, label: `${title} 수정` }]);
+    },
     addDelete(id, title) {
-      write([...without(`visibility:${id}`), { key: `delete:${id}`, label: `${title} 삭제` }]);
+      const others = without(`visibility:${id}`).filter((change) => change.key !== `edit:${id}`);
+      write([...others, { key: `delete:${id}`, label: `${title} 삭제` }]);
     },
     clear() {
       if (read().length > 0) write([]);

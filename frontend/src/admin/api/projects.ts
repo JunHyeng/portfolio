@@ -88,3 +88,58 @@ export function useDeleteProject() {
         .map((project, index) => ({ ...project, sortOrder: index + 1 })),
   );
 }
+
+/** 이미지 한 장 (3-9) — 대체 텍스트 필수 */
+export type ProjectImage = { url: string; alt: string };
+
+/** 생성·수정 요청 본문 (3-9 ProjectSaveRequest) — published는 보내지 않음(공개는 PATCH) */
+export type ProjectSaveBody = {
+  slug: string;
+  title: string;
+  summary: string;
+  period: string;
+  team: string;
+  role: string;
+  stack: string[];
+  coverUrl: string | null;
+  images: ProjectImage[];
+  problem: string;
+  contributions: string;
+  troubleshooting: string;
+  results: string;
+  githubUrl: string | null;
+  demoUrl: string | null;
+};
+
+/** GET /api/admin/projects/{id} 상세 */
+export type ProjectDetail = ProjectSaveBody & {
+  id: number;
+  published: boolean;
+  sortOrder: number;
+  createdAt: string;
+  updatedAt: string;
+};
+
+export const projectQueryKey = (id: number) => ['projects', id] as const;
+
+/** 프로젝트 하나 (수정 화면) */
+export function useProject(id: number | null) {
+  return useQuery({
+    queryKey: projectQueryKey(id ?? 0),
+    queryFn: ({ signal }) => apiRequest<ProjectDetail>(`/api/admin/projects/${id}`, { signal }),
+    enabled: id !== null,
+  });
+}
+
+/** 저장 — id가 없으면 생성(POST, 201) / 있으면 전체 수정(PUT). 끝나면 목록·상세를 다시 받음 */
+export function useSaveProject() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: ({ id, body }: { id: number | null; body: ProjectSaveBody }) =>
+      id === null
+        ? apiRequest<ProjectDetail>('/api/admin/projects', { method: 'POST', json: body })
+        : apiRequest<ProjectDetail>(`/api/admin/projects/${id}`, { method: 'PUT', json: body }),
+    onSuccess: (saved) => queryClient.setQueryData(projectQueryKey(saved.id), saved),
+    onSettled: () => queryClient.invalidateQueries({ queryKey: projectsQueryKey }),
+  });
+}
