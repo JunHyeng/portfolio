@@ -42,6 +42,7 @@ tags: [개발, API, 백엔드]
 | `SLUG_DUPLICATED` | 409 | 생성·수정하려는 slug를 다른 프로젝트가 씀 (메시지에 slug 포함, 수정 땐 자기 자신 제외) |
 | `PROFILE_NOT_FOUND` | 404 | 프로필 행이 없음 (V1이 넣으므로 정상이면 안 생김 — DB 초기화 확인) (T10-1) |
 | `CAREER_NOT_FOUND` · `CERTIFICATE_NOT_FOUND` | 404 | 수정·삭제할 경력 / 자격증·학력 id가 없음 (T10-2) |
+| `SKILL_NOT_FOUND` · `LINK_NOT_FOUND` | 404 | 수정·삭제할 기술 / 링크 id가 없음 (T10-3) |
 
 ## 공개 API (인증 없음)
 | 메서드 | 경로 | 설명 |
@@ -125,10 +126,11 @@ tags: [개발, API, 백엔드]
 - 검증: `nameKo`(1~50)·`nameEn`(1~100)·`title`(1~100)·`email`(형식 `이름@도메인.끝`, 255자) 필수 / `tagline` 200자 · `summary` 2,000자 / `photoUrl`·`resumeUrl`은 http(s), 500자, 비우면 `null` / 문구·소개를 비우면 `""`
 - 사진·이력서 파일은 업로드 API(T11-2)로 받은 주소를 넣음
 
-### 경력·자격증 공통 (T10-2 ✅ — 기술·링크(T10-3)도 같은 모양)
+### 경력·자격증·기술·링크 공통 (T10-2 ✅ · T10-3 ✅)
 - `GET` 목록(순서대로, 상세 조회 주소는 없음 — 목록에서 인라인 편집) · `POST` 생성 **201** + `Location`, 맨 뒤에 · `PUT /{id}` 수정(순서 그대로) · `DELETE /{id}` **204**, 남은 순서 1부터 다시 · `PUT /order` `{ "ids": [...] }` 전체 id를 빠짐없이 한 번씩(아니면 400 "순서 목록에 모든 항목이…")
 - 응답 한 줄 = 저장 값 + `id, sortOrder, updatedAt`
-- 없는 id: `CAREER_NOT_FOUND` / `CERTIFICATE_NOT_FOUND` (404)
+- 없는 id: `CAREER_NOT_FOUND` / `CERTIFICATE_NOT_FOUND` / `SKILL_NOT_FOUND` / `LINK_NOT_FOUND` (404)
+- 주소 칸은 앞뒤 공백 없이 보내야 함 (`http(s)://` 검사가 공백 정리보다 먼저) — 관리자 폼에서 정리해서 보냄
 
 ### 경력 `/api/admin/careers`
 - 본문 `{ company, role, period, description }` — `company`(1~100)·`role`(1~100)·`period`(1~50, 예 "2022.08 – 2023.10") 필수, `description` 1,000자(비우면 `""`)
@@ -136,6 +138,13 @@ tags: [개발, API, 백엔드]
 ### 자격증·학력 `/api/admin/certificates`
 - 본문 `{ name, type, acquiredAt }` — `name`(1~200) 필수, `type`은 `CERTIFICATE`(자격증) / `EDUCATION`(학력)만(대문자, 틀리면 field `type` 400), `acquiredAt` 20자(예 "2022", 비우면 `""`)
 - 목록은 두 종류가 섞인 채 순서대로 — 화면에서 종류별로 나눠 보여 줌
+
+### 기술 `/api/admin/skills`
+- 본문 `{ name, level }` — `name`(1~50) 필수, `level`은 `WORK`(실무) / `PROJECT`(프로젝트) / `LEARNING`(학습 중)만(대문자, 틀리거나 빠지면 field `level` 400)
+- 목록은 세 수준이 섞인 채 순서대로 — 화면에서 수준별로 나눔
+
+### 링크 `/api/admin/links`
+- 본문 `{ label, url }` — `label`(1~50) 필수, `url` 필수·`http(s)://`·500자 (`javascript:`·`mailto:`·주소 안 공백은 400)
 
 ## 업로드
 | 메서드 | 경로 | 설명 |

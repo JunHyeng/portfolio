@@ -24,7 +24,11 @@ public enum ErrorCode {
 
 	// 경력·자격증 (T10-2)
 	CAREER_NOT_FOUND(HttpStatus.NOT_FOUND, "경력을 찾을 수 없습니다."),
-	CERTIFICATE_NOT_FOUND(HttpStatus.NOT_FOUND, "자격증·학력을 찾을 수 없습니다.");
+	CERTIFICATE_NOT_FOUND(HttpStatus.NOT_FOUND, "자격증·학력을 찾을 수 없습니다."),
+
+	// 기술·링크 (T10-3)
+	SKILL_NOT_FOUND(HttpStatus.NOT_FOUND, "기술을 찾을 수 없습니다."),
+	LINK_NOT_FOUND(HttpStatus.NOT_FOUND, "링크를 찾을 수 없습니다.");
 
 	private final HttpStatus status;
 	private final String message;
