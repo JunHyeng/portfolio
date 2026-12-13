@@ -40,6 +40,7 @@ tags: [개발, API, 백엔드]
 |---|---|---|
 | `PROJECT_NOT_FOUND` | 404 | 상세·수정·공개 토글·삭제할 id가 없음 |
 | `SLUG_DUPLICATED` | 409 | 생성·수정하려는 slug를 다른 프로젝트가 씀 (메시지에 slug 포함, 수정 땐 자기 자신 제외) |
+| `PROFILE_NOT_FOUND` | 404 | 프로필 행이 없음 (V1이 넣으므로 정상이면 안 생김 — DB 초기화 확인) (T10-1) |
 
 ## 공개 API (인증 없음)
 | 메서드 | 경로 | 설명 |
@@ -116,6 +117,12 @@ tags: [개발, API, 백엔드]
 | 자격증·학력 | `/api/admin/certificates` | 위와 동일 |
 | 기술 | `/api/admin/skills` | 위와 동일 |
 | 링크 | `/api/admin/links` | 위와 동일 |
+
+### 프로필 (T10-1 ✅)
+- `GET /api/admin/profile` → `{ nameKo, nameEn, title, tagline, summary, email, photoUrl, resumeUrl, updatedAt }` (id 없음)
+- `PUT /api/admin/profile` 본문은 위에서 `updatedAt`을 뺀 값 → 200 + 같은 모양. 만들기·지우기 없음 (POST는 405)
+- 검증: `nameKo`(1~50)·`nameEn`(1~100)·`title`(1~100)·`email`(형식 `이름@도메인.끝`, 255자) 필수 / `tagline` 200자 · `summary` 2,000자 / `photoUrl`·`resumeUrl`은 http(s), 500자, 비우면 `null` / 문구·소개를 비우면 `""`
+- 사진·이력서 파일은 업로드 API(T11-2)로 받은 주소를 넣음
 
 ## 업로드
 | 메서드 | 경로 | 설명 |

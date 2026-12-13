@@ -17,7 +17,10 @@ public enum ErrorCode {
 
 	// 프로젝트 (T9-2)
 	PROJECT_NOT_FOUND(HttpStatus.NOT_FOUND, "프로젝트를 찾을 수 없습니다."),
-	SLUG_DUPLICATED(HttpStatus.CONFLICT, "이미 쓰고 있는 slug입니다.");
+	SLUG_DUPLICATED(HttpStatus.CONFLICT, "이미 쓰고 있는 slug입니다."),
+
+	// 프로필 (T10-1) — 행은 V1이 넣으므로, 없으면 DB 초기화 문제
+	PROFILE_NOT_FOUND(HttpStatus.NOT_FOUND, "프로필 정보가 없습니다. DB 초기 데이터를 확인해 주세요.");
 
 	private final HttpStatus status;
 	private final String message;

@@ -1,5 +1,13 @@
 package com.akin.portfolio.domain.project.dto;
 
+import static com.akin.portfolio.global.common.InputRules.OPTIONAL_URL_PATTERN;
+import static com.akin.portfolio.global.common.InputRules.URL_MAX;
+import static com.akin.portfolio.global.common.InputRules.URL_MESSAGE;
+import static com.akin.portfolio.global.common.InputRules.URL_PATTERN;
+import static com.akin.portfolio.global.common.InputRules.URL_SIZE_MESSAGE;
+import static com.akin.portfolio.global.common.InputRules.text;
+import static com.akin.portfolio.global.common.InputRules.url;
+
 import com.akin.portfolio.domain.project.ProjectContent;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotBlank;
@@ -38,7 +46,7 @@ public record ProjectSaveRequest(
 		List<@NotBlank(message = "빈 기술 태그는 넣을 수 없습니다.")
 				@Size(max = 50, message = "기술 태그는 50자 이하로 입력해 주세요.") String> stack,
 
-		@Size(max = 500, message = "주소는 500자 이하로 입력해 주세요.")
+		@Size(max = URL_MAX, message = URL_SIZE_MESSAGE)
 		@Pattern(regexp = OPTIONAL_URL_PATTERN, message = URL_MESSAGE)
 		String coverUrl,
 
@@ -57,27 +65,23 @@ public record ProjectSaveRequest(
 		@Size(max = MARKDOWN_MAX, message = MARKDOWN_MESSAGE)
 		String results,
 
-		@Size(max = 500, message = "주소는 500자 이하로 입력해 주세요.")
+		@Size(max = URL_MAX, message = URL_SIZE_MESSAGE)
 		@Pattern(regexp = OPTIONAL_URL_PATTERN, message = URL_MESSAGE)
 		String githubUrl,
 
-		@Size(max = 500, message = "주소는 500자 이하로 입력해 주세요.")
+		@Size(max = URL_MAX, message = URL_SIZE_MESSAGE)
 		@Pattern(regexp = OPTIONAL_URL_PATTERN, message = URL_MESSAGE)
 		String demoUrl) {
 
 	/** 영문 소문자·숫자를 하이픈 하나로 이음 (앞뒤·연속 하이픈 안 됨) */
 	public static final String SLUG_PATTERN = "^[a-z0-9]+(-[a-z0-9]+)*$";
-	/** http(s) 주소. 비어 있어도 됨 */
-	static final String OPTIONAL_URL_PATTERN = "^(https?://\\S+)?$";
-	static final String URL_PATTERN = "^https?://\\S+$";
-	static final String URL_MESSAGE = "http:// 또는 https:// 로 시작하는 주소를 입력해 주세요.";
 	static final int MARKDOWN_MAX = 20_000;
 	static final String MARKDOWN_MESSAGE = "본문은 20,000자 이하로 입력해 주세요.";
 
 	/** 이미지 1장 — alt는 화면 읽기 프로그램용이라 필수 (3-10 접근성) */
 	public record ImageRequest(
 			@NotBlank(message = "이미지 주소를 입력해 주세요.")
-			@Size(max = 500, message = "주소는 500자 이하로 입력해 주세요.")
+			@Size(max = URL_MAX, message = URL_SIZE_MESSAGE)
 			@Pattern(regexp = URL_PATTERN, message = URL_MESSAGE)
 			String url,
 
@@ -97,13 +101,5 @@ public record ProjectSaveRequest(
 				stack == null ? List.of() : stack.stream().map(String::strip).toList(),
 				images == null ? List.of()
 						: images.stream().map(image -> new ProjectContent.Image(image.url(), image.alt().strip())).toList());
-	}
-
-	private static String text(String value) {
-		return value == null ? "" : value.strip();
-	}
-
-	private static String url(String value) {
-		return value == null || value.isBlank() ? null : value.strip();
 	}
 }
