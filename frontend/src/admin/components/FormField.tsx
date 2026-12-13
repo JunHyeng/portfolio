@@ -20,6 +20,8 @@ type Props = {
   inputRef?: (node: HTMLElement | null) => void;
   /** 여러 줄 입력(textarea) 줄 수 — 주면 textarea */
   rows?: number;
+  /** 잠금 (예: 재직 중이면 종료 칸) — 한 줄 입력만 */
+  disabled?: boolean;
 };
 
 /**
@@ -40,6 +42,7 @@ export default function FormField({
   spellCheck,
   inputRef,
   rows,
+  disabled,
 }: Props) {
   const id = useId();
   const hintId = `${id}-hint`;
@@ -84,6 +87,7 @@ export default function FormField({
           id={id}
           className={styles.input}
           type={type}
+          disabled={disabled}
           value={value}
           onChange={(event) => onChange(event.target.value)}
           placeholder={placeholder}

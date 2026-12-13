@@ -1,0 +1,86 @@
+/* 목록 + 옆 패널 — 시안 v2-15 (왼쪽 목록 카드, 오른쪽 466px 패널) */
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: var(--admin-gap);
+}
+
+.add {
+  min-height: var(--admin-control-height);
+  padding: 0 28px;
+  border-radius: var(--radius-pill);
+  background: var(--accent);
+  color: var(--bg);
+  font-weight: 600;
+}
+
+.add:hover {
+  filter: brightness(1.08);
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: var(--admin-gap);
+  margin-top: var(--admin-gap);
+}
+
+@media (min-width: 1280px) {
+  .withPanel {
+    grid-template-columns: minmax(0, 1fr) 466px;
+  }
+}
+
+.panel {
+  padding: 24px;
+}
+
+.hint {
+  margin-bottom: 16px;
+  color: var(--text-sub);
+  font-size: 12px;
+}
+
+.message {
+  display: grid;
+  justify-items: start;
+  gap: 12px;
+  padding: 24px 12px;
+  color: var(--text-sub);
+}
+
+.retry {
+  min-height: 44px;
+  padding: 0 20px;
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-pill);
+  color: var(--text);
+}
+
+.ok,
+.error {
+  font-size: var(--fs-admin-label);
+}
+
+.ok:not(:empty),
+.error:not(:empty) {
+  margin-top: 12px;
+}
+
+.ok {
+  color: var(--ok);
+}
+
+.error {
+  color: var(--danger);
+}
+
+@media (max-width: 480px) {
+  .panel {
+    padding: 16px 12px;
+  }
+}

@@ -1,0 +1,164 @@
+/* 순서 바꾸는 카드 목록 — 시안 v2-15 (글래스 줄 카드, 고친 카드는 보라 테두리) */
+.list {
+  display: grid;
+  gap: 16px;
+}
+
+.card {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 8px 12px;
+  padding: 18px 20px 18px 8px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--bg-elev);
+}
+
+.selected {
+  border-color: var(--accent);
+  background: var(--brand);
+}
+
+.dragging {
+  z-index: 1;
+  outline: 1px solid var(--accent);
+  background: var(--brand);
+}
+
+.order {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.handle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 44px;
+  border-radius: 8px;
+  color: var(--text-sub);
+  cursor: grab;
+  touch-action: none;
+}
+
+.handle:hover,
+.arrow:hover {
+  background: var(--surface);
+  color: var(--text);
+}
+
+.dragging .handle {
+  cursor: grabbing;
+}
+
+.arrows {
+  display: grid;
+  gap: 2px;
+}
+
+/* 끌기 대신 한 칸 이동 (WCAG 2.5.7) — 누름 영역 24px 이상 (2.5.8) */
+.arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 24px;
+  border-radius: 6px;
+  color: var(--text-sub);
+  font-size: 10px;
+}
+
+.arrow[aria-disabled='true'] {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.content {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+  padding-top: 8px;
+}
+
+.titleRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 16px;
+  font-weight: 400;
+}
+
+.title {
+  font-size: 18px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.badge {
+  color: var(--accent);
+  font-size: var(--fs-admin-label);
+}
+
+.meta {
+  color: var(--text-sub);
+  font-size: var(--fs-admin-label);
+  font-variant-numeric: tabular-nums;
+}
+
+.body {
+  color: var(--text-sub);
+  font-size: var(--fs-admin-label);
+  line-height: 1.6;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+.actions {
+  display: flex;
+  gap: 2px;
+}
+
+.edit,
+.delete {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 10px;
+  border-radius: 8px;
+  font-size: var(--fs-admin-label);
+}
+
+.edit {
+  color: var(--accent);
+}
+
+.delete {
+  color: var(--text-sub);
+}
+
+.edit:hover,
+.delete:hover {
+  background: var(--surface);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.delete:hover {
+  color: var(--danger);
+}
+
+/* 좁으면 [수정]·[삭제]를 내용 아래로 */
+@media (max-width: 640px) {
+  .card {
+    grid-template-columns: auto minmax(0, 1fr);
+    padding-right: 12px;
+  }
+
+  .actions {
+    grid-column: 2;
+  }
+}

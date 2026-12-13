@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { Navigate, Route, Routes } from 'react-router';
 import RequireAuth from './auth/RequireAuth';
 import AdminLayout from './layout/AdminLayout';
+import CareersPage from './pages/CareersPage';
 import ComingSoonPage from './pages/ComingSoonPage';
 import DashboardPage from './pages/DashboardPage';
 import LoginPage from './pages/LoginPage';
@@ -31,7 +32,7 @@ export default function AdminApp() {
             <Route path="projects" element={<ProjectListPage />} />
             <Route path="projects/:id" element={<ProjectEditPage />} />
             <Route path="profile" element={<ProfilePage />} />
-            <Route path="careers" element={<ComingSoonPage title="경력·자격증" task="T14-2" />} />
+            <Route path="careers" element={<CareersPage />} />
             <Route path="skills" element={<ComingSoonPage title="기술 스택" task="T14-3" />} />
             <Route path="links" element={<ComingSoonPage title="링크" task="T14-3" />} />
             <Route path="*" element={<Navigate to="/admin" replace />} />

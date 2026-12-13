@@ -1,0 +1,58 @@
+/* 옆 패널 폼 — 시안 v2-15 ([취소] 글래스 / [저장] 보라, 둘 다 둥근 버튼) */
+.form {
+  display: grid;
+  gap: 20px;
+}
+
+.error {
+  color: var(--danger);
+  font-size: var(--fs-admin-label);
+}
+
+.error:empty,
+.dirty:empty {
+  display: none;
+}
+
+.dirty {
+  color: var(--accent);
+  font-size: var(--fs-admin-label);
+}
+
+.actions {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.cancel,
+.save {
+  min-height: var(--admin-control-height);
+  border-radius: var(--radius-pill);
+  font-weight: 600;
+}
+
+.cancel {
+  border: 1px solid var(--glass-border);
+  background: var(--surface);
+  color: var(--text);
+}
+
+.cancel:hover {
+  border-color: var(--text-sub);
+}
+
+.save {
+  background: var(--accent);
+  color: var(--bg);
+}
+
+.save:hover {
+  filter: brightness(1.08);
+}
+
+.save[aria-disabled='true'] {
+  cursor: progress;
+  opacity: 0.75;
+}

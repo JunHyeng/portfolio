@@ -65,6 +65,13 @@
   border-color: var(--danger);
 }
 
+.input:disabled {
+  border-style: dashed;
+  background: transparent;
+  color: var(--text-sub);
+  cursor: not-allowed;
+}
+
 .plainTextarea {
   padding: 12px 14px;
   line-height: 1.65;
