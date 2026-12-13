@@ -14,8 +14,12 @@ const ALT_START = -12;
  * timeScale 부호를 바꾸는 대신 매 프레임 위치를 더해 감싼다(wrap):
  * 무한 반복 tween은 거꾸로 돌리면 시작점에서 멈추기 때문.
  * 섹션이 화면에 있을 때만 돌고, 모션 축소면 CSS 정지 배치 그대로 둔다.
+ * pausedRef가 true면(마우스 올림·포커스·멈춤 버튼, Q-03) 속도를 0.35초 느낌으로 줄여 그 자리에 멈춘다.
  */
-export default function useMarqueeMotion(sectionRef: RefObject<HTMLElement | null>) {
+export default function useMarqueeMotion(
+  sectionRef: RefObject<HTMLElement | null>,
+  pausedRef: RefObject<boolean>,
+) {
   useGSAP(
     () => {
       const section = sectionRef.current!;
@@ -31,10 +35,15 @@ export default function useMarqueeMotion(sectionRef: RefObject<HTMLElement | nul
         let target = 1; // 1: 아래로 스크롤 중, -1: 위로
         let dir = 1; // target을 부드럽게 따라가는 실제 방향(-1 ~ 1)
         let travel = 0; // 지금까지 흐른 거리 (px)
+        let pace = 1; // 멈춤(0) ~ 흐름(1), pausedRef를 부드럽게 따라감
 
         const tick = (_time: number, deltaMs: number) => {
-          dir += (target - dir) * Math.min(1, deltaMs / TURN_MS);
-          travel += dir * SPEED * (deltaMs / 1000);
+          const ease = Math.min(1, deltaMs / TURN_MS);
+          const paused = pausedRef.current;
+          dir += (target - dir) * ease;
+          pace += ((paused ? 0 : 1) - pace) * ease;
+          if (paused && pace < 0.05) pace = 0; // 약 1초 안에 완전히 멈춤
+          travel += dir * pace * SPEED * (deltaMs / 1000);
           setters.forEach((set, i) => {
             const moved = (travel / widths[i]) * 100;
             // 짝수 줄은 왼쪽(-), 홀수 줄은 오른쪽(+)으로

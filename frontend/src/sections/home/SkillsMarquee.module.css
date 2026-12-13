@@ -4,11 +4,57 @@
   overflow: hidden;
 }
 
-.label {
+/* 라벨 + 오른쪽 Pause/Play 버튼 (Q-03) */
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
   max-width: var(--content-max);
-  margin: 0 auto 32px;
+  margin: 0 auto 24px;
   padding: 0 var(--gutter);
   box-sizing: content-box;
+}
+
+.toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 20px;
+  border: 1px solid var(--text-sub);
+  border-radius: var(--radius-pill);
+  background: transparent;
+  font-family: var(--font-sans);
+  font-size: var(--fs-meta);
+  font-weight: 600;
+  letter-spacing: var(--ls-meta);
+  color: var(--text);
+  cursor: pointer;
+  transition:
+    border-color 0.3s ease,
+    color 0.3s ease;
+}
+
+.toggle:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.icon {
+  font-size: 0.8em;
+  line-height: 1;
+}
+
+/* 모션 축소면 띠가 처음부터 멈춰 있어 멈출 것이 없음 */
+@media (prefers-reduced-motion: reduce) {
+  .toggle {
+    display: none;
+  }
+}
+
+.label {
   font-family: var(--font-sans);
   font-size: var(--fs-hero-meta);
   font-weight: 600;

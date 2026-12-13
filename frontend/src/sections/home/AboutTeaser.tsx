@@ -4,12 +4,16 @@ import { gsap, useGSAP } from '../../lib/gsap';
 import type { Profile } from '../../types/content';
 import styles from './AboutTeaser.module.css';
 
+/** 스크롤 전 단어 불투명도 (Q-05: 배경 위 큰 글자 대비 3:1 이상이 되는 값) */
+const START_OPACITY = 0.4;
+
 type AboutTeaserProps = {
   profile: Profile;
 };
 
 /**
- * 메인 About 요약 — I-06 텍스트 채움: 스크롤에 맞춰 문장이 단어 순서대로 흐림(0.2) → 선명(1).
+ * 메인 About 요약 — I-06 텍스트 채움: 스크롤에 맞춰 문장이 단어 순서대로 흐림(0.4) → 선명(1).
+ * 시작값 0.4: 흐린 상태로 보이는 동안에도 큰 글자 대비 3:1 이상 (Q-05, 0.2였을 땐 1.7:1).
  * 문장이 화면 아래 85%에 들어올 때 시작해, 문장 끝이 화면 50%에 오면 다 채워진다.
  * 모션 축소면 처음부터 선명하게 둔다.
  */
@@ -23,7 +27,7 @@ export default function AboutTeaser({ profile }: AboutTeaserProps) {
       mm.add('(prefers-reduced-motion: no-preference)', () => {
         gsap.fromTo(
           lead.querySelectorAll('[data-fill-word]'),
-          { opacity: 0.2 },
+          { opacity: START_OPACITY },
           {
             opacity: 1,
             ease: 'none',
