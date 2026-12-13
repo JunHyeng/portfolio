@@ -6,6 +6,9 @@ spring:
     # 메모리 DB 기본 계정 (외부에서 접속할 수 없는 개발용이라 비밀값 아님)
     username: sa
     password: ""
+  flyway:
+    # 테이블(db/migration) + 개발용 샘플 데이터(db/dev/R__dev_sample_data.sql) — 샘플은 dev에서만
+    locations: classpath:db/migration,classpath:db/dev
 
 logging:
   level:
