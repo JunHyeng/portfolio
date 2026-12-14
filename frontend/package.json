@@ -12,7 +12,8 @@
     "format:check": "prettier --check .",
     "preview": "vite preview",
     "test": "vitest run",
-    "qa:responsive": "node scripts/qa/responsive.mjs"
+    "qa:responsive": "node scripts/qa/responsive.mjs",
+    "qa:a11y": "node scripts/qa/a11y.mjs"
   },
   "dependencies": {
     "@dnd-kit/core": "^6.3.1",
