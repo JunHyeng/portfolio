@@ -57,3 +57,12 @@ tasks.named('bootJar') {
 tasks.named('jar') {
 	enabled = false
 }
+
+// 관리자 비밀번호 해시 스크립트(scripts/hash-password.sh)가 쓸 BCrypt 라이브러리 경로 — 프로젝트와 같은 버전 (T15-2)
+tasks.register('printHashClasspath') {
+	def jars = configurations.runtimeClasspath
+	doLast {
+		println jars.files.findAll { it.name.startsWith('spring-security-crypto') || it.name.startsWith('commons-logging') }
+				.join(File.pathSeparator)
+	}
+}
