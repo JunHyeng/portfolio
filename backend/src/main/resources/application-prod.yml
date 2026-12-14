@@ -8,6 +8,10 @@ spring:
     url: ${DB_URL}
     username: ${DB_USERNAME}
     password: ${DB_PASSWORD}
+    hikari:
+      # 동시에 여는 DB 연결 수 (기본 10 → 5). Aiven 무료 DB는 연결 수 한도가 작고
+      # Render 무료 서버도 메모리가 작음. 관리자 1명 + 방문 기록 정도라 5개면 충분 (T15-1)
+      maximum-pool-size: 5
   h2:
     console:
       # 운영에서는 H2 콘솔을 절대 켜지 않는다 (기본값도 false지만 명시)
