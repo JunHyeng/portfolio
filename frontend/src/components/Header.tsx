@@ -1,54 +1,23 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink } from 'react-router';
+import useHideOnScroll from '../hooks/useHideOnScroll';
 import GlassCard from './ui/GlassCard';
 import styles from './Header.module.css';
 
 // 전역 헤더 — 둥근 글래스 바 + 메뉴 3개 (docs 1-4 전역 요소, 3-3 Header)
-// 스크롤 숨김은 일단 간단한 JS로 처리 (GSAP 적용은 이후 작업)
+// 스크롤 숨김은 useHideOnScroll (관리자 위쪽 막대와 공용)
 const navItems = [
   { to: '/about', label: 'About' },
   { to: '/projects', label: 'Projects' },
   { to: '/contact', label: 'Contact' },
 ];
 
-/** 이 거리(px)보다 위에서는 항상 헤더를 보여 준다 */
-const SHOW_ZONE = 80;
-/** 이 거리(px) 이상 움직였을 때만 방향을 판단 (작은 떨림 무시) */
-const DELTA = 6;
-
 export default function Header() {
-  const [hidden, setHidden] = useState(false);
+  const hidden = useHideOnScroll();
   const [menuOpen, setMenuOpen] = useState(false);
   const headerRef = useRef<HTMLElement>(null);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const overlayRef = useRef<HTMLDivElement>(null);
-
-  // 스크롤 내리면 숨기고, 올리면 다시 보이기
-  useEffect(() => {
-    let lastY = window.scrollY;
-    let ticking = false;
-
-    const update = () => {
-      const y = window.scrollY;
-      if (y < SHOW_ZONE) {
-        setHidden(false);
-      } else if (Math.abs(y - lastY) >= DELTA) {
-        setHidden(y > lastY);
-      }
-      if (Math.abs(y - lastY) >= DELTA || y < SHOW_ZONE) lastY = y;
-      ticking = false;
-    };
-
-    const onScroll = () => {
-      if (!ticking) {
-        ticking = true;
-        requestAnimationFrame(update);
-      }
-    };
-
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
 
   // 모바일 메뉴가 열려 있는 동안 (Q-09)
   // - 뒤 화면 스크롤 막기, 헤더·메뉴 말고는 inert → Tab이 뒤 화면으로 빠져나가지 않음

@@ -182,3 +182,50 @@
     justify-content: flex-start;
   }
 }
+
+/* ── 좁은 화면 위쪽 막대: 사용자 화면 Header처럼 화면 위에 붙어 있다가 스크롤을 내리면 숨고 올리면 보임 ── */
+@media (max-width: 1023px) {
+  .root {
+    /* 막대(높이 68px) 자리 비워 두기 */
+    padding-top: calc(12px + 68px + 12px);
+  }
+
+  .sidebar {
+    position: fixed;
+    top: 12px;
+    left: 12px;
+    right: 12px;
+    z-index: 100;
+    max-height: calc(100vh - 24px);
+    max-height: calc(100dvh - 24px);
+    transition: transform 0.3s ease;
+  }
+
+  .sidebar.hidden {
+    transform: translateY(calc(-100% - 24px));
+  }
+
+  /* 숨은 상태라도 키보드 포커스가 들어오면 다시 보이기 */
+  .sidebar.hidden:focus-within {
+    transform: none;
+  }
+
+  /* 메뉴를 열면 화면 높이만큼 펼친 글래스 판 — 메뉴가 길면 메뉴 영역 안에서만 스크롤 */
+  .sidebar.menuOpen {
+    height: calc(100vh - 24px);
+    height: calc(100dvh - 24px);
+    background: var(--glass-bg), color-mix(in srgb, var(--bg) 85%, transparent);
+  }
+
+  .sidebar.menuOpen .navArea {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sidebar {
+    transition: none;
+  }
+}
