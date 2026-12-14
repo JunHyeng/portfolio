@@ -2,6 +2,7 @@ import { useCallback, useRef, useState } from 'react';
 import { Outlet } from 'react-router';
 import useLenis from '../hooks/useLenis';
 import useRouteFocus from '../hooks/useRouteFocus';
+import useTrackPageView from '../hooks/useTrackPageView';
 import Cursor from './Cursor';
 import PageTransition from './transition/PageTransition';
 import Footer from './Footer';
@@ -28,6 +29,8 @@ export default function RootLayout() {
   // 페이지가 바뀌면 h1로 포커스 + 새 제목 알림 (Q-07)
   const routeAnnouncerRef = useRef<HTMLParagraphElement>(null);
   useRouteFocus(routeAnnouncerRef);
+  // 페이지를 볼 때마다 방문 기록 (TA-4, 보내고 잊기 — 개발 환경·관리자 브라우저는 안 보냄)
+  useTrackPageView();
   const [showIntro, setShowIntro] = useState(initialIntro);
   const hideIntro = useCallback(() => {
     releaseIntro(); // 보통은 이미 보냈지만, 혹시 빠졌어도 Hero가 숨은 채로 남지 않게

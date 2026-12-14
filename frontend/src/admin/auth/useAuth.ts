@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useSyncExternalStore } from 'react';
 import { login as loginRequest } from '../api/auth';
+import { markAdminBrowser } from '../../lib/track';
 import { tokenStore } from './tokenStore';
 
 /**
@@ -21,6 +22,8 @@ export default function useAuth() {
   const login = useCallback(async (username: string, password: string) => {
     const result = await loginRequest(username, password);
     tokenStore.save(result.accessToken, result.expiresIn);
+    // 관리자 브라우저 — 이 브라우저로 사이트를 봐도 방문 기록을 보내지 않음 (TA-4, 3-10 6장)
+    markAdminBrowser();
   }, []);
 
   const logout = useCallback(() => tokenStore.clear(false), []);
