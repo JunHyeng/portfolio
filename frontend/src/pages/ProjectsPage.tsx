@@ -2,6 +2,7 @@ import { useRef } from 'react';
 import BlobBackground, { type Blob } from '../components/ui/BlobBackground';
 import content from '../content/content';
 import usePageMeta from '../hooks/usePageMeta';
+import { projectsMeta } from '../seo/pageMeta';
 import ProjectHoverPreview from '../sections/projects/ProjectHoverPreview';
 import ProjectRow, { EmptyRow } from '../sections/projects/ProjectRow';
 import { emptyRowText, pad2 } from '../sections/projects/projectText';
@@ -20,10 +21,7 @@ const PROJECTS_BLOBS: Blob[] = [
 ];
 
 export default function ProjectsPage() {
-  usePageMeta({
-    title: 'Projects',
-    description: `${profile.nameKo}의 프로젝트 ${projects.length}개 — 역할, 기술 스택, 진행 연도`,
-  });
+  usePageMeta(projectsMeta({ profile, projects }));
   const empty = emptyRowText(projects.length);
   const listRef = useRef<HTMLOListElement>(null);
 

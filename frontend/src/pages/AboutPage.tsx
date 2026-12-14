@@ -3,6 +3,7 @@ import BlobBackground, { type Blob } from '../components/ui/BlobBackground';
 import GlassCard from '../components/ui/GlassCard';
 import content from '../content/content';
 import usePageMeta from '../hooks/usePageMeta';
+import { aboutMeta } from '../seo/pageMeta';
 import AboutIntro from '../sections/about/AboutIntro';
 import EducationCards from '../sections/about/EducationCards';
 import SkillGroups from '../sections/about/SkillGroups';
@@ -31,10 +32,7 @@ const careerItems: TimelineItem[] = careers.map((career) => ({
 }));
 
 export default function AboutPage() {
-  usePageMeta({
-    title: 'About',
-    description: `${profile.nameKo}의 경력·학력·자격증·기술 스택. ${profile.tagline}`,
-  });
+  usePageMeta(aboutMeta(profile));
 
   return (
     <div className={styles.page}>

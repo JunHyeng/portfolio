@@ -14,6 +14,8 @@ import styles from './RootLayout.module.css';
 
 // 첫 화면을 그리기 전에 정해야 사이트가 먼저 번쩍 보이지 않는다
 function initialIntro() {
+  // 빌드 때 프리렌더링(서버)에는 window가 없다 — 커튼 없이 본문만 그린다 (브라우저는 새로 그림, T16-4)
+  if (typeof window === 'undefined') return false;
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const play = shouldPlayIntro(sessionStore(), reduced);
   // 인트로가 없으면 Hero 리빌이 기다릴 필요가 없다

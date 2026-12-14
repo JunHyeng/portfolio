@@ -4,6 +4,7 @@ import BlobBackground, { type Blob } from '../components/ui/BlobBackground';
 import SplitHeading from '../components/ui/SplitHeading';
 import content from '../content/content';
 import usePageMeta from '../hooks/usePageMeta';
+import { contactMeta } from '../seo/pageMeta';
 import { gsap, useGSAP } from '../lib/gsap';
 import EmailCard from '../sections/contact/EmailCard';
 import styles from './ContactPage.module.css';
@@ -28,10 +29,7 @@ const REST_DELAY = 0.45;
  */
 export default function ContactPage() {
   const rootRef = useRef<HTMLElement>(null);
-  usePageMeta({
-    title: 'Contact',
-    description: `채용·협업 제안은 이메일로 연락 주세요 — ${profile.email}`,
-  });
+  usePageMeta(contactMeta(profile));
 
   useGSAP(
     () => {

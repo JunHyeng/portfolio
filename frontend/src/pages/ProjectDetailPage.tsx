@@ -3,6 +3,7 @@ import BlobBackground, { type Blob } from '../components/ui/BlobBackground';
 import GlassCard from '../components/ui/GlassCard';
 import content from '../content/content';
 import usePageMeta from '../hooks/usePageMeta';
+import { projectMeta } from '../seo/pageMeta';
 import ProjectCover from '../sections/projects/ProjectCover';
 import ProjectStory from '../sections/projects/ProjectStory';
 import { nextProject, pad2, startYear } from '../sections/projects/projectText';
@@ -26,7 +27,7 @@ export default function ProjectDetailPage() {
   const index = projects.findIndex((p) => p.slug === slug);
   const found = index < 0 ? null : projects[index];
   // 없는 프로젝트면 null → 아래 NotFoundPage가 제목을 정한다
-  usePageMeta(found && { title: found.title, description: found.summary });
+  usePageMeta(found && projectMeta(found));
   if (index < 0) return <NotFoundPage />;
 
   const project = projects[index];
