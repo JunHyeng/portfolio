@@ -25,3 +25,4 @@ dist-ssr
 
 # 빌드 때 API에서 받아 생성되는 파일
 src/content/content.json
+src/content/content.json.tmp
