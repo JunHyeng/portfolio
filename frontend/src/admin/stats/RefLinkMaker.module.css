@@ -1,0 +1,72 @@
+/* 회사 링크 만들기 — 입력 + [링크 복사] */
+.maker {
+  display: grid;
+  gap: 8px;
+}
+
+.label {
+  color: var(--text-sub);
+  font-size: var(--fs-admin-label);
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+}
+
+.input {
+  flex: 1 1 220px;
+  min-width: 0;
+  height: var(--admin-control-height);
+  padding: 0 16px;
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-control);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+}
+
+.input[aria-invalid='true'] {
+  border-color: var(--danger);
+}
+
+.button {
+  height: var(--admin-control-height);
+  padding: 0 24px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: var(--accent);
+  color: var(--bg);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.hint,
+.error {
+  font-size: var(--fs-admin-label);
+  overflow-wrap: anywhere;
+}
+
+.hint {
+  color: var(--text-sub);
+}
+
+.error {
+  color: var(--danger);
+}
+
+.status {
+  color: var(--ok);
+  font-size: var(--fs-admin-label);
+  overflow-wrap: anywhere;
+}
+
+.status:empty {
+  display: none;
+}

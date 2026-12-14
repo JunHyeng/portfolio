@@ -1,0 +1,58 @@
+/* 방문 통계 카드 공통 — 대시보드·방문 통계 화면 (시안 v2-11·12) */
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+  padding: 28px 32px;
+}
+
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+}
+
+.title {
+  font-size: var(--fs-admin-panel);
+}
+
+/* 요약 문장·안내 — 그래프·표와 같은 내용을 글로 (3-10 6장) */
+.summary,
+.note {
+  color: var(--text-sub);
+  font-size: var(--fs-admin-label);
+}
+
+.note {
+  margin-top: auto;
+}
+
+.empty {
+  padding: 24px 0;
+  color: var(--text-sub);
+}
+
+/* 제목 줄 오른쪽 링크 (전체 통계 보기 →) */
+.link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--accent);
+  font-size: var(--fs-admin-label);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.meta {
+  color: var(--text-sub);
+  font-size: var(--fs-admin-label);
+}
+
+@media (max-width: 480px) {
+  .panel {
+    padding: 20px 16px;
+  }
+}

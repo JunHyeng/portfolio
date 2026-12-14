@@ -11,7 +11,7 @@ import org.springframework.data.repository.query.Param;
 /**
  * 방문 통계 집계 (TA-3) — page_view를 읽기만 한다. 기간은 모두 {@code start 이상 ~ end 미만}(날짜 0시 기준).
  * 행을 하나씩 가져와 자바에서 세지 않고 DB가 GROUP BY로 센 결과만 받는다.
- * 기간 조건은 인덱스 (viewed_at) 사용, 프로젝트·ref는 (project_slug, viewed_at)·(ref_tag, viewed_at)도 쓸 수 있음.
+ * 쿼리 7개(날짜·프로젝트·유입·기기·페이지·ref·ref 페이지). 기간 조건은 인덱스 (viewed_at) 사용, 프로젝트·ref는 (project_slug, viewed_at)·(ref_tag, viewed_at)도 쓸 수 있음.
  */
 public interface PageViewStatsRepository extends Repository<PageView, Long> {
 
@@ -58,10 +58,22 @@ public interface PageViewStatsRepository extends Repository<PageView, Long> {
 			""")
 	List<DeviceRow> countDevices(@Param("start") LocalDateTime start, @Param("end") LocalDateTime end);
 
-	/** ref별 방문·조회 (ref가 있는 행만) */
+	/** 페이지 경로별 조회 수 — 많은 순, 같으면 경로 순. limit개까지 (TA-5 "많이 본 페이지") */
+	@Query("""
+			SELECT new com.akin.portfolio.domain.stats.PathCountRow(p.path, COUNT(p))
+			FROM PageView p
+			WHERE p.viewedAt >= :start AND p.viewedAt < :end
+			GROUP BY p.path
+			ORDER BY COUNT(p) DESC, p.path
+			""")
+	List<PathCountRow> countPages(@Param("start") LocalDateTime start, @Param("end") LocalDateTime end,
+			Limit limit);
+
+	/** ref별 방문·조회·처음·마지막 조회 시각 (ref가 있는 행만) */
 	@Query("""
 			SELECT new com.akin.portfolio.domain.stats.RefRow(
-			    p.refTag, SUM(CASE WHEN p.entry = TRUE THEN 1 ELSE 0 END), COUNT(p))
+			    p.refTag, SUM(CASE WHEN p.entry = TRUE THEN 1 ELSE 0 END), COUNT(p),
+			    MIN(p.viewedAt), MAX(p.viewedAt))
 			FROM PageView p
 			WHERE p.viewedAt >= :start AND p.viewedAt < :end AND p.refTag IS NOT NULL
 			GROUP BY p.refTag

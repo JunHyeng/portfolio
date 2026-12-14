@@ -1,0 +1,25 @@
+/* 통계 불러오기 실패 안내 */
+.error {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+  padding: 20px 28px;
+  color: var(--danger);
+}
+
+.retry {
+  min-height: 44px;
+  padding: 0 24px;
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-pill);
+  background: var(--bg-elev);
+  color: var(--text);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.retry:hover {
+  background: var(--surface);
+}

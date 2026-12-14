@@ -96,6 +96,7 @@ class StatsServiceTest {
 		assertThat(stats.devices()).containsExactly(
 				Map.entry(Device.DESKTOP, 0L), Map.entry(Device.MOBILE, 0L), Map.entry(Device.TABLET, 0L));
 		assertThat(stats.refs()).isEmpty();
+		assertThat(stats.pages()).isEmpty();
 	}
 
 	@Test
@@ -190,8 +191,8 @@ class StatsServiceTest {
 	}
 
 	@Test
-	void ref별_방문_조회와_본_페이지() {
-		view(at(14, 9, 0), "/", true, A, null, "toss", Device.DESKTOP);
+	void ref별_방문_조회_처음_마지막_시각과_본_페이지() {
+		view(at(12, 9, 0), "/", true, A, null, "toss", Device.DESKTOP);
 		view(at(14, 9, 1), "/projects/akin-portfolio", false, A, null, "toss", Device.DESKTOP);
 		view(at(14, 9, 2), "/projects/akin-portfolio", false, A, null, "toss", Device.DESKTOP);
 		view(at(14, 9, 3), "/", true, B, null, "kakao", Device.DESKTOP);
@@ -199,10 +200,27 @@ class StatsServiceTest {
 		view(at(14, 9, 5), "/about", true, C, null, null, Device.DESKTOP); // ref 없음
 
 		assertThat(service.getStats(null, null).refs()).containsExactly(
-				new StatsResponse.Ref("kakao", 2, 2, List.of(new StatsResponse.RefPage("/", 2))),
-				new StatsResponse.Ref("toss", 1, 3, List.of(
+				new StatsResponse.Ref("kakao", 2, 2, at(14, 9, 3), at(14, 9, 4),
+						List.of(new StatsResponse.RefPage("/", 2))),
+				new StatsResponse.Ref("toss", 1, 3, at(12, 9, 0), at(14, 9, 2), List.of(
 						new StatsResponse.RefPage("/projects/akin-portfolio", 2),
 						new StatsResponse.RefPage("/", 1))));
+	}
+
+	@Test
+	void 많이_본_페이지는_조회_많은_순_10개() {
+		view(at(14, 9, 0), "/about", false, A);
+		view(at(14, 9, 1), "/about", false, B);
+		view(at(14, 9, 2), "/", true, A);
+		for (int i = 0; i < 10; i++) {
+			view(at(14, 10, i), "/projects/p" + i, false, C);
+		}
+
+		List<StatsResponse.PageViews> pages = service.getStats(null, null).pages();
+
+		assertThat(pages).hasSize(10);
+		assertThat(pages.get(0)).isEqualTo(new StatsResponse.PageViews("/about", 2));
+		assertThat(pages.get(1)).as("같은 수면 경로 순").isEqualTo(new StatsResponse.PageViews("/", 1));
 	}
 
 	@ParameterizedTest

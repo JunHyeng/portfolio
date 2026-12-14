@@ -1,0 +1,30 @@
+/* 콘텐츠 상태 목록 — 이름 왼쪽, 값 오른쪽 */
+.list {
+  display: grid;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 16px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.row dt {
+  color: var(--text-sub);
+}
+
+.row dd {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+/* 반영 안 된 변경 — 색만이 아니라 글자로도 알림 */
+.pending {
+  margin-top: auto;
+  color: var(--accent);
+  font-size: var(--fs-admin-label);
+  font-weight: 600;
+}

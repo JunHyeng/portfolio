@@ -223,15 +223,17 @@ tags: [개발, API, 백엔드]
   "projects": [ { "slug": "akin-portfolio", "title": "Akin Portfolio", "views": 88 } ],
   "referrers": [ { "host": "google.com", "visits": 40 }, { "host": null, "visits": 51 } ],
   "devices": { "DESKTOP": 300, "MOBILE": 100, "TABLET": 12 },
-  "refs": [ { "tag": "toss", "visits": 2, "views": 9, "pages": [ { "path": "/projects/akin-portfolio", "views": 4 } ] } ]
+  "pages": [ { "path": "/", "views": 130 } ],
+  "refs": [ { "tag": "toss", "visits": 2, "views": 9, "firstViewedAt": "2026-12-11T17:43:08", "lastViewedAt": "2026-12-13T09:02:11", "pages": [ { "path": "/projects/akin-portfolio", "views": 4 } ] } ]
 }
 ```
 - `daily`는 기록이 없는 날도 0으로 채워 빠짐없이. `visitors`(순방문자)는 날짜별 서로 다른 해시 수, `totals.visitors`는 그 합(**추정치**)
 - `projects`: 지금 있는 프로젝트는 제목을 붙이고, 지운 프로젝트는 `title: null`. 많은 순(같으면 slug 순)
 - `referrers`: 방문(entry) 기준 많은 순 10개(같으면 도메인 이름 순, `null`은 뒤), `host: null` = 직접 입력·북마크
 - `devices`: 페이지 조회 수 기준, 세 기기 모두 항상 있음(없으면 0)
-- `refs`: ref가 붙은 조회만. 방문 많은 순 → 조회 많은 순 → 이름 순, `pages`는 조회 많은 순 → 경로 순(개수 제한 없음 — 사이트 경로 수만큼)
-- 집계는 DB가 `GROUP BY`로 셈(`PageViewStatsRepository`, 쿼리 6번), 행을 하나씩 가져오지 않음
+- `pages`: 경로별 조회 수, 많은 순 10개(같으면 경로 순) — TA-5 "많이 본 페이지"
+- `refs`: ref가 붙은 조회만. 방문 많은 순 → 조회 많은 순 → 이름 순, `pages`는 조회 많은 순 → 경로 순(개수 제한 없음 — 사이트 경로 수만큼). `firstViewedAt`·`lastViewedAt`: 기간 안 그 ref의 첫·마지막 조회 시각(한국 시각, 시간대 없는 글자) — TA-5
+- 집계는 DB가 `GROUP BY`로 셈(`PageViewStatsRepository`, 쿼리 7번), 행을 하나씩 가져오지 않음
 
 ## CORS
 - 허용 출처: Vercel 운영 주소, `http://localhost:5173` (개발) — `app.cors.allowed-origins` (dev는 yml, prod는 환경변수 `CORS_ALLOWED_ORIGINS`, 여러 개면 쉼표) ✅ T8-2

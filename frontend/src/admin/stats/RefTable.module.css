@@ -1,0 +1,68 @@
+/* 회사 링크 표 — 좁은 화면에서는 표 안에서만 가로로 넘김 (3-10 6장) */
+.scroll {
+  overflow-x: auto;
+}
+
+.table {
+  width: 100%;
+  min-width: 560px;
+  border-collapse: collapse;
+}
+
+.table th,
+.table td {
+  height: 52px;
+  padding: 0 12px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  white-space: nowrap;
+}
+
+.table thead th {
+  height: 40px;
+  color: var(--text-sub);
+  font-size: var(--fs-admin-label);
+  font-weight: 500;
+}
+
+.tag {
+  font-weight: 700;
+}
+
+.dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 8px;
+  border-radius: 50%;
+  background: var(--ok);
+  vertical-align: 1px;
+}
+
+.new {
+  margin-left: 8px;
+  color: var(--ok);
+  font-size: var(--fs-admin-label);
+  font-weight: 500;
+}
+
+.time {
+  color: var(--text-sub);
+  font-variant-numeric: tabular-nums;
+}
+
+.num {
+  font-variant-numeric: tabular-nums;
+  text-align: right !important;
+}
+
+.pages {
+  color: var(--text-sub);
+  font-size: var(--fs-admin-label);
+  white-space: normal !important;
+}
+
+.empty {
+  padding: 24px 0;
+  color: var(--text-sub);
+}

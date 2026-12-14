@@ -1,0 +1,72 @@
+/* 이름 · 막대 · 숫자 표 (시안 v2-11 많이 본 프로젝트, v2-12 프로젝트별·유입 경로·많이 본 페이지) */
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+.labelCol {
+  width: 40%;
+}
+
+.labelColWide {
+  width: auto;
+}
+
+.valueCol {
+  width: 72px;
+}
+
+.table th,
+.table td {
+  height: 52px;
+  padding: 0;
+  vertical-align: middle;
+}
+
+.label {
+  overflow: hidden;
+  padding-right: 16px !important;
+  font-weight: 600;
+  text-align: left;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* 막대: 바탕 홈 + 값 막대, 끝 둥글게 */
+.track {
+  display: block;
+  height: 14px;
+  border-radius: var(--radius-pill);
+  background: var(--line);
+}
+
+.bar {
+  display: block;
+  min-width: 14px;
+  height: 100%;
+  border-radius: var(--radius-pill);
+  background: var(--accent);
+}
+
+.value {
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  text-align: right;
+}
+
+/* 막대 없는 표(많이 본 페이지)는 이름을 보통 굵기로 */
+.table:not(:has(.barCell)) .label {
+  font-weight: 400;
+}
+
+.empty {
+  padding: 24px 0;
+  color: var(--text-sub);
+}
+
+@media (max-width: 480px) {
+  .valueCol {
+    width: 56px;
+  }
+}

@@ -1,0 +1,88 @@
+/* 날짜별 추이 그래프 — 선 2px, 격자·축은 흐리게, 점 8px + 2px 바탕색 테두리 (dataviz 지침) */
+.box {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+}
+
+.svg {
+  display: block;
+  overflow: visible;
+}
+
+.grid {
+  stroke: var(--line);
+  stroke-width: 1;
+}
+
+.axis {
+  fill: var(--text-sub);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.visits,
+.views {
+  fill: none;
+  stroke-width: 2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.visits {
+  stroke: var(--chart-visits);
+}
+
+.views {
+  stroke: var(--chart-views);
+  stroke-dasharray: 6 5;
+}
+
+.dot,
+.dotViews {
+  stroke: var(--bg-elev);
+  stroke-width: 2;
+}
+
+.dot {
+  fill: var(--chart-visits);
+}
+
+.dotViews {
+  fill: var(--chart-views);
+}
+
+.cross {
+  stroke: var(--text-sub);
+  stroke-width: 1;
+  stroke-dasharray: 3 3;
+}
+
+.hit {
+  fill: transparent;
+  cursor: crosshair;
+  touch-action: pan-y;
+}
+
+/* 말풍선 — 글자는 글자 색 토큰만 (선 색 쓰지 않음) */
+.tooltip {
+  position: absolute;
+  z-index: 1;
+  display: grid;
+  gap: 2px;
+  min-width: 150px;
+  padding: 10px 14px;
+  border: 1px solid var(--glass-border);
+  border-radius: 12px;
+  background: var(--bg-elev);
+  color: var(--text);
+  font-size: var(--fs-admin-label);
+  white-space: nowrap;
+  pointer-events: none;
+  transform: translate(-50%, -100%);
+}
+
+.tipDate,
+.tipSub {
+  color: var(--text-sub);
+}

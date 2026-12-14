@@ -1,43 +1,85 @@
+import { useId, useMemo } from 'react';
 import { Link } from 'react-router';
 import GlassCard from '../../components/ui/GlassCard';
 import { useProjects } from '../api/projects';
-import { useLatestPublish } from '../api/publish';
 import PageHeader, { PageHeaderLink } from '../components/PageHeader';
 import PublishButton from '../components/PublishButton';
-import { formatDate, formatTime } from '../format';
+import BarTable from '../stats/BarTable';
+import KpiCards, { type Kpi } from '../stats/KpiCards';
+import RefTable from '../stats/RefTable';
+import panel from '../stats/StatsPanel.module.css';
+import { projectTitles, projectViewRows } from '../stats/statsLabels';
+import {
+  countDelta,
+  formatCount,
+  lastDays,
+  percentDelta,
+  todayString,
+  topSummary,
+} from '../stats/statsMath';
+import StatsStatus from '../stats/StatsStatus';
+import TrendSection from '../stats/TrendSection';
+import useStatsCompare from '../stats/useStatsCompare';
 import useAdminMeta from '../useAdminMeta';
-import ProjectSummaryTable from './dashboard/ProjectSummaryTable';
+import ContentStatus from './dashboard/ContentStatus';
 import styles from './DashboardPage.module.css';
 
 /**
- * 대시보드 (시안 08-admin, 3-3) — 프로젝트 수·마지막 반영·[사이트에 반영]·프로젝트 목록.
- * 목록의 공개 토글·순서 변경·수정·삭제는 프로젝트 화면(T13-1)에서.
+ * 대시보드 (시안 v2-11, TA-5) — 최근 7일 방문 숫자 카드 · 추이 그래프 · 많이 본 프로젝트 ·
+ * 회사 링크 최근 방문 · 콘텐츠 상태. 자세한 통계는 방문 통계 화면(/admin/stats).
  */
 export default function DashboardPage() {
   useAdminMeta('대시보드');
+  const visitorsNoteId = useId();
+  const today = useMemo(() => todayString(), []);
+  const range = useMemo(() => lastDays(7, today), [today]);
+  const { current, previous } = useStatsCompare(range);
   const projects = useProjects();
-  const latest = useLatestPublish();
+  const stats = current.data;
+  const prev = previous?.totals;
+  const titles = projectTitles(stats, projects.data);
 
-  const list = projects.data ?? [];
-  const publishedCount = list.filter((project) => project.published).length;
-  const count = (value: number) => (projects.data ? String(value) : '–');
+  const todayRow = stats?.daily[stats.daily.length - 1];
+  const yesterdayRow = stats?.daily[stats.daily.length - 2];
+  const projectViews = stats?.projects.reduce((sum, row) => sum + row.views, 0);
+  const prevProjectViews = previous?.projects.reduce((sum, row) => sum + row.views, 0);
+  const show = (value: number | undefined) => (value === undefined ? '–' : formatCount(value));
+  const against = '지난 7일';
+  const projectRows = projectViewRows(stats, projects.data).slice(0, 5);
 
-  let lastValue = '–';
-  let lastSub = latest.isPending ? '불러오는 중…' : '';
-  if (latest.data === null) {
-    lastValue = '없음';
-    lastSub = '아직 반영한 적 없음';
-  } else if (latest.data) {
-    lastValue = formatTime(latest.data.requestedAt);
-    lastSub =
-      formatDate(latest.data.requestedAt) + (latest.data.status === 'FAILED' ? ' · 요청 실패' : '');
-  }
-
-  const stats = [
-    { label: '공개 프로젝트', value: count(publishedCount), sub: '사이트에 보이는 프로젝트' },
-    { label: '비공개', value: count(list.length - publishedCount), sub: '작성 중·숨김' },
-    { label: '마지막 반영', value: lastValue, sub: lastSub },
-    { label: '전체 프로젝트', value: count(list.length), sub: '공개 + 비공개' },
+  const kpis: Kpi[] = [
+    {
+      label: '오늘 방문',
+      value: show(todayRow?.visits),
+      unit: '회',
+      delta:
+        todayRow && yesterdayRow ? countDelta(todayRow.visits, yesterdayRow.visits, '어제') : null,
+    },
+    {
+      label: '최근 7일 방문',
+      value: show(stats?.totals.visits),
+      unit: '회',
+      delta: stats && prev ? percentDelta(stats.totals.visits, prev.visits, against) : null,
+    },
+    {
+      label: '순방문자 (7일, 추정)',
+      value: show(stats?.totals.visitors),
+      unit: '명',
+      delta: stats && prev ? percentDelta(stats.totals.visitors, prev.visitors, against) : null,
+      description: {
+        id: visitorsNoteId,
+        text: '쿠키 없이 하루 단위로 세어 날마다 더한 값이라, 여러 날 온 사람은 여러 번 셉니다.',
+      },
+    },
+    {
+      label: '프로젝트 조회 (7일)',
+      value: show(projectViews),
+      unit: '회',
+      delta:
+        projectViews !== undefined && prevProjectViews !== undefined
+          ? percentDelta(projectViews, prevProjectViews, against)
+          : null,
+    },
   ];
 
   return (
@@ -47,32 +89,69 @@ export default function DashboardPage() {
         <PageHeaderLink to="/admin/projects/new">+ 새 프로젝트</PageHeaderLink>
       </PageHeader>
 
-      <section aria-labelledby="dashboard-stats" className={styles.statsSection}>
-        <h2 id="dashboard-stats" className="sr-only">
-          현황
-        </h2>
-        <ul className={styles.stats}>
-          {stats.map((stat) => (
-            <GlassCard as="li" key={stat.label} className={styles.stat}>
-              <p className={styles.statLabel}>{stat.label}</p>
-              <p className={styles.statValue}>{stat.value}</p>
-              <p className={styles.statSub}>{stat.sub}</p>
-            </GlassCard>
-          ))}
-        </ul>
-      </section>
+      <StatsStatus query={current} />
 
-      <GlassCard as="section" aria-labelledby="dashboard-projects" className={styles.panel}>
-        <div className={styles.panelHeader}>
-          <h2 id="dashboard-projects" className={styles.panelTitle}>
-            프로젝트
+      <div className={styles.body}>
+        <section aria-labelledby="dashboard-kpi">
+          <h2 id="dashboard-kpi" className="sr-only">
+            최근 7일 방문 요약
           </h2>
-          <Link className={styles.more} to="/admin/projects">
-            전체 관리
-          </Link>
+          <KpiCards items={kpis} label="최근 7일 방문 요약" />
+          <p className={styles.kpiNote}>
+            ▲▼는 바로 앞 7일(오늘 방문은 어제)과 비교 · 관리자·봇 제외
+          </p>
+        </section>
+
+        <div className={styles.row}>
+          {stats ? (
+            <TrendSection
+              title="최근 7일 방문"
+              daily={stats.daily}
+              height={240}
+              action={
+                <Link className={panel.link} to="/admin/stats">
+                  전체 통계 보기 →
+                </Link>
+              }
+            />
+          ) : (
+            <GlassCard className={panel.panel}>
+              <p className={panel.empty}>
+                {current.isError ? '통계를 불러오지 못했어요.' : '통계를 불러오는 중…'}
+              </p>
+            </GlassCard>
+          )}
+
+          <GlassCard as="section" aria-labelledby="dashboard-projects" className={panel.panel}>
+            <h2 id="dashboard-projects" className={panel.title}>
+              많이 본 프로젝트 <span className={panel.meta}>7일</span>
+            </h2>
+            <p className={panel.summary}>{topSummary(projectRows, '프로젝트', '조회', '개')}</p>
+            <BarTable
+              caption="최근 7일 프로젝트별 조회 수 (많은 순 5개)"
+              valueHeader="조회"
+              rows={projectRows}
+            />
+            <p className={panel.note}>비공개 프로젝트는 조회되지 않아요.</p>
+          </GlassCard>
         </div>
-        <ProjectSummaryTable query={projects} />
-      </GlassCard>
+
+        <div className={styles.row}>
+          <GlassCard as="section" aria-labelledby="dashboard-refs" className={panel.panel}>
+            <div className={panel.header}>
+              <h2 id="dashboard-refs" className={panel.title}>
+                회사 링크 최근 방문
+              </h2>
+              <Link className={panel.link} to="/admin/stats">
+                링크 만들기 →
+              </Link>
+            </div>
+            <RefTable refs={stats?.refs ?? []} titles={titles} today={today} compact limit={5} />
+          </GlassCard>
+
+          <ContentStatus />
+        </div>
+      </div>
     </>
   );
 }

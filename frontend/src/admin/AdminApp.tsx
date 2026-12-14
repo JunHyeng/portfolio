@@ -11,6 +11,7 @@ import ProjectEditPage from './pages/ProjectEditPage';
 import ProjectListPage from './pages/ProjectListPage';
 import ProfilePage from './pages/ProfilePage';
 import SkillsPage from './pages/SkillsPage';
+import StatsPage from './pages/StatsPage';
 import { createQueryClient } from './queryClient';
 import { useNoIndex } from './useAdminMeta';
 
@@ -30,6 +31,7 @@ export default function AdminApp() {
         <Route element={<RequireAuth />}>
           <Route element={<AdminLayout />}>
             <Route index element={<DashboardPage />} />
+            <Route path="stats" element={<StatsPage />} />
             <Route path="projects" element={<ProjectListPage />} />
             <Route path="projects/:id" element={<ProjectEditPage />} />
             <Route path="profile" element={<ProfilePage />} />

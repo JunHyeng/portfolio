@@ -1,0 +1,72 @@
+/* 숫자 카드 4개 (시안 v2-11·12) — 이름 / 큰 숫자 + 오른쪽 아래 증감 */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--admin-gap);
+  list-style: none;
+}
+
+.card {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas:
+    'label label'
+    'value delta';
+  align-items: end;
+  gap: 12px;
+  padding: 24px 28px;
+}
+
+.label {
+  grid-area: label;
+  color: var(--text-sub);
+  font-size: var(--fs-admin-label);
+}
+
+.value {
+  grid-area: value;
+  font-family: var(--font-display);
+  font-size: var(--fs-admin-stat);
+  font-weight: 600;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+
+.delta {
+  grid-area: delta;
+  padding-bottom: 4px;
+  font-size: var(--fs-admin-label);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.up {
+  color: var(--ok);
+}
+
+.down {
+  color: var(--danger);
+}
+
+.same {
+  color: var(--text-sub);
+}
+
+@media (max-width: 1279px) {
+  .cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 480px) {
+  .cards {
+    gap: 12px;
+  }
+
+  .card {
+    grid-template-columns: 1fr;
+    grid-template-areas: 'label' 'value' 'delta';
+    gap: 6px;
+    padding: 18px;
+  }
+}

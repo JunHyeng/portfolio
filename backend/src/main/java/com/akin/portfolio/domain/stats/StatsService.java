@@ -35,8 +35,8 @@ public class StatsService {
 	static final int DEFAULT_DAYS = 30;
 	/** 한 번에 볼 수 있는 가장 긴 기간 (윤년 1년) */
 	static final int MAX_DAYS = 366;
-	/** 유입 경로는 많은 순 10개까지 */
-	static final int REFERRER_LIMIT = 10;
+	/** 유입 경로·많이 본 페이지는 많은 순 10개까지 */
+	static final int TOP_LIMIT = 10;
 
 	private final PageViewStatsRepository statsRepository;
 	private final ProjectRepository projectRepository;
@@ -71,10 +71,13 @@ public class StatsService {
 
 		return new StatsResponse(range.from(), range.to(), totals, daily,
 				projects(statsRepository.countProjects(start, end)),
-				statsRepository.countReferrers(start, end, Limit.of(REFERRER_LIMIT)).stream()
+				statsRepository.countReferrers(start, end, Limit.of(TOP_LIMIT)).stream()
 						.map(row -> new StatsResponse.Referrer(row.key(), row.count()))
 						.toList(),
 				devices(statsRepository.countDevices(start, end)),
+				statsRepository.countPages(start, end, Limit.of(TOP_LIMIT)).stream()
+						.map(row -> new StatsResponse.PageViews(row.path(), row.views()))
+						.toList(),
 				refs(statsRepository.countRefs(start, end), statsRepository.countRefPages(start, end)));
 	}
 
@@ -159,8 +162,8 @@ public class StatsService {
 				.sorted(Comparator.comparing(RefRow::visits).reversed()
 						.thenComparing(Comparator.comparing(RefRow::views).reversed())
 						.thenComparing(RefRow::tag))
-				.map(row -> new StatsResponse.Ref(row.tag(), row.visits(), row.views(),
-						pagesByTag.getOrDefault(row.tag(), List.of())))
+				.map(row -> new StatsResponse.Ref(row.tag(), row.visits(), row.views(), row.firstViewedAt(),
+						row.lastViewedAt(), pagesByTag.getOrDefault(row.tag(), List.of())))
 				.toList();
 	}
 }

@@ -1,0 +1,22 @@
+/* 방문 통계 화면 (시안 v2-12) */
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px var(--admin-gap);
+}
+
+.controls > p {
+  padding-top: 14px;
+}
+
+.body {
+  display: grid;
+  gap: var(--admin-gap);
+}
+
+.controls,
+.body {
+  margin-top: var(--admin-gap);
+}

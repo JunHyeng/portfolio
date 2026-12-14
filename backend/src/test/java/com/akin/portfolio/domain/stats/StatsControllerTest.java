@@ -76,7 +76,11 @@ class StatsControllerTest {
 				.andExpect(jsonPath("$.refs[0].tag").value("toss"))
 				.andExpect(jsonPath("$.refs[0].visits").value(1))
 				.andExpect(jsonPath("$.refs[0].views").value(2))
-				.andExpect(jsonPath("$.refs[0].pages.length()").value(2));
+				.andExpect(jsonPath("$.refs[0].firstViewedAt").value("2026-12-01T10:00:00"))
+				.andExpect(jsonPath("$.refs[0].lastViewedAt").value("2026-12-01T10:01:00"))
+				.andExpect(jsonPath("$.refs[0].pages.length()").value(2))
+				.andExpect(jsonPath("$.pages.length()").value(2))
+				.andExpect(jsonPath("$.pages[0].views").value(1));
 	}
 
 	@Test

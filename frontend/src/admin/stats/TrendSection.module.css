@@ -1,0 +1,92 @@
+/* 날짜별 추이 카드 — 범례·[표로 보기]·표 */
+.tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+}
+
+.tableToggle {
+  min-height: 44px;
+  padding: 0 20px;
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-pill);
+  background: var(--bg-elev);
+  color: var(--text);
+  font-size: var(--fs-admin-label);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.tableToggle:hover {
+  background: var(--surface);
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  list-style: none;
+  color: var(--text-sub);
+  font-size: var(--fs-admin-label);
+}
+
+.legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* 범례 견본: 실선 / 점선 — 색만으로 구분하지 않게 선 모양도 같이 */
+.swatch {
+  width: 24px;
+  height: 0;
+  border-top: 3px solid;
+}
+
+.swatchVisits {
+  border-color: var(--chart-visits);
+}
+
+.swatchViews {
+  border-top-style: dashed;
+  border-color: var(--chart-views);
+}
+
+/* 긴 표는 표 안에서만 넘김 (3-10 6장 좁은 화면) */
+.tableWrap {
+  max-height: 420px;
+  overflow: auto;
+}
+
+.table {
+  width: 100%;
+  min-width: 360px;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+.table th,
+.table td {
+  height: 40px;
+  padding: 0 12px;
+  border-bottom: 1px solid var(--line);
+  text-align: right;
+}
+
+.table th:first-child {
+  text-align: left;
+}
+
+.table thead th {
+  position: sticky;
+  top: 0;
+  background: var(--bg-elev);
+  color: var(--text-sub);
+  font-size: var(--fs-admin-label);
+  font-weight: 500;
+}
+
+.table tbody th {
+  font-weight: 500;
+}

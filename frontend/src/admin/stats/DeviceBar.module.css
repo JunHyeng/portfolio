@@ -1,0 +1,68 @@
+/* 기기 쌓인 막대 (시안 v2-12) — 조각 사이 2px 틈, 양 끝 둥글게 */
+.bar {
+  display: flex;
+  gap: 2px;
+  height: 20px;
+  overflow: hidden;
+  border-radius: var(--radius-pill);
+  background: var(--line);
+}
+
+.segment {
+  flex-basis: 0;
+  min-width: 6px;
+}
+
+.desktop {
+  background: var(--chart-visits);
+}
+
+.mobile {
+  background: var(--chart-views);
+}
+
+.tablet {
+  background: var(--chart-third);
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+.table th,
+.table td {
+  height: 44px;
+  text-align: right;
+}
+
+.table th {
+  font-weight: 500;
+  text-align: left;
+}
+
+.swatch {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  margin-right: 10px;
+  border-radius: 3px;
+  vertical-align: -1px;
+}
+
+.percent {
+  font-size: var(--fs-admin-panel);
+  font-weight: 700;
+}
+
+.count {
+  width: 88px;
+  color: var(--text-sub);
+  font-size: var(--fs-admin-label);
+}
+
+.empty {
+  padding: 24px 0;
+  color: var(--text-sub);
+}

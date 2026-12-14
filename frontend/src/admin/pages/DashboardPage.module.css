@@ -1,82 +1,25 @@
-/* 대시보드 — 시안 08-admin */
-/* 제목 줄은 components/PageHeader */
-.statsSection {
+/* 대시보드 — 시안 v2-11 (제목 줄은 components/PageHeader, 카드 안은 stats/StatsPanel) */
+.body {
+  display: grid;
+  gap: var(--admin-gap);
   margin-top: var(--admin-gap);
 }
 
-.stats {
+.kpiNote {
+  margin-top: 10px;
+  color: var(--text-sub);
+  font-size: var(--fs-admin-label);
+}
+
+/* 넓은 카드(그래프·회사 링크) + 좁은 카드 */
+.row {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
   gap: var(--admin-gap);
 }
 
-.stat {
-  display: grid;
-  gap: 6px;
-  padding: 24px;
-}
-
-.statLabel {
-  color: var(--text-sub);
-  font-size: var(--fs-admin-label);
-}
-
-.statValue {
-  font-family: var(--font-display);
-  font-size: var(--fs-admin-stat);
-  font-weight: 600;
-  line-height: 1.1;
-  font-variant-numeric: tabular-nums;
-}
-
-.statSub {
-  min-height: 1.5em;
-  color: var(--text-sub);
-  font-size: var(--fs-admin-label);
-}
-
-.panel {
-  margin-top: var(--admin-gap);
-  padding: 28px;
-}
-
-.panelHeader {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  margin-bottom: 8px;
-}
-
-.panelTitle {
-  font-size: var(--fs-admin-panel);
-}
-
-.more {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  color: var(--accent);
-  text-decoration: underline;
-  text-underline-offset: 4px;
-}
-
 @media (max-width: 1279px) {
-  .stats {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-@media (max-width: 480px) {
-  .stats {
-    gap: 12px;
-  }
-
-  .stat {
-    padding: 18px;
-  }
-
-  .panel {
-    padding: 20px 16px;
+  .row {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
