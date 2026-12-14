@@ -20,7 +20,8 @@ export default function HomePage() {
       <Hero profile={profile} skills={skills} year={year} />
       <WorksWheel projects={projects} />
       <AboutTeaser profile={profile} />
-      <SkillsMarquee skills={skills} />
+      {/* 기술이 하나도 없으면 띠가 선만 남아 깨져 보이므로 섹션째 뺀다 (관리자에서 기술을 넣으면 다시 나옴) */}
+      {skills.length > 0 && <SkillsMarquee skills={skills} />}
       <ContactCta email={profile.email} />
     </>
   );
