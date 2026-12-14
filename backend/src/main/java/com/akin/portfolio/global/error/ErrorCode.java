@@ -47,7 +47,10 @@ public enum ErrorCode {
 	// 방문 기록 (TA-2)
 	INVALID_TRACK(HttpStatus.BAD_REQUEST, "방문 기록 형식이 맞지 않습니다."),
 	TRACK_TOO_LARGE(HttpStatus.CONTENT_TOO_LARGE, "방문 기록 본문은 2KB 이하여야 합니다."),
-	TRACK_TOO_MANY(HttpStatus.TOO_MANY_REQUESTS, "방문 기록 요청이 너무 많습니다.");
+	TRACK_TOO_MANY(HttpStatus.TOO_MANY_REQUESTS, "방문 기록 요청이 너무 많습니다."),
+
+	// 방문 통계 (TA-3)
+	INVALID_RANGE(HttpStatus.BAD_REQUEST, "통계 기간을 확인해 주세요.");
 
 	private final HttpStatus status;
 	private final String message;

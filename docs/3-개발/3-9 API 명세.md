@@ -189,7 +189,7 @@ tags: [개발, API, 백엔드]
 - `REQUESTED`는 "Vercel이 빌드 요청을 받음"까지 — 실제 빌드 성공 여부는 Vercel 화면에서 확인
 - dev 기본은 Vercel을 부르지 않고 로그만(`app.publish.hook: log`). 운영은 `vercel` + 환경변수 `VERCEL_DEPLOY_HOOK_URL`
 
-## 방문 통계 (2026-12-13 추가 — S-A, 제안)
+## 방문 통계 (2026-12-13 추가 — S-A, TA-2·TA-3 ✅)
 기획: [[1-8 관리자 기능 기획]] "방문 통계" · 테이블: [[3-5 데이터 구조]] "방문 기록"
 
 ### `POST /api/public/track` — 인증 없음 (TA-2 ✅)
@@ -213,8 +213,8 @@ tags: [개발, API, 백엔드]
 - IP는 `X-Forwarded-For`의 첫 값(Render 프록시 뒤) — 해시 계산에만 쓰고 저장·로그 안 함
 - CORS: 허용 출처(Vercel 주소)에서 온 요청만 — 다른 출처(Origin 헤더)는 403. sendBeacon은 응답을 읽지 않으므로 이것만으로 충분
 
-### `GET /api/admin/stats?from=2026-12-01&to=2026-12-30` — 관리자 (TA-3)
-- `from`·`to`: `YYYY-MM-DD`, 둘 다 포함. 없으면 **오늘까지 30일**. from > to 이거나 366일 넘으면 400 `INVALID_RANGE`
+### `GET /api/admin/stats?from=2026-12-01&to=2026-12-30` — 관리자 (TA-3 ✅)
+- `from`·`to`: `YYYY-MM-DD`, 둘 다 포함, **한국 시각** 기준(from 0시 ~ to 23:59:59). 둘 다 없으면 **오늘까지 30일**, 하나만 주면 다른 쪽을 30일로 채움(from만 → from부터 30일, to만 → to까지 30일). from > to · 366일 넘음 · 형식 틀림(`2026/12/01`, `2026-12-1` 등)은 400 `INVALID_RANGE`(공통 `INVALID_INPUT`이 아니라 이유가 담긴 메시지)
 ```json
 {
   "from": "2026-12-01", "to": "2026-12-30",
@@ -227,9 +227,11 @@ tags: [개발, API, 백엔드]
 }
 ```
 - `daily`는 기록이 없는 날도 0으로 채워 빠짐없이. `visitors`(순방문자)는 날짜별 서로 다른 해시 수, `totals.visitors`는 그 합(**추정치**)
-- `projects`: 지금 있는 프로젝트는 제목을 붙이고, 지운 프로젝트는 `title: null`. 많은 순
-- `referrers`: 방문(entry) 기준 많은 순 10개, `host: null` = 직접 입력·북마크
-- `devices`: 페이지 조회 수 기준
+- `projects`: 지금 있는 프로젝트는 제목을 붙이고, 지운 프로젝트는 `title: null`. 많은 순(같으면 slug 순)
+- `referrers`: 방문(entry) 기준 많은 순 10개(같으면 도메인 이름 순, `null`은 뒤), `host: null` = 직접 입력·북마크
+- `devices`: 페이지 조회 수 기준, 세 기기 모두 항상 있음(없으면 0)
+- `refs`: ref가 붙은 조회만. 방문 많은 순 → 조회 많은 순 → 이름 순, `pages`는 조회 많은 순 → 경로 순(개수 제한 없음 — 사이트 경로 수만큼)
+- 집계는 DB가 `GROUP BY`로 셈(`PageViewStatsRepository`, 쿼리 6번), 행을 하나씩 가져오지 않음
 
 ## CORS
 - 허용 출처: Vercel 운영 주소, `http://localhost:5173` (개발) — `app.cors.allowed-origins` (dev는 yml, prod는 환경변수 `CORS_ALLOWED_ORIGINS`, 여러 개면 쉼표) ✅ T8-2

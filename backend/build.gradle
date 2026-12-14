@@ -44,4 +44,6 @@ dependencies {
 
 tasks.named('test') {
 	useJUnitPlatform()
+	// 테스트도 서버와 같은 한국 시각으로 (운영은 PortfolioApplication.main이 정함, 9-2)
+	systemProperty 'user.timezone', 'Asia/Seoul'
 }

@@ -1,5 +1,6 @@
 package com.akin.portfolio.domain.project;
 
+import java.util.Collection;
 import java.util.List;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
@@ -11,6 +12,9 @@ public interface ProjectRepository extends JpaRepository<Project, Long> {
 
 	/** 사이트 공개 데이터(T10-4) — 공개만, 순서대로 */
 	List<Project> findAllByPublishedTrueOrderBySortOrderAsc();
+
+	/** 방문 통계(TA-3) — 조회된 slug들의 프로젝트 제목을 한 번에 */
+	List<Project> findBySlugIn(Collection<String> slugs);
 
 	/** 새로 만들 때 slug 중복 검사 */
 	boolean existsBySlug(String slug);
