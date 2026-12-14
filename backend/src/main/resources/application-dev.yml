@@ -38,6 +38,10 @@ app:
     # 실제로 시험하려면 환경변수 PUBLISH_HOOK=vercel + VERCEL_DEPLOY_HOOK_URL
     hook: ${PUBLISH_HOOK:log}
     deploy-hook-url: ${VERCEL_DEPLOY_HOOK_URL:}
+  track:
+    # 내 PC에서 사이트를 열어 볼 때마다 방문 기록이 쌓이지 않게 기본은 끔 (검사만 하고 204).
+    # 시험하려면 환경변수 TRACK_ENABLED=true
+    enabled: ${TRACK_ENABLED:false}
   cors:
     # Vite 개발 서버 (관리자 화면이 API를 부를 주소)
     allowed-origins:

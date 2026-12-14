@@ -42,7 +42,12 @@ public enum ErrorCode {
 
 	// 사이트 반영 (T11-3)
 	PUBLISH_TOO_SOON(HttpStatus.TOO_MANY_REQUESTS, "방금 반영을 요청했습니다. 1분 뒤에 다시 눌러 주세요."),
-	PUBLISH_FAILED(HttpStatus.BAD_GATEWAY, "Vercel에 반영을 요청하지 못했습니다. 잠시 뒤에 다시 눌러 주세요.");
+	PUBLISH_FAILED(HttpStatus.BAD_GATEWAY, "Vercel에 반영을 요청하지 못했습니다. 잠시 뒤에 다시 눌러 주세요."),
+
+	// 방문 기록 (TA-2)
+	INVALID_TRACK(HttpStatus.BAD_REQUEST, "방문 기록 형식이 맞지 않습니다."),
+	TRACK_TOO_LARGE(HttpStatus.CONTENT_TOO_LARGE, "방문 기록 본문은 2KB 이하여야 합니다."),
+	TRACK_TOO_MANY(HttpStatus.TOO_MANY_REQUESTS, "방문 기록 요청이 너무 많습니다.");
 
 	private final HttpStatus status;
 	private final String message;

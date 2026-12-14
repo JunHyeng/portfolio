@@ -75,7 +75,7 @@ class ProdProfileTest {
 	@Test
 	void 운영에는_테이블과_기본_프로필만_들어가고_샘플_데이터는_없다() {
 		assertThat(jdbc.queryForList("SELECT script FROM \"flyway_schema_history\" WHERE type = 'SQL' AND success = TRUE", String.class))
-				.containsExactly("V1__init.sql");
+				.containsExactly("V1__init.sql", "V2__page_view.sql");
 		assertThat(jdbc.queryForObject("SELECT COUNT(*) FROM profile", Integer.class)).isEqualTo(1);
 		assertThat(jdbc.queryForObject("SELECT COUNT(*) FROM project", Integer.class)).isZero();
 		assertThat(jdbc.queryForObject("SELECT COUNT(*) FROM career", Integer.class)).isZero();

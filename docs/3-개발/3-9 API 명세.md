@@ -44,6 +44,7 @@ tags: [개발, API, 백엔드]
 | `CAREER_NOT_FOUND` · `CERTIFICATE_NOT_FOUND` | 404 | 수정·삭제할 경력 / 자격증·학력 id가 없음 (T10-2) |
 | `SKILL_NOT_FOUND` · `LINK_NOT_FOUND` | 404 | 수정·삭제할 기술 / 링크 id가 없음 (T10-3) |
 | `INVALID_TRACK` | 400 | 방문 기록의 값이 형식에 안 맞음 — 저장하지 않음 (S-A) |
+| `TRACK_TOO_LARGE` | 413 | 방문 기록 본문이 2KB 넘음 (TA-2) |
 | `TRACK_TOO_MANY` | 429 | 방문 기록 속도 제한 넘음 (S-A) |
 | `INVALID_RANGE` | 400 | 통계 기간이 틀림(from > to, 366일 넘음, 날짜 형식) (S-A) |
 
@@ -191,24 +192,26 @@ tags: [개발, API, 백엔드]
 ## 방문 통계 (2026-12-13 추가 — S-A, 제안)
 기획: [[1-8 관리자 기능 기획]] "방문 통계" · 테이블: [[3-5 데이터 구조]] "방문 기록"
 
-### `POST /api/public/track` — 인증 없음 (TA-2)
+### `POST /api/public/track` — 인증 없음 (TA-2 ✅)
 사용자 화면이 페이지를 볼 때마다 `navigator.sendBeacon(url, body)`로 보냄. 화면은 응답을 기다리지도 읽지도 않음
-- **본문은 `text/plain`에 JSON 글자** — sendBeacon은 `application/json`이면 미리 확인(preflight)이 필요해 막히므로. 서버는 `text/plain`·`application/json` 둘 다 받음. 본문 2KB 넘으면 413
+- **본문은 `text/plain`에 JSON 글자** — sendBeacon은 `application/json`이면 미리 확인(preflight)이 필요해 막히므로. 서버는 `text/plain`·`application/json` 둘 다 받음(그 밖은 415). 본문 2KB 넘으면 413 `TRACK_TOO_LARGE`(2KB+1바이트까지만 읽음)
+- 처리 순서: 본문 검사(400) → 제외(204) → 속도 제한(429) → 저장(204). JSON 객체가 아니거나 `path`가 글자가 아니면·`entry`가 참/거짓이 아니면·`referrer`/`ref`가 글자가 아니면 400. 모르는 칸은 무시
 ```json
 { "path": "/projects/akin-portfolio", "referrer": "https://www.google.com/search?q=...", "ref": "toss", "entry": true }
 ```
 | 필드 | 규칙 (틀리면 400 `INVALID_TRACK`, 저장 안 함) |
 |---|---|
-| `path` | 필수. `/`로 시작, 200자 이하, 사이트 경로 모양만(`/`, `/about`, `/projects`, `/projects/{slug}`, `/contact`) — `/admin…`은 받지 않음 |
-| `referrer` | 선택. 서버가 **도메인만** 뽑아 저장 (`www.` 뗌), 같은 사이트·형식 틀림은 NULL |
+| `path` | 필수. `?`·`#` 뒤는 떼고, 200자 이하, 사이트 경로 모양만(`/`, `/about`, `/projects`, `/projects/{slug}`, `/contact` — 끝 `/`·대문자 안 됨, slug는 프로젝트 규칙·100자) — `/admin…`은 받지 않음 |
+| `referrer` | 선택. 서버가 **도메인만** 뽑아 저장 (`www.` 뗌, 소문자), 같은 사이트(CORS 허용 출처와 같은 호스트)·http(s) 아님·형식 틀림은 NULL |
 | `ref` | 선택. 소문자로 바꾼 뒤 `^[a-z0-9-]{1,50}$`만, 아니면 버림(NULL — 오류로 보지 않음) |
 | `entry` | 선택(기본 false). 그 탭의 첫 페이지면 true |
 
 - 응답: 저장했든 제외했든 **204** (봇이 제외된 걸 알 수 없게). 서버가 정하는 값: 시각, 기기(UA), `visitor_hash`(IP+UA+그날 salt), `project_slug`(path에서)
-- **제외(204, 저장 안 함)**: UA가 봇(bot·crawler·spider·preview·headless 등 목록)이거나 비었음 / dev 프로필은 기본으로 저장 안 함(`app.track.enabled`)
-- **속도 제한**: 같은 방문자(해시) 분당 30건, 서버 전체 분당 600건 → 넘으면 429 `TRACK_TOO_MANY`. 메모리에서 셈(로그인 잠금과 같은 방식)
+- **제외(204, 저장 안 함)**: UA가 봇(bot·crawl·spider·preview·headless·lighthouse·curl·python 등 목록 — `TrackRules`)이거나 비었음 / dev 프로필은 기본으로 저장 안 함(`app.track.enabled`, 시험은 환경변수 `TRACK_ENABLED=true`)
+- **속도 제한**: 같은 방문자(해시) 분당 30건, 서버 전체 분당 600건 → 넘으면 429 `TRACK_TOO_MANY`(그 건은 저장 안 함, 막힌 요청은 세지 않음). 메모리에서 "분" 칸마다 셈(로그인 잠금과 같은 방식, 재시작하면 초기화)
+- 기기: UA로 `TABLET`(iPad·tablet·"Mobile" 없는 Android 등) → `MOBILE`(mobi·iPhone·Android 등) → 나머지 `DESKTOP`. iPadOS 13+는 Mac처럼 보내 DESKTOP으로 셈
 - IP는 `X-Forwarded-For`의 첫 값(Render 프록시 뒤) — 해시 계산에만 쓰고 저장·로그 안 함
-- CORS: 허용 출처(Vercel 주소)에서 온 요청만. sendBeacon은 응답을 읽지 않으므로 이것만으로 충분
+- CORS: 허용 출처(Vercel 주소)에서 온 요청만 — 다른 출처(Origin 헤더)는 403. sendBeacon은 응답을 읽지 않으므로 이것만으로 충분
 
 ### `GET /api/admin/stats?from=2026-12-01&to=2026-12-30` — 관리자 (TA-3)
 - `from`·`to`: `YYYY-MM-DD`, 둘 다 포함. 없으면 **오늘까지 30일**. from > to 이거나 366일 넘으면 400 `INVALID_RANGE`

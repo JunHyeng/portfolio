@@ -32,7 +32,7 @@ class FlywayMigrationTest {
 	void V1과_dev_샘플_데이터가_적용된다() {
 		List<String> scripts = jdbc.queryForList(
 				"SELECT script FROM \"flyway_schema_history\" WHERE type = 'SQL' AND success = TRUE ORDER BY installed_rank", String.class);
-		assertThat(scripts).containsExactly("V1__init.sql", "R__dev_sample_data.sql");
+		assertThat(scripts).containsExactly("V1__init.sql", "V2__page_view.sql", "R__dev_sample_data.sql");
 	}
 
 	@Test

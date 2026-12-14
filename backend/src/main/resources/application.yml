@@ -29,6 +29,9 @@ app:
   jwt:
     # 토큰 유효 시간 (3-9: 2시간, 리프레시 토큰 없음). 키는 프로필별 yml / 환경변수 JWT_SECRET
     expires-in: 2h
+  track:
+    # 방문 기록 저장 (TA-2). 운영은 저장, dev는 application-dev.yml에서 기본으로 끔
+    enabled: true
 
 server:
   # Render는 PORT 환경변수로 포트를 알려 준다. 없으면 8080
