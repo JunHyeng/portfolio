@@ -1,6 +1,7 @@
 import { Link } from 'react-router';
 import BlobBackground, { type Blob } from '../components/ui/BlobBackground';
 import GlassCard from '../components/ui/GlassCard';
+import NewTabHint from '../components/ui/NewTabHint';
 import content from '../content/content';
 import usePageMeta from '../hooks/usePageMeta';
 import { aboutMeta } from '../seo/pageMeta';
@@ -64,8 +65,15 @@ export default function AboutPage() {
 
         <div className={styles.actions}>
           {profile.resumeUrl ? (
-            <a href={profile.resumeUrl} download className={styles.resume}>
-              이력서 PDF 다운로드 <span aria-hidden="true">↓</span>
+            // 새 창으로 열기 — 다른 주소(Cloudinary)라 download 속성이 무시돼 지금 창에서 열렸음 (9-2)
+            <a
+              href={profile.resumeUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={styles.resume}
+            >
+              이력서 PDF 다운로드 <span aria-hidden="true">↗</span>
+              <NewTabHint />
             </a>
           ) : (
             // 이력서 파일이 아직 없음 → 누를 수 없는 버튼으로 표시 (관리자에서 올리면 링크가 됨)

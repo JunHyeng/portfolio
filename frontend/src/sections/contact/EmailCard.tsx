@@ -78,8 +78,9 @@ export default function EmailCard({ email, links, resumeUrl }: EmailCardProps) {
           <dt>Resume</dt>
           <dd>
             {resumeUrl ? (
-              <a href={resumeUrl} download>
-                PDF 다운로드 <span aria-hidden="true">↓</span>
+              <a href={resumeUrl} target="_blank" rel="noopener noreferrer">
+                PDF 다운로드 <span aria-hidden="true">↗</span>
+                <NewTabHint />
               </a>
             ) : (
               <span className={styles.pending}>준비 중</span>
