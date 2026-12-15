@@ -1,4 +1,4 @@
-/* 메인 Works B안 — 시안 docs/2-화면설계/svg-v2/03-works-b.svg (1920×1080)
+/* 메인 Works B안 — 시안 docs/2-화면설계/svg/03-works-b.svg (1920×1080)
    --u = 시안 1px. 화면 너비·높이 중 작은 쪽 비율로 줄어든다. */
 .works {
   --u: min(calc(100vw / 1920), calc(100svh / 1080));

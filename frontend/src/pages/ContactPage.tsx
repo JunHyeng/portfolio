@@ -9,7 +9,7 @@ import { gsap, useGSAP } from '../lib/gsap';
 import EmailCard from '../sections/contact/EmailCard';
 import styles from './ContactPage.module.css';
 
-// T2-D3 정적 구현 — 시안 docs/2-화면설계/svg-v2/07-contact.svg, 등장 애니메이션은 T6-4
+// T2-D3 정적 구현 — 시안 docs/2-화면설계/svg/07-contact.svg, 등장 애니메이션은 T6-4
 const { profile, links } = content;
 
 // 시안 07-contact.svg (1920×1080) 블롭 위치를 % / vw로 옮김

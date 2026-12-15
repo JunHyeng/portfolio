@@ -10,7 +10,7 @@ import { nextProject, pad2, startYear } from '../sections/projects/projectText';
 import NotFoundPage from './NotFoundPage';
 import styles from './ProjectDetailPage.module.css';
 
-// T2-D5 정적 구현 — 시안 docs/2-화면설계/svg-v2/06-detail.svg (1920×2900)
+// T2-D5 정적 구현 — 시안 docs/2-화면설계/svg/06-detail.svg (1920×2900)
 // T6-3: 대표 이미지 패럴랙스(I-12)는 ProjectCover, 본문 마크다운은 ProjectStory → Markdown
 const { projects } = content;
 

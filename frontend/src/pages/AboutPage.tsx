@@ -11,7 +11,7 @@ import SkillGroups from '../sections/about/SkillGroups';
 import Timeline, { type TimelineItem } from '../sections/about/Timeline';
 import styles from './AboutPage.module.css';
 
-// T2-D4 정적 구현 — 시안 docs/2-화면설계/svg-v2/04-about.svg (1920×2600)
+// T2-D4 정적 구현 — 시안 docs/2-화면설계/svg/04-about.svg (1920×2600)
 // 경력은 시안의 글래스 줄 카드 + 스크롤 게이지(I-13). 상단 리빌 등 나머지 애니메이션은 T6-1
 const { profile, careers, certificates, skills } = content;
 
