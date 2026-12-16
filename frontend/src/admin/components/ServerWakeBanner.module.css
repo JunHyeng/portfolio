@@ -9,6 +9,14 @@
   color: var(--text-sub);
 }
 
+/* 로그인 카드 안 — 위 안내(만료·오류)와 같은 간격·크기 */
+.inline {
+  --card-radius: var(--radius-control);
+  margin: 20px 0 0;
+  padding: 12px 14px;
+  line-height: 1.5;
+}
+
 .error {
   border-color: var(--danger);
   color: var(--danger);
