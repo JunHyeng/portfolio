@@ -44,7 +44,8 @@ export default function ProjectDetailPage() {
     <article key={slug} className={styles.page}>
       <BlobBackground blobs={DETAIL_BLOBS} />
 
-      <div className={styles.inner}>
+      {/* 프로젝트가 1개뿐이면 "다음 프로젝트"가 없어 아래 여백도 사라지므로 따로 준다 */}
+      <div className={next ? styles.inner : `${styles.inner} ${styles.innerEnd}`}>
         <Link to="/projects" className={styles.back}>
           <span aria-hidden="true">←</span> All projects
         </Link>
