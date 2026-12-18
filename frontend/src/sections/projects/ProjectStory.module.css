@@ -34,11 +34,28 @@
   line-height: 1.7;
 }
 
-/* ── 트러블슈팅 4단계: 295×280 카드, 사이 20, 사이에 → ── */
+/* ── 트러블슈팅 단계: 4장이면 295×280 카드(시안), 사이 20, 사이에 →
+   열 수는 카드 수만큼(--step-cols, 최대 4 — ProjectStory에서 넣음) ── */
 .steps {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(var(--step-cols, 4), minmax(0, 1fr));
   gap: 20px;
+}
+
+/* 단계가 1개일 때 넓은 카드의 제목 (단계 카드 제목과 같은 글자) */
+.singleTitle {
+  margin-bottom: 12px;
+  font-family: var(--font-sans);
+  font-size: var(--fs-about-row-title);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+/* 5장 이상이면 4장마다 줄이 바뀜 — 줄 끝 카드 뒤 화살표 숨김 */
+@media (min-width: 1025px) {
+  .stepItem:nth-child(4n) .arrow {
+    display: none;
+  }
 }
 
 .stepItem {

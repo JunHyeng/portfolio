@@ -18,7 +18,7 @@ type Props = {
 const pad2 = (n: number) => String(n).padStart(2, '0');
 
 /**
- * 갤러리 이미지 여러 장 (시안 v2-09 "갤러리 이미지 (메인 활용)") — 첫 장이 사이트 메인 카드·미리보기에 쓰임.
+ * 갤러리 이미지 여러 장 (시안 v2-09 "갤러리 이미지 (메인 활용)") — 첫 장이 사이트 메인 카드·미리보기에 쓰이고, 모든 장이 상세 페이지 GALLERY에 보임.
  * 장마다 미리보기 + 설명(대체 텍스트, 필수 — 3-10) + [앞으로]·[뒤로]·[빼기]. 끌어다 놓아 여러 장을 한 번에 올림.
  */
 export default function ImageGallery({ images, onChange, max, error, focusRef }: Props) {

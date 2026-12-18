@@ -1,9 +1,10 @@
-import type { ReactNode } from 'react';
+import type { CSSProperties, ReactNode } from 'react';
 import GlassCard from '../../components/ui/GlassCard';
 import Markdown from '../../components/ui/Markdown';
 import NewTabHint from '../../components/ui/NewTabHint';
 import type { Project } from '../../types/content';
-import { pad2, troubleSteps } from './projectText';
+import ProjectGallery from './ProjectGallery';
+import { pad2, stepColumns, troubleSteps } from './projectText';
 import styles from './ProjectStory.module.css';
 
 type ProjectStoryProps = {
@@ -26,8 +27,9 @@ function Block({ label, children }: BlockProps) {
 }
 
 /**
- * 상세 본문 — 문제 / 내 역할 / 트러블슈팅 4단계 / 결과 / 링크 (시안 06-detail)
- * 본문은 Markdown 컴포넌트로 (T6-3). 트러블슈팅은 제목마다 단계 카드(h3)로 나누고, 단계 안 글도 마크다운(제목은 h4부터)
+ * 상세 본문 — 문제 / 내 역할 / 트러블슈팅 단계 / 결과 / 갤러리 / 링크 (시안 06-detail, 갤러리는 2026-12-19 추가)
+ * 본문은 Markdown 컴포넌트로 (T6-3). 트러블슈팅은 제목마다 단계 카드(h3)로 나누고, 단계 안 글도 마크다운(제목은 h4부터).
+ * 단계가 1개(### 제목 없이 쓴 글 포함)면 다른 칸처럼 넓은 카드 1장, 2장 이상이면 카드 수만큼 열(최대 4)
  */
 export default function ProjectStory({ project }: ProjectStoryProps) {
   const steps = troubleSteps(project.troubleshooting);
@@ -50,9 +52,25 @@ export default function ProjectStory({ project }: ProjectStoryProps) {
         </GlassCard>
       </Block>
 
-      {steps.length > 0 && (
+      {steps.length === 1 && (
         <Block label="TROUBLESHOOTING">
-          <ol className={styles.steps}>
+          <GlassCard className={styles.card}>
+            {steps[0].title && <h3 className={styles.singleTitle}>{steps[0].title}</h3>}
+            <Markdown
+              source={steps[0].body}
+              headingBase={steps[0].title ? 4 : 3}
+              className={styles.text}
+            />
+          </GlassCard>
+        </Block>
+      )}
+
+      {steps.length > 1 && (
+        <Block label="TROUBLESHOOTING">
+          <ol
+            className={styles.steps}
+            style={{ '--step-cols': stepColumns(steps.length) } as CSSProperties}
+          >
             {steps.map((step, i) => (
               <li key={`${i}-${step.title}`} className={styles.stepItem}>
                 <GlassCard className={styles.step}>
@@ -77,6 +95,12 @@ export default function ProjectStory({ project }: ProjectStoryProps) {
           <GlassCard className={styles.card}>
             <Markdown source={project.results} className={styles.text} />
           </GlassCard>
+        </Block>
+      )}
+
+      {project.images.length > 0 && (
+        <Block label="GALLERY">
+          <ProjectGallery images={project.images} />
         </Block>
       )}
 

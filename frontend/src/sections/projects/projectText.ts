@@ -34,6 +34,11 @@ export function nextProject(projects: Project[], slug: string): Project | null {
 
 export type Step = { title: string; body: string };
 
+/** 트러블슈팅 단계 카드의 데스크톱 열 수: 카드 수만큼, 최대 4열 (2~3장도 칸이 비지 않게) */
+export function stepColumns(count: number): number {
+  return Math.min(Math.max(count, 1), 4);
+}
+
 /**
  * 트러블슈팅 마크다운을 단계 카드로: "### 문제\n내용\n\n### 원인\n..." → [{title, body}, ...]
  * "###" 제목이 없으면 전체를 한 단계로.

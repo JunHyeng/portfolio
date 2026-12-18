@@ -71,7 +71,9 @@ export default function ProjectSidePanel({
         <h2 id="project-gallery" className={styles.sideTitle}>
           갤러리 이미지 (메인 활용)
         </h2>
-        <p className={styles.sideNote}>첫 장이 메인 카드·목록 미리보기에 쓰여요.</p>
+        <p className={styles.sideNote}>
+          첫 장은 메인 카드·목록 미리보기에, 모든 장은 상세 페이지 갤러리에 보여요.
+        </p>
         <ImageGallery
           images={form.images}
           onChange={(update) => set('images', update)}

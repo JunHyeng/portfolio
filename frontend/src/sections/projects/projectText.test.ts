@@ -6,6 +6,7 @@ import {
   pad2,
   stackPreview,
   startYear,
+  stepColumns,
   troubleSteps,
 } from './projectText';
 
@@ -63,5 +64,15 @@ describe('troubleSteps', () => {
   it('제목이 없으면 통째로 한 단계, 비었으면 빈 배열', () => {
     expect(troubleSteps('그냥 글')).toEqual([{ title: '', body: '그냥 글' }]);
     expect(troubleSteps('  ')).toEqual([]);
+  });
+});
+
+describe('stepColumns', () => {
+  it('카드 수만큼, 1~4열', () => {
+    expect(stepColumns(1)).toBe(1);
+    expect(stepColumns(3)).toBe(3);
+    expect(stepColumns(4)).toBe(4);
+    expect(stepColumns(6)).toBe(4);
+    expect(stepColumns(0)).toBe(1);
   });
 });
