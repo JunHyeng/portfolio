@@ -44,10 +44,11 @@
 /* 이미지가 아직 없을 때: 프로젝트 이름 */
 .noImage {
   padding: calc(20 * var(--u));
-  font-family: var(--font-serif);
+  font-family: var(--font-sans); /* 프로젝트 이름 — Pretendard 정자 (12-19) */
   font-size: calc(32 * var(--u));
-  font-style: italic;
-  line-height: 1.1;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
   color: var(--text-sub);
 }
 

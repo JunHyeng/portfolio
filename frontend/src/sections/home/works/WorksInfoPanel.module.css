@@ -59,11 +59,12 @@
 
 .title {
   margin-top: max(32px, calc(60 * var(--u)));
-  font-family: var(--font-serif);
+  /* 프로젝트 이름은 Pretendard 정자 (12-19 — 한글 이름이 이탤릭 세리프로 기울어져 보여서) */
+  font-family: var(--font-sans);
   font-size: var(--fs-works-title);
-  font-style: italic;
-  font-weight: 400;
-  line-height: 1;
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
 }
 
 /* 설명 2줄까지 */

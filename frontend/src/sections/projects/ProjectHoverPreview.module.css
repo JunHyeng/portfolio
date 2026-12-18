@@ -34,12 +34,13 @@
   object-fit: cover;
 }
 
-/* 이미지가 없을 때: 메인 휠 카드처럼 이탤릭 이름 */
+/* 이미지가 없을 때: 메인 휠 카드처럼 프로젝트 이름 (Pretendard 정자, 12-19) */
 .noImage {
   padding: 24px;
-  font-family: var(--font-serif);
+  font-family: var(--font-sans);
   font-size: clamp(26px, 1.9vw, 36px);
-  font-style: italic;
-  line-height: 1.1;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
   color: var(--text-sub);
 }
